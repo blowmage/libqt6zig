@@ -482,7 +482,7 @@ func processClassType(node map[string]any, addNamePrefix string) (CppClass, erro
 
 	// Check if this (publicly) inherits another class
 	if bases, ok := node["bases"].([]any); ok {
-		for _, base := range bases {
+		for i, base := range bases {
 			base, ok := base.(map[string]any)
 			if !ok {
 				continue
@@ -497,6 +497,16 @@ func processClassType(node map[string]any, addNamePrefix string) (CppClass, erro
 				qualType := getPreferredType(typ)
 				if qualType != "" {
 					ret.DirectInherits = append(ret.DirectInherits, qualType)
+
+					// Only the first declared base shares its address with the
+					// derived class, and only when it is inherited
+					// non-virtually. Every other base sits at an offset that
+					// just the C++ compiler knows, so a pointer conversion to
+					// it is a static_cast<> and not a reinterpretation.
+					isVirtual, _ := base["isVirtual"].(bool)
+					if i > 0 || isVirtual {
+						ret.NonZeroOffsetBases = append(ret.NonZeroOffsetBases, qualType)
+					}
 				}
 			}
 		}

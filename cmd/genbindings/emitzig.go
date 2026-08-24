@@ -900,14 +900,15 @@ func (zfs *zigFileState) emitParametersZig(params []CppParameter, isSlot bool) s
 }
 
 type zigFileState struct {
-	imports            map[string]struct{}
-	currentClassName   string
-	currentClasses     []string
-	currentHeaderName  string
-	currentMethodName  string
-	currentPackageName string
-	parentClasses      []string
-	currentMethods     map[string]struct{}
+	imports             map[string]struct{}
+	currentClassName    string
+	currentCppClassName string // Unmangled C++ name of currentClassName
+	currentClasses      []string
+	currentHeaderName   string
+	currentMethodName   string
+	currentPackageName  string
+	parentClasses       []string
+	currentMethods      map[string]struct{}
 }
 
 func (zfs *zigFileState) emitReturnComment(rt CppParameter) string {
@@ -1014,7 +1015,7 @@ func (zfs *zigFileState) emitParametersZig2CABIForwarding(m CppMethod) (preamble
 	tmp := make([]string, 0, len(m.Parameters)+2)
 
 	if !(m.IsStatic && !m.IsProtected) {
-		tmp = append(tmp, "@ptrCast(self.ptr)")
+		tmp = append(tmp, zfs.emitSelfZig2CABIForwarding(m))
 	}
 
 	for _, p := range m.Parameters {
@@ -1028,6 +1029,23 @@ func (zfs *zigFileState) emitParametersZig2CABIForwarding(m CppMethod) (preamble
 		tmp = append(tmp, rvalue)
 	}
 	return preamble, strings.Join(tmp, ", ")
+}
+
+// emitSelfZig2CABIForwarding renders the receiver of a call into the C ABI. The
+// C entry point of an inherited method belongs to the class that declared it,
+// so a method inherited across a base that sits at a nonzero offset needs that
+// offset added before the pointer is passed on.
+func (zfs *zigFileState) emitSelfZig2CABIForwarding(m CppMethod) string {
+	if m.InheritedFrom == "" {
+		return "@ptrCast(self.ptr)"
+	}
+
+	chain := upcastChain(zfs.currentCppClassName, m.InheritedFrom)
+	if len(chain) == 0 {
+		return "@ptrCast(self.ptr)"
+	}
+
+	return renderZigUpcast(zfs.currentCppClassName, chain, m.InheritedFrom, "self.ptr")
 }
 
 func (zfs *zigFileState) emitParameterZig2CABIForwarding(p CppParameter) (preamble, rvalue string) {
@@ -1461,7 +1479,14 @@ func (zfs *zigFileState) emitParameterZig2CABIForwarding(p CppParameter) (preamb
 
 		if p.PointerCount <= 1 {
 			preamble += "comptime _ = @TypeOf(" + p.ParameterName + ")._is_" + cabiClassName(p.ParameterType) + ";"
-			rvalue = "@ptrCast(" + p.ParameterName + ".ptr)"
+			if isAdjustedBase(p.ParameterType) {
+				// Some subclass holds this type at a nonzero offset, and the
+				// argument's concrete type is only known here at comptime, so
+				// let it convert itself
+				rvalue = p.ParameterName + "._as_" + cabiClassName(p.ParameterType) + "()"
+			} else {
+				rvalue = "@ptrCast(" + p.ParameterName + ".ptr)"
+			}
 		} else {
 			rvalue = "@ptrCast(" + p.ParameterName + ")"
 		}
@@ -2342,6 +2367,7 @@ const qtc = @import("qt6c");`)
 		virtualMethods := c.VirtualMethods()
 		zigStructName := cabiClassName(c.ClassName)
 		zfs.currentClassName = strings.ReplaceAll(c.ClassName, "::", "__")
+		zfs.currentCppClassName = c.ClassName
 		zfs.parentClasses = []string{zigStructName}
 
 		// Embed all inherited classes to allow directly calling inherited methods.
@@ -2405,6 +2431,18 @@ const qtc = @import("qt6c");`)
 					if !strings.Contains(pc, "<") {
 						ret.WriteString("pub const _is_" + pc + " = {};\n")
 					}
+				}
+
+				// Some base classes are held at a nonzero offset by at least one
+				// of their subclasses, so a pointer to them cannot be produced
+				// by reinterpreting a pointer at a call site that takes an
+				// `anytype`. Every class that has such a base exposes the
+				// conversion for its own concrete type instead.
+				for _, target := range zigUpcastTargets(c.ClassName) {
+					targetName := cabiClassName(target)
+					ret.WriteString("\n/// Pointer to the " + targetName + " base of this object\n" +
+						"pub fn _as_" + targetName + "(self: " + zigStructName + ") QtC." + targetName + " {\n" +
+						"return " + renderZigUpcast(c.ClassName, upcastChain(c.ClassName, target), target, "self.ptr") + ";\n}\n")
 				}
 			}
 		}

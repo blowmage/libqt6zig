@@ -928,6 +928,10 @@ func ProcessLibraries(clangBin, outDir, extraLibsDir string) {
 		)
 	}
 
+	// Now that every class is registered, work out which base classes are
+	// reached across a nonzero offset and therefore need an upcast helper
+	indexUpcasts()
+
 	var allBatches []*FormatBatch
 
 	// PASS 2: Generate bindings with complete type information

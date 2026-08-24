@@ -613,6 +613,7 @@ type CppClass struct {
 	Abstract             bool
 	Ctors                []CppMethod // only use the parameters
 	DirectInherits       []string    // other class names. This only includes direct inheritance - use AllInheritsClassInfo() to find recursive inheritance
+	NonZeroOffsetBases   []string    // subset of DirectInherits whose subobject does not share this class's address, so converting a pointer to it needs a C++ static_cast<>
 	IncludedClasses      []string    // Classes included by this class
 	Methods              []CppMethod
 	Props                []CppProperty

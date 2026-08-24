@@ -1839,6 +1839,12 @@ extern "C" {
 			ret.WriteString(maybeAMacro + "void " + methodPrefixName + "_MoveAssign(" + methodPrefixName + "* self, " + methodPrefixName + "* other);\n" + maybeAEndMacro)
 		}
 
+		// Bases that do not share this class's address can only be reached by a
+		// static_cast<> in C++, which adds the subobject's offset
+		for _, hop := range classUpcastHops(&c) {
+			ret.WriteString(cabiClassName(hop.Base) + "* " + hop.CabiName() + "(" + methodPrefixName + "* self);\n")
+		}
+
 		for _, m := range c.Methods {
 			if m.IsProtected && !m.IsVirtual {
 				continue
@@ -2163,6 +2169,14 @@ func emitBindingCpp(src *CppParsedHeader, filename string) (string, error) {
 			ret.WriteString(maybeAMacro + "void " + methodPrefixName + "_MoveAssign(" + methodPrefixName + "* self, " + methodPrefixName + "* other) {\n")
 			ret.WriteString("    *self = std::move(*other);\n")
 			ret.WriteString("}\n" + maybeAEndMacro + "\n")
+		}
+
+		// Bases that do not share this class's address can only be reached by a
+		// static_cast<> in C++, which adds the subobject's offset
+		for _, hop := range classUpcastHops(&c) {
+			ret.WriteString(cabiClassName(hop.Base) + "* " + hop.CabiName() + "(" + methodPrefixName + "* self) {\n")
+			ret.WriteString("    return static_cast<" + hop.Base + "*>(self);\n")
+			ret.WriteString("}\n\n")
 		}
 
 		seenMethodVariants := map[string]bool{}
