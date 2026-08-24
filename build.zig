@@ -4,12 +4,19 @@ const host_arch = @import("builtin").target.cpu.arch;
 
 pub const configureQtExeRootModule = @import("exports.zig").configureQtExeRootModule;
 
-var linux_isystem: std.ArrayList([]const u8) = .empty;
-var cpp_flags: std.ArrayList([]const u8) = .empty;
-var cpp_sources: std.ArrayList([]const u8) = .empty;
-var qt_include_path: std.ArrayList([]const u8) = .empty;
-
 pub fn build(b: *std.Build) !void {
+    // These are function-local because `build` can run more than once in a
+    // single build-runner process: a consumer that requests the package with
+    // two different option sets (say Debug and ReleaseFast) gets two `Build`
+    // instances, and the same `build` function runs against each. When these
+    // lists were file-scope globals the second run appended to the first
+    // run's contents, so it declared every library twice and
+    // `Dependency.artifact` failed with "artifact name '...' is ambiguous".
+    var linux_isystem: std.ArrayList([]const u8) = .empty;
+    var cpp_flags: std.ArrayList([]const u8) = .empty;
+    var cpp_sources: std.ArrayList([]const u8) = .empty;
+    var qt_include_path: std.ArrayList([]const u8) = .empty;
+
     const optimize = b.standardOptimizeOption(.{});
     const target = b.standardTargetOptions(.{});
     const extra_paths = b.option([]const []const u8, "extra-paths", "Extra library header search paths") orelse &.{};
