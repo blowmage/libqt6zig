@@ -14,6 +14,11 @@ pub const QSurface = extern struct {
 
     pub const _is_QSurface = {};
 
+    /// Pointer to the QSurface base of this object
+    pub fn _as_QSurface(self: QSurface) QtC.QSurface {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `surfaceClass` instead
     ///
     pub const SurfaceClass = surfaceClass;

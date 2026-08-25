@@ -30,6 +30,11 @@ pub const QOffscreenSurface = extern struct {
     pub const _is_QObject = {};
     pub const _is_QSurface = {};
 
+    /// Pointer to the QSurface base of this object
+    pub fn _as_QSurface(self: QOffscreenSurface) QtC.QSurface {
+        return qtc.QOffscreenSurface_AsQSurface(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1627,7 +1632,7 @@ pub const QOffscreenSurface = extern struct {
     /// ` qsurface_enums.SurfaceClass `
     ///
     pub fn surfaceClass(self: QOffscreenSurface) i32 {
-        return qtc.QSurface_SurfaceClass(@ptrCast(self.ptr));
+        return qtc.QSurface_SurfaceClass(qtc.QOffscreenSurface_AsQSurface(self.ptr));
     }
 
     /// ### DEPRECATED: Use `supportsOpenGL` instead
@@ -1643,7 +1648,7 @@ pub const QOffscreenSurface = extern struct {
     /// ` self: QOffscreenSurface `
     ///
     pub fn supportsOpenGL(self: QOffscreenSurface) bool {
-        return qtc.QSurface_SupportsOpenGL(@ptrCast(self.ptr));
+        return qtc.QSurface_SupportsOpenGL(qtc.QOffscreenSurface_AsQSurface(self.ptr));
     }
 
     /// ### DEPRECATED: Use `event` instead

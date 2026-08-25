@@ -17,6 +17,11 @@ pub const KCompletionBase = extern struct {
 
     pub const _is_KCompletionBase = {};
 
+    /// Pointer to the KCompletionBase base of this object
+    pub fn _as_KCompletionBase(self: KCompletionBase) QtC.KCompletionBase {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -749,7 +754,7 @@ pub const KCompletionBase = extern struct {
     ///
     pub fn setDelegate(self: KCompletionBase, _delegate: anytype) void {
         comptime _ = @TypeOf(_delegate)._is_KCompletionBase;
-        qtc.KCompletionBase_SetDelegate(@ptrCast(self.ptr), @ptrCast(_delegate.ptr));
+        qtc.KCompletionBase_SetDelegate(@ptrCast(self.ptr), _delegate._as_KCompletionBase());
     }
 
     /// ### DEPRECATED: Use `onSetDelegate` instead
@@ -786,7 +791,7 @@ pub const KCompletionBase = extern struct {
     ///
     pub fn superSetDelegate(self: KCompletionBase, _delegate: anytype) void {
         comptime _ = @TypeOf(_delegate)._is_KCompletionBase;
-        qtc.KCompletionBase_SuperSetDelegate(@ptrCast(self.ptr), @ptrCast(_delegate.ptr));
+        qtc.KCompletionBase_SuperSetDelegate(@ptrCast(self.ptr), _delegate._as_KCompletionBase());
     }
 
     /// ### DEPRECATED: Use `delegate` instead

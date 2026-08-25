@@ -36,6 +36,11 @@ pub const QGridLayout = extern struct {
     pub const _is_QObject = {};
     pub const _is_QLayoutItem = {};
 
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QGridLayout) QtC.QLayoutItem {
+        return qtc.QLayout_AsQLayoutItem(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1365,7 +1370,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn addItem(self: QGridLayout, item: anytype, row: i32, column: i32) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QGridLayout_AddItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column));
+        qtc.QGridLayout_AddItem(@ptrCast(self.ptr), item._as_QLayoutItem(), @bitCast(row), @bitCast(column));
     }
 
     /// ### DEPRECATED: Use `setDefaultPositioning` instead
@@ -1424,7 +1429,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn addItem2(self: QGridLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QGridLayout_AddItem2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QGridLayout_AddItem2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddItem2` instead
@@ -1461,7 +1466,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn superAddItem2(self: QGridLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QGridLayout_SuperAddItem2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QGridLayout_SuperAddItem2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `tr2` instead
@@ -1634,7 +1639,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn addItem4(self: QGridLayout, item: anytype, row: i32, column: i32, rowSpan: i32) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QGridLayout_AddItem4(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column), @bitCast(rowSpan));
+        qtc.QGridLayout_AddItem4(@ptrCast(self.ptr), item._as_QLayoutItem(), @bitCast(row), @bitCast(column), @bitCast(rowSpan));
     }
 
     /// ### DEPRECATED: Use `addItem5` instead
@@ -1659,7 +1664,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn addItem5(self: QGridLayout, item: anytype, row: i32, column: i32, rowSpan: i32, columnSpan: i32) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QGridLayout_AddItem5(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan));
+        qtc.QGridLayout_AddItem5(@ptrCast(self.ptr), item._as_QLayoutItem(), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan));
     }
 
     /// ### DEPRECATED: Use `addItem6` instead
@@ -1686,7 +1691,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn addItem6(self: QGridLayout, item: anytype, row: i32, column: i32, rowSpan: i32, columnSpan: i32, param6: i32) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QGridLayout_AddItem6(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan), @bitCast(param6));
+        qtc.QGridLayout_AddItem6(@ptrCast(self.ptr), item._as_QLayoutItem(), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan), @bitCast(param6));
     }
 
     /// ### DEPRECATED: Use `setContentsMargins` instead
@@ -2002,7 +2007,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn removeItem(self: QGridLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `indexOf2` instead
@@ -2021,7 +2026,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn indexOf2(self: QGridLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onIndexOf2` instead
@@ -2062,7 +2067,7 @@ pub const QGridLayout = extern struct {
     ///
     pub fn superIndexOf2(self: QGridLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `totalMinimumHeightForWidth` instead
@@ -3185,7 +3190,7 @@ pub const QGridLayout = extern struct {
     /// ` flag of qnamespace_enums.AlignmentFlag `
     ///
     pub fn alignment(self: QGridLayout) i32 {
-        return qtc.QLayoutItem_Alignment(@ptrCast(self.ptr));
+        return qtc.QLayoutItem_Alignment(qtc.QLayout_AsQLayoutItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `geometry` instead

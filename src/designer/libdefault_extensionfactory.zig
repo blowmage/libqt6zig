@@ -28,6 +28,11 @@ pub const QExtensionFactory = extern struct {
     pub const _is_QObject = {};
     pub const _is_QAbstractExtensionFactory = {};
 
+    /// Pointer to the QAbstractExtensionFactory base of this object
+    pub fn _as_QAbstractExtensionFactory(self: QExtensionFactory) QtC.QAbstractExtensionFactory {
+        return qtc.QExtensionFactory_AsQAbstractExtensionFactory(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1407,7 +1412,7 @@ pub const QExtensionFactory = extern struct {
     ///
     pub fn operatorAssign(self: QExtensionFactory, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QAbstractExtensionFactory;
-        qtc.QAbstractExtensionFactory_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QAbstractExtensionFactory_OperatorAssign(qtc.QExtensionFactory_AsQAbstractExtensionFactory(self.ptr), param1._as_QAbstractExtensionFactory());
     }
 
     /// ### DEPRECATED: Use `event` instead

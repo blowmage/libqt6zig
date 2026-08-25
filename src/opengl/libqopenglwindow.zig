@@ -63,6 +63,16 @@ pub const QOpenGLWindow = extern struct {
     pub const _is_QSurface = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QSurface base of this object
+    pub fn _as_QSurface(self: QOpenGLWindow) QtC.QSurface {
+        return qtc.QWindow_AsQSurface(@ptrCast(self.ptr));
+    }
+
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QOpenGLWindow) QtC.QPaintDevice {
+        return qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -4572,7 +4582,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` qsurface_enums.SurfaceClass `
     ///
     pub fn surfaceClass(self: QOpenGLWindow) i32 {
-        return qtc.QSurface_SurfaceClass(@ptrCast(self.ptr));
+        return qtc.QSurface_SurfaceClass(qtc.QWindow_AsQSurface(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `supportsOpenGL` instead
@@ -4588,7 +4598,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn supportsOpenGL(self: QOpenGLWindow) bool {
-        return qtc.QSurface_SupportsOpenGL(@ptrCast(self.ptr));
+        return qtc.QSurface_SupportsOpenGL(qtc.QWindow_AsQSurface(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `paintingActive` instead
@@ -4604,7 +4614,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn paintingActive(self: QOpenGLWindow) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `paintEngine` instead
@@ -4620,7 +4630,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn paintEngine(self: QOpenGLWindow) QPaintEngine {
-        return .{ .ptr = qtc.QPaintDevice_PaintEngine(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QPaintDevice_PaintEngine(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -4636,7 +4646,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn widthMM(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -4652,7 +4662,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn heightMM(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -4668,7 +4678,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn logicalDpiX(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -4684,7 +4694,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn logicalDpiY(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -4700,7 +4710,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn physicalDpiX(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -4716,7 +4726,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn physicalDpiY(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -4732,7 +4742,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn devicePixelRatioF(self: QOpenGLWindow) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -4748,7 +4758,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn colorCount(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -4764,7 +4774,7 @@ pub const QOpenGLWindow = extern struct {
     /// ` self: QOpenGLWindow `
     ///
     pub fn depth(self: QOpenGLWindow) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QPaintDeviceWindow_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead

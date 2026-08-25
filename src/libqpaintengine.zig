@@ -306,7 +306,7 @@ pub const QPaintEngine = extern struct {
     ///
     pub fn begin(self: QPaintEngine, pdev: anytype) bool {
         comptime _ = @TypeOf(pdev)._is_QPaintDevice;
-        return qtc.QPaintEngine_Begin(@ptrCast(self.ptr), @ptrCast(pdev.ptr));
+        return qtc.QPaintEngine_Begin(@ptrCast(self.ptr), pdev._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `onBegin` instead
@@ -343,7 +343,7 @@ pub const QPaintEngine = extern struct {
     ///
     pub fn superBegin(self: QPaintEngine, pdev: anytype) bool {
         comptime _ = @TypeOf(pdev)._is_QPaintDevice;
-        return qtc.QPaintEngine_SuperBegin(@ptrCast(self.ptr), @ptrCast(pdev.ptr));
+        return qtc.QPaintEngine_SuperBegin(@ptrCast(self.ptr), pdev._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `end` instead
@@ -1358,7 +1358,7 @@ pub const QPaintEngine = extern struct {
     ///
     pub fn setPaintDevice(self: QPaintEngine, device: anytype) void {
         comptime _ = @TypeOf(device)._is_QPaintDevice;
-        qtc.QPaintEngine_SetPaintDevice(@ptrCast(self.ptr), @ptrCast(device.ptr));
+        qtc.QPaintEngine_SetPaintDevice(@ptrCast(self.ptr), device._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `paintDevice` instead

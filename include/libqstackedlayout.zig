@@ -37,6 +37,11 @@ pub const QStackedLayout = extern struct {
     pub const _is_QObject = {};
     pub const _is_QLayoutItem = {};
 
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QStackedLayout) QtC.QLayoutItem {
+        return qtc.QLayout_AsQLayoutItem(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -424,7 +429,7 @@ pub const QStackedLayout = extern struct {
     ///
     pub fn addItem(self: QStackedLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QStackedLayout_AddItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QStackedLayout_AddItem(@ptrCast(self.ptr), item._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddItem` instead
@@ -461,7 +466,7 @@ pub const QStackedLayout = extern struct {
     ///
     pub fn superAddItem(self: QStackedLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QStackedLayout_SuperAddItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QStackedLayout_SuperAddItem(@ptrCast(self.ptr), item._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `sizeHint` instead
@@ -1282,7 +1287,7 @@ pub const QStackedLayout = extern struct {
     ///
     pub fn removeItem(self: QStackedLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `indexOf2` instead
@@ -1301,7 +1306,7 @@ pub const QStackedLayout = extern struct {
     ///
     pub fn indexOf2(self: QStackedLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onIndexOf2` instead
@@ -1342,7 +1347,7 @@ pub const QStackedLayout = extern struct {
     ///
     pub fn superIndexOf2(self: QStackedLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `totalMinimumHeightForWidth` instead
@@ -2465,7 +2470,7 @@ pub const QStackedLayout = extern struct {
     /// ` flag of qnamespace_enums.AlignmentFlag `
     ///
     pub fn alignment(self: QStackedLayout) i32 {
-        return qtc.QLayoutItem_Alignment(@ptrCast(self.ptr));
+        return qtc.QLayoutItem_Alignment(qtc.QLayout_AsQLayoutItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `spacing` instead

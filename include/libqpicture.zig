@@ -20,6 +20,11 @@ pub const QPicture = extern struct {
     pub const _is_QPicture = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QPicture) QtC.QPaintDevice {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

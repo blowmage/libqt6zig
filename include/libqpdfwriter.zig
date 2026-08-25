@@ -42,6 +42,16 @@ pub const QPdfWriter = extern struct {
     pub const _is_QPagedPaintDevice = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPagedPaintDevice base of this object
+    pub fn _as_QPagedPaintDevice(self: QPdfWriter) QtC.QPagedPaintDevice {
+        return qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr);
+    }
+
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QPdfWriter) QtC.QPaintDevice {
+        return @ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1760,7 +1770,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn pageLayout(self: QPdfWriter) QPageLayout {
-        return .{ .ptr = qtc.QPagedPaintDevice_PageLayout(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QPagedPaintDevice_PageLayout(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `pageRanges` instead
@@ -1776,7 +1786,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn pageRanges(self: QPdfWriter) QPageRanges {
-        return .{ .ptr = qtc.QPagedPaintDevice_PageRanges(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QPagedPaintDevice_PageRanges(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `paintingActive` instead
@@ -1792,7 +1802,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn paintingActive(self: QPdfWriter) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `width` instead
@@ -1808,7 +1818,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn width(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_Width(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Width(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `height` instead
@@ -1824,7 +1834,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn height(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_Height(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Height(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -1840,7 +1850,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn widthMM(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -1856,7 +1866,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn heightMM(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -1872,7 +1882,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn logicalDpiX(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -1888,7 +1898,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn logicalDpiY(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -1904,7 +1914,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn physicalDpiX(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -1920,7 +1930,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn physicalDpiY(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -1936,7 +1946,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn devicePixelRatio(self: QPdfWriter) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -1952,7 +1962,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn devicePixelRatioF(self: QPdfWriter) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -1968,7 +1978,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn colorCount(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -1984,7 +1994,7 @@ pub const QPdfWriter = extern struct {
     /// ` self: QPdfWriter `
     ///
     pub fn depth(self: QPdfWriter) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(@ptrCast(qtc.QPdfWriter_AsQPagedPaintDevice(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead

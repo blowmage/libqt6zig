@@ -187,6 +187,11 @@ pub const KIO__WorkerBase = extern struct {
 
     pub const _is_KIO__WorkerBase = {};
 
+    /// Pointer to the KIO__WorkerBase base of this object
+    pub fn _as_KIO__WorkerBase(self: KIO__WorkerBase) QtC.KIO__WorkerBase {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

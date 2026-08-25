@@ -15,6 +15,10 @@
 #include "libqpaintdevicewindow.h"
 #include "libqpaintdevicewindow.hxx"
 
+QPaintDevice* QPaintDeviceWindow_AsQPaintDevice(QPaintDeviceWindow* self) {
+    return static_cast<QPaintDevice*>(self);
+}
+
 QMetaObject* QPaintDeviceWindow_MetaObject(const QPaintDeviceWindow* self) {
     return (QMetaObject*)self->metaObject();
 }

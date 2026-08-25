@@ -48,6 +48,10 @@ QWindow* QWindow_new3(QScreen* screen) {
     return new VirtualQWindow(screen);
 }
 
+QSurface* QWindow_AsQSurface(QWindow* self) {
+    return static_cast<QSurface*>(self);
+}
+
 QMetaObject* QWindow_MetaObject(const QWindow* self) {
     return (QMetaObject*)self->metaObject();
 }

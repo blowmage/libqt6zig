@@ -655,7 +655,7 @@ pub const QGraphicsScene = extern struct {
     ///
     pub fn collidingItems(self: QGraphicsScene, allocator: std.mem.Allocator, item: anytype) []QGraphicsItem {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        const _arr: qtc.libqt_list = qtc.QGraphicsScene_CollidingItems(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        const _arr: qtc.libqt_list = qtc.QGraphicsScene_CollidingItems(@ptrCast(self.ptr), item._as_QGraphicsItem());
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsScene.collidingItems: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -829,7 +829,7 @@ pub const QGraphicsScene = extern struct {
     ///
     pub fn addItem(self: QGraphicsScene, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsScene_AddItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsScene_AddItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `addEllipse` instead
@@ -1054,7 +1054,7 @@ pub const QGraphicsScene = extern struct {
     ///
     pub fn removeItem(self: QGraphicsScene, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsScene_RemoveItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsScene_RemoveItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `focusItem` instead
@@ -1085,7 +1085,7 @@ pub const QGraphicsScene = extern struct {
     ///
     pub fn setFocusItem(self: QGraphicsScene, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsScene_SetFocusItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsScene_SetFocusItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `hasFocus` instead
@@ -1491,7 +1491,7 @@ pub const QGraphicsScene = extern struct {
     ///
     pub fn setActivePanel(self: QGraphicsScene, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsScene_SetActivePanel(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsScene_SetActivePanel(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `activeWindow` instead
@@ -1542,7 +1542,7 @@ pub const QGraphicsScene = extern struct {
     pub fn sendEvent(self: QGraphicsScene, item: anytype, _event: anytype) bool {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(_event)._is_QEvent;
-        return qtc.QGraphicsScene_SendEvent(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(_event.ptr));
+        return qtc.QGraphicsScene_SendEvent(@ptrCast(self.ptr), item._as_QGraphicsItem(), @ptrCast(_event.ptr));
     }
 
     /// ### DEPRECATED: Use `minimumRenderSize` instead
@@ -3017,7 +3017,7 @@ pub const QGraphicsScene = extern struct {
     pub fn focusItemChanged(self: QGraphicsScene, newFocus: anytype, oldFocus: anytype, reason: i32) void {
         comptime _ = @TypeOf(newFocus)._is_QGraphicsItem;
         comptime _ = @TypeOf(oldFocus)._is_QGraphicsItem;
-        qtc.QGraphicsScene_FocusItemChanged(@ptrCast(self.ptr), @ptrCast(newFocus.ptr), @ptrCast(oldFocus.ptr), @bitCast(reason));
+        qtc.QGraphicsScene_FocusItemChanged(@ptrCast(self.ptr), newFocus._as_QGraphicsItem(), oldFocus._as_QGraphicsItem(), @bitCast(reason));
     }
 
     /// ### DEPRECATED: Use `onFocusItemChanged` instead
@@ -3497,7 +3497,7 @@ pub const QGraphicsScene = extern struct {
     ///
     pub fn collidingItems2(self: QGraphicsScene, allocator: std.mem.Allocator, item: anytype, mode: i32) []QGraphicsItem {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        const _arr: qtc.libqt_list = qtc.QGraphicsScene_CollidingItems2(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(mode));
+        const _arr: qtc.libqt_list = qtc.QGraphicsScene_CollidingItems2(@ptrCast(self.ptr), item._as_QGraphicsItem(), @bitCast(mode));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsScene.collidingItems2: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -3931,7 +3931,7 @@ pub const QGraphicsScene = extern struct {
     ///
     pub fn setFocusItem2(self: QGraphicsScene, item: anytype, focusReason: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsScene_SetFocusItem2(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(focusReason));
+        qtc.QGraphicsScene_SetFocusItem2(@ptrCast(self.ptr), item._as_QGraphicsItem(), @bitCast(focusReason));
     }
 
     /// ### DEPRECATED: Use `setFocus1` instead

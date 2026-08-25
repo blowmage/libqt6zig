@@ -238,7 +238,7 @@ pub const KIO__BatchRenameJob = extern struct {
     ///
     pub fn setUiDelegateExtension(self: KIO__BatchRenameJob, extension: anytype) void {
         comptime _ = @TypeOf(extension)._is_KIO__JobUiDelegateExtension;
-        qtc.KIO__Job_SetUiDelegateExtension(@ptrCast(self.ptr), @ptrCast(extension.ptr));
+        qtc.KIO__Job_SetUiDelegateExtension(@ptrCast(self.ptr), extension._as_KIO__JobUiDelegateExtension());
     }
 
     /// ### DEPRECATED: Use `errorString` instead

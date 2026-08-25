@@ -20,6 +20,10 @@ QExtensionManager* QExtensionManager_new2(QObject* parent) {
     return new VirtualQExtensionManager(parent);
 }
 
+QAbstractExtensionManager* QExtensionManager_AsQAbstractExtensionManager(QExtensionManager* self) {
+    return static_cast<QAbstractExtensionManager*>(self);
+}
+
 QMetaObject* QExtensionManager_MetaObject(const QExtensionManager* self) {
     return (QMetaObject*)self->metaObject();
 }

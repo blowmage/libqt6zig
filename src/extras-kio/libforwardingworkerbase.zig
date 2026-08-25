@@ -41,6 +41,11 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     pub const _is_QObject = {};
     pub const _is_KIO__WorkerBase = {};
 
+    /// Pointer to the KIO__WorkerBase base of this object
+    pub fn _as_KIO__WorkerBase(self: KIO__ForwardingWorkerBase) QtC.KIO__WorkerBase {
+        return qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -2226,7 +2231,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn exit(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_Exit(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_Exit(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `dispatchLoop` instead
@@ -2242,7 +2247,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn dispatchLoop(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_DispatchLoop(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_DispatchLoop(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `data` instead
@@ -2264,7 +2269,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = _data.len,
             .data = _data.ptr,
         };
-        qtc.KIO__WorkerBase_Data(@ptrCast(self.ptr), data_str);
+        qtc.KIO__WorkerBase_Data(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), data_str);
     }
 
     /// ### DEPRECATED: Use `dataReq` instead
@@ -2280,7 +2285,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn dataReq(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_DataReq(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_DataReq(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `workerStatus` instead
@@ -2304,7 +2309,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = host.len,
             .data = host.ptr,
         };
-        qtc.KIO__WorkerBase_WorkerStatus(@ptrCast(self.ptr), host_str, connected);
+        qtc.KIO__WorkerBase_WorkerStatus(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), host_str, connected);
     }
 
     /// ### DEPRECATED: Use `statEntry` instead
@@ -2323,7 +2328,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn statEntry(self: KIO__ForwardingWorkerBase, _entry: anytype) void {
         comptime _ = @TypeOf(_entry)._is_KIO__UDSEntry;
-        qtc.KIO__WorkerBase_StatEntry(@ptrCast(self.ptr), @ptrCast(_entry.ptr));
+        qtc.KIO__WorkerBase_StatEntry(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(_entry.ptr));
     }
 
     /// ### DEPRECATED: Use `listEntries` instead
@@ -2345,7 +2350,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = _entry.len,
             .data = @ptrCast(_entry.ptr),
         };
-        qtc.KIO__WorkerBase_ListEntries(@ptrCast(self.ptr), _entry_list);
+        qtc.KIO__WorkerBase_ListEntries(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), _entry_list);
     }
 
     /// ### DEPRECATED: Use `canResume` instead
@@ -2363,7 +2368,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` offset: usize `
     ///
     pub fn canResume(self: KIO__ForwardingWorkerBase, offset: usize) bool {
-        return qtc.KIO__WorkerBase_CanResume(@ptrCast(self.ptr), @bitCast(offset));
+        return qtc.KIO__WorkerBase_CanResume(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(offset));
     }
 
     /// ### DEPRECATED: Use `canResume2` instead
@@ -2379,7 +2384,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn canResume2(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_CanResume2(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_CanResume2(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `totalSize` instead
@@ -2397,7 +2402,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` _bytes: usize `
     ///
     pub fn totalSize(self: KIO__ForwardingWorkerBase, _bytes: usize) void {
-        qtc.KIO__WorkerBase_TotalSize(@ptrCast(self.ptr), @bitCast(_bytes));
+        qtc.KIO__WorkerBase_TotalSize(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(_bytes));
     }
 
     /// ### DEPRECATED: Use `processedSize` instead
@@ -2415,7 +2420,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` _bytes: usize `
     ///
     pub fn processedSize(self: KIO__ForwardingWorkerBase, _bytes: usize) void {
-        qtc.KIO__WorkerBase_ProcessedSize(@ptrCast(self.ptr), @bitCast(_bytes));
+        qtc.KIO__WorkerBase_ProcessedSize(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(_bytes));
     }
 
     /// ### DEPRECATED: Use `position` instead
@@ -2433,7 +2438,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` _pos: usize `
     ///
     pub fn position(self: KIO__ForwardingWorkerBase, _pos: usize) void {
-        qtc.KIO__WorkerBase_Position(@ptrCast(self.ptr), @bitCast(_pos));
+        qtc.KIO__WorkerBase_Position(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(_pos));
     }
 
     /// ### DEPRECATED: Use `written` instead
@@ -2451,7 +2456,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` _bytes: usize `
     ///
     pub fn written(self: KIO__ForwardingWorkerBase, _bytes: usize) void {
-        qtc.KIO__WorkerBase_Written(@ptrCast(self.ptr), @bitCast(_bytes));
+        qtc.KIO__WorkerBase_Written(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(_bytes));
     }
 
     /// ### DEPRECATED: Use `truncated` instead
@@ -2469,7 +2474,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` _length: usize `
     ///
     pub fn truncated(self: KIO__ForwardingWorkerBase, _length: usize) void {
-        qtc.KIO__WorkerBase_Truncated(@ptrCast(self.ptr), @bitCast(_length));
+        qtc.KIO__WorkerBase_Truncated(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(_length));
     }
 
     /// ### DEPRECATED: Use `speed` instead
@@ -2487,7 +2492,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` _bytes_per_second: usize `
     ///
     pub fn speed(self: KIO__ForwardingWorkerBase, _bytes_per_second: usize) void {
-        qtc.KIO__WorkerBase_Speed(@ptrCast(self.ptr), @bitCast(_bytes_per_second));
+        qtc.KIO__WorkerBase_Speed(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(_bytes_per_second));
     }
 
     /// ### DEPRECATED: Use `redirection` instead
@@ -2506,7 +2511,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn redirection(self: KIO__ForwardingWorkerBase, _url: anytype) void {
         comptime _ = @TypeOf(_url)._is_QUrl;
-        qtc.KIO__WorkerBase_Redirection(@ptrCast(self.ptr), @ptrCast(_url.ptr));
+        qtc.KIO__WorkerBase_Redirection(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(_url.ptr));
     }
 
     /// ### DEPRECATED: Use `errorPage` instead
@@ -2522,7 +2527,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn errorPage(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_ErrorPage(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_ErrorPage(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `mimeType` instead
@@ -2544,7 +2549,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = _type.len,
             .data = _type.ptr,
         };
-        qtc.KIO__WorkerBase_MimeType(@ptrCast(self.ptr), _type_str);
+        qtc.KIO__WorkerBase_MimeType(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), _type_str);
     }
 
     /// ### DEPRECATED: Use `warning` instead
@@ -2566,7 +2571,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = msg.len,
             .data = msg.ptr,
         };
-        qtc.KIO__WorkerBase_Warning(@ptrCast(self.ptr), msg_str);
+        qtc.KIO__WorkerBase_Warning(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), msg_str);
     }
 
     /// ### DEPRECATED: Use `infoMessage` instead
@@ -2588,7 +2593,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = msg.len,
             .data = msg.ptr,
         };
-        qtc.KIO__WorkerBase_InfoMessage(@ptrCast(self.ptr), msg_str);
+        qtc.KIO__WorkerBase_InfoMessage(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), msg_str);
     }
 
     /// ### DEPRECATED: Use `messageBox` instead
@@ -2612,7 +2617,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = text.len,
             .data = text.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox(@ptrCast(self.ptr), @bitCast(typeVal), text_str);
+        return qtc.KIO__WorkerBase_MessageBox(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(typeVal), text_str);
     }
 
     /// ### DEPRECATED: Use `messageBox2` instead
@@ -2636,7 +2641,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = text.len,
             .data = text.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox2(@ptrCast(self.ptr), text_str, @bitCast(typeVal));
+        return qtc.KIO__WorkerBase_MessageBox2(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), text_str, @bitCast(typeVal));
     }
 
     /// ### DEPRECATED: Use `sslError` instead
@@ -2676,7 +2681,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .keys = @ptrCast(sslData_keys.ptr),
             .values = @ptrCast(sslData_values.ptr),
         };
-        return qtc.KIO__WorkerBase_SslError(@ptrCast(self.ptr), sslData_map);
+        return qtc.KIO__WorkerBase_SslError(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), sslData_map);
     }
 
     /// ### DEPRECATED: Use `setMetaData` instead
@@ -2704,7 +2709,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = value.len,
             .data = value.ptr,
         };
-        qtc.KIO__WorkerBase_SetMetaData(@ptrCast(self.ptr), key_str, value_str);
+        qtc.KIO__WorkerBase_SetMetaData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), key_str, value_str);
     }
 
     /// ### DEPRECATED: Use `hasMetaData` instead
@@ -2726,7 +2731,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = key.len,
             .data = key.ptr,
         };
-        return qtc.KIO__WorkerBase_HasMetaData(@ptrCast(self.ptr), key_str);
+        return qtc.KIO__WorkerBase_HasMetaData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), key_str);
     }
 
     /// ### DEPRECATED: Use `metaData` instead
@@ -2750,7 +2755,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = key.len,
             .data = key.ptr,
         };
-        var _str = qtc.KIO__WorkerBase_MetaData(@ptrCast(self.ptr), key_str);
+        var _str = qtc.KIO__WorkerBase_MetaData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), key_str);
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("KIO__ForwardingWorkerBase.metaData: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -2770,7 +2775,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn allMetaData(self: KIO__ForwardingWorkerBase) KIO__MetaData {
-        return .{ .ptr = qtc.KIO__WorkerBase_AllMetaData(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KIO__WorkerBase_AllMetaData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapConfig` instead
@@ -2788,7 +2793,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn mapConfig(self: KIO__ForwardingWorkerBase, allocator: std.mem.Allocator) ArrayMap_constu8_QVariant {
-        const _map: qtc.libqt_map = qtc.KIO__WorkerBase_MapConfig(@ptrCast(self.ptr));
+        const _map: qtc.libqt_map = qtc.KIO__WorkerBase_MapConfig(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
         var _ret: ArrayMap_constu8_QVariant = .empty;
         _ret.ensureTotalCapacity(allocator, @intCast(_map.len)) catch @panic("KIO__ForwardingWorkerBase.mapConfig: Total capacity allocation failed");
         defer {
@@ -2833,7 +2838,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = key.len,
             .data = key.ptr,
         };
-        return qtc.KIO__WorkerBase_ConfigValue(@ptrCast(self.ptr), key_str, defaultValue);
+        return qtc.KIO__WorkerBase_ConfigValue(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), key_str, defaultValue);
     }
 
     /// ### DEPRECATED: Use `configValue2` instead
@@ -2857,7 +2862,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = key.len,
             .data = key.ptr,
         };
-        return qtc.KIO__WorkerBase_ConfigValue2(@ptrCast(self.ptr), key_str, @bitCast(defaultValue));
+        return qtc.KIO__WorkerBase_ConfigValue2(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), key_str, @bitCast(defaultValue));
     }
 
     /// ### DEPRECATED: Use `configValue3` instead
@@ -2881,7 +2886,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = key.len,
             .data = key.ptr,
         };
-        var _str = qtc.KIO__WorkerBase_ConfigValue3(@ptrCast(self.ptr), key_str);
+        var _str = qtc.KIO__WorkerBase_ConfigValue3(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), key_str);
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("KIO__ForwardingWorkerBase.configValue3: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -2901,7 +2906,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn config(self: KIO__ForwardingWorkerBase) KConfigGroup {
-        return .{ .ptr = qtc.KIO__WorkerBase_Config(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KIO__WorkerBase_Config(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `remoteEncoding` instead
@@ -2917,7 +2922,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn remoteEncoding(self: KIO__ForwardingWorkerBase) KRemoteEncoding {
-        return .{ .ptr = qtc.KIO__WorkerBase_RemoteEncoding(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KIO__WorkerBase_RemoteEncoding(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `connectTimeout` instead
@@ -2933,7 +2938,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn connectTimeout(self: KIO__ForwardingWorkerBase) i32 {
-        return qtc.KIO__WorkerBase_ConnectTimeout(@ptrCast(self.ptr));
+        return qtc.KIO__WorkerBase_ConnectTimeout(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `proxyConnectTimeout` instead
@@ -2949,7 +2954,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn proxyConnectTimeout(self: KIO__ForwardingWorkerBase) i32 {
-        return qtc.KIO__WorkerBase_ProxyConnectTimeout(@ptrCast(self.ptr));
+        return qtc.KIO__WorkerBase_ProxyConnectTimeout(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `responseTimeout` instead
@@ -2965,7 +2970,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn responseTimeout(self: KIO__ForwardingWorkerBase) i32 {
-        return qtc.KIO__WorkerBase_ResponseTimeout(@ptrCast(self.ptr));
+        return qtc.KIO__WorkerBase_ResponseTimeout(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `readTimeout` instead
@@ -2981,7 +2986,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn readTimeout(self: KIO__ForwardingWorkerBase) i32 {
-        return qtc.KIO__WorkerBase_ReadTimeout(@ptrCast(self.ptr));
+        return qtc.KIO__WorkerBase_ReadTimeout(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setTimeoutSpecialCommand` instead
@@ -2999,7 +3004,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` timeout: i32 `
     ///
     pub fn setTimeoutSpecialCommand(self: KIO__ForwardingWorkerBase, timeout: i32) void {
-        qtc.KIO__WorkerBase_SetTimeoutSpecialCommand(@ptrCast(self.ptr), @bitCast(timeout));
+        qtc.KIO__WorkerBase_SetTimeoutSpecialCommand(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(timeout));
     }
 
     /// ### DEPRECATED: Use `readData` instead
@@ -3021,7 +3026,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = buffer.len,
             .data = buffer.ptr,
         };
-        return qtc.KIO__WorkerBase_ReadData(@ptrCast(self.ptr), buffer_str);
+        return qtc.KIO__WorkerBase_ReadData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), buffer_str);
     }
 
     /// ### DEPRECATED: Use `listEntry` instead
@@ -3040,7 +3045,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn listEntry(self: KIO__ForwardingWorkerBase, entry: anytype) void {
         comptime _ = @TypeOf(entry)._is_KIO__UDSEntry;
-        qtc.KIO__WorkerBase_ListEntry(@ptrCast(self.ptr), @ptrCast(entry.ptr));
+        qtc.KIO__WorkerBase_ListEntry(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(entry.ptr));
     }
 
     /// ### DEPRECATED: Use `connectWorker` instead
@@ -3062,7 +3067,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = path.len,
             .data = path.ptr,
         };
-        qtc.KIO__WorkerBase_ConnectWorker(@ptrCast(self.ptr), path_str);
+        qtc.KIO__WorkerBase_ConnectWorker(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), path_str);
     }
 
     /// ### DEPRECATED: Use `disconnectWorker` instead
@@ -3078,7 +3083,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn disconnectWorker(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_DisconnectWorker(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_DisconnectWorker(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `openPasswordDialog` instead
@@ -3097,7 +3102,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn openPasswordDialog(self: KIO__ForwardingWorkerBase, info: anytype) i32 {
         comptime _ = @TypeOf(info)._is_KIO__AuthInfo;
-        return qtc.KIO__WorkerBase_OpenPasswordDialog(@ptrCast(self.ptr), @ptrCast(info.ptr));
+        return qtc.KIO__WorkerBase_OpenPasswordDialog(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(info.ptr));
     }
 
     /// ### DEPRECATED: Use `checkCachedAuthentication` instead
@@ -3116,7 +3121,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn checkCachedAuthentication(self: KIO__ForwardingWorkerBase, info: anytype) bool {
         comptime _ = @TypeOf(info)._is_KIO__AuthInfo;
-        return qtc.KIO__WorkerBase_CheckCachedAuthentication(@ptrCast(self.ptr), @ptrCast(info.ptr));
+        return qtc.KIO__WorkerBase_CheckCachedAuthentication(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(info.ptr));
     }
 
     /// ### DEPRECATED: Use `cacheAuthentication` instead
@@ -3135,7 +3140,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn cacheAuthentication(self: KIO__ForwardingWorkerBase, info: anytype) bool {
         comptime _ = @TypeOf(info)._is_KIO__AuthInfo;
-        return qtc.KIO__WorkerBase_CacheAuthentication(@ptrCast(self.ptr), @ptrCast(info.ptr));
+        return qtc.KIO__WorkerBase_CacheAuthentication(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(info.ptr));
     }
 
     /// ### DEPRECATED: Use `waitForAnswer` instead
@@ -3161,7 +3166,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = _data.len,
             .data = _data.ptr,
         };
-        return qtc.KIO__WorkerBase_WaitForAnswer(@ptrCast(self.ptr), @bitCast(expected1), @bitCast(expected2), data_str);
+        return qtc.KIO__WorkerBase_WaitForAnswer(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(expected1), @bitCast(expected2), data_str);
     }
 
     /// ### DEPRECATED: Use `sendMetaData` instead
@@ -3177,7 +3182,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn sendMetaData(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_SendMetaData(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_SendMetaData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `sendAndKeepMetaData` instead
@@ -3193,7 +3198,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn sendAndKeepMetaData(self: KIO__ForwardingWorkerBase) void {
-        qtc.KIO__WorkerBase_SendAndKeepMetaData(@ptrCast(self.ptr));
+        qtc.KIO__WorkerBase_SendAndKeepMetaData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `wasKilled` instead
@@ -3209,7 +3214,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     /// ` self: KIO__ForwardingWorkerBase `
     ///
     pub fn wasKilled(self: KIO__ForwardingWorkerBase) bool {
-        return qtc.KIO__WorkerBase_WasKilled(@ptrCast(self.ptr));
+        return qtc.KIO__WorkerBase_WasKilled(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `lookupHost` instead
@@ -3231,7 +3236,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = host.len,
             .data = host.ptr,
         };
-        qtc.KIO__WorkerBase_LookupHost(@ptrCast(self.ptr), host_str);
+        qtc.KIO__WorkerBase_LookupHost(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), host_str);
     }
 
     /// ### DEPRECATED: Use `waitForHostInfo` instead
@@ -3250,7 +3255,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn waitForHostInfo(self: KIO__ForwardingWorkerBase, info: anytype) i32 {
         comptime _ = @TypeOf(info)._is_QHostInfo;
-        return qtc.KIO__WorkerBase_WaitForHostInfo(@ptrCast(self.ptr), @ptrCast(info.ptr));
+        return qtc.KIO__WorkerBase_WaitForHostInfo(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(info.ptr));
     }
 
     /// ### DEPRECATED: Use `requestPrivilegeOperation` instead
@@ -3276,7 +3281,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = operationDetails.len,
             .data = operationDetails.ptr,
         };
-        return qtc.KIO__WorkerBase_RequestPrivilegeOperation(@ptrCast(self.ptr), operationDetails_str);
+        return qtc.KIO__WorkerBase_RequestPrivilegeOperation(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), operationDetails_str);
     }
 
     /// ### DEPRECATED: Use `addTemporaryAuthorization` instead
@@ -3298,7 +3303,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = action.len,
             .data = action.ptr,
         };
-        qtc.KIO__WorkerBase_AddTemporaryAuthorization(@ptrCast(self.ptr), action_str);
+        qtc.KIO__WorkerBase_AddTemporaryAuthorization(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), action_str);
     }
 
     /// ### DEPRECATED: Use `setIncomingMetaData` instead
@@ -3317,7 +3322,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
     ///
     pub fn setIncomingMetaData(self: KIO__ForwardingWorkerBase, _metaData: anytype) void {
         comptime _ = @TypeOf(_metaData)._is_KIO__MetaData;
-        qtc.KIO__WorkerBase_SetIncomingMetaData(@ptrCast(self.ptr), @ptrCast(_metaData.ptr));
+        qtc.KIO__WorkerBase_SetIncomingMetaData(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(_metaData.ptr));
     }
 
     /// ### DEPRECATED: Use `messageBox3` instead
@@ -3347,7 +3352,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = title.len,
             .data = title.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox3(@ptrCast(self.ptr), @bitCast(typeVal), text_str, title_str);
+        return qtc.KIO__WorkerBase_MessageBox3(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(typeVal), text_str, title_str);
     }
 
     /// ### DEPRECATED: Use `messageBox4` instead
@@ -3383,7 +3388,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = primaryActionText.len,
             .data = primaryActionText.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox4(@ptrCast(self.ptr), @bitCast(typeVal), text_str, title_str, primaryActionText_str);
+        return qtc.KIO__WorkerBase_MessageBox4(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(typeVal), text_str, title_str, primaryActionText_str);
     }
 
     /// ### DEPRECATED: Use `messageBox5` instead
@@ -3425,7 +3430,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = secondaryActionText.len,
             .data = secondaryActionText.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox5(@ptrCast(self.ptr), @bitCast(typeVal), text_str, title_str, primaryActionText_str, secondaryActionText_str);
+        return qtc.KIO__WorkerBase_MessageBox5(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(typeVal), text_str, title_str, primaryActionText_str, secondaryActionText_str);
     }
 
     /// ### DEPRECATED: Use `messageBox32` instead
@@ -3455,7 +3460,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = title.len,
             .data = title.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox32(@ptrCast(self.ptr), text_str, @bitCast(typeVal), title_str);
+        return qtc.KIO__WorkerBase_MessageBox32(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), text_str, @bitCast(typeVal), title_str);
     }
 
     /// ### DEPRECATED: Use `messageBox42` instead
@@ -3491,7 +3496,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = primaryActionText.len,
             .data = primaryActionText.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox42(@ptrCast(self.ptr), text_str, @bitCast(typeVal), title_str, primaryActionText_str);
+        return qtc.KIO__WorkerBase_MessageBox42(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), text_str, @bitCast(typeVal), title_str, primaryActionText_str);
     }
 
     /// ### DEPRECATED: Use `messageBox52` instead
@@ -3533,7 +3538,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = secondaryActionText.len,
             .data = secondaryActionText.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox52(@ptrCast(self.ptr), text_str, @bitCast(typeVal), title_str, primaryActionText_str, secondaryActionText_str);
+        return qtc.KIO__WorkerBase_MessageBox52(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), text_str, @bitCast(typeVal), title_str, primaryActionText_str, secondaryActionText_str);
     }
 
     /// ### DEPRECATED: Use `messageBox6` instead
@@ -3581,7 +3586,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = dontAskAgainName.len,
             .data = dontAskAgainName.ptr,
         };
-        return qtc.KIO__WorkerBase_MessageBox6(@ptrCast(self.ptr), text_str, @bitCast(typeVal), title_str, primaryActionText_str, secondaryActionText_str, dontAskAgainName_str);
+        return qtc.KIO__WorkerBase_MessageBox6(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), text_str, @bitCast(typeVal), title_str, primaryActionText_str, secondaryActionText_str, dontAskAgainName_str);
     }
 
     /// ### DEPRECATED: Use `configValue22` instead
@@ -3611,7 +3616,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = defaultValue.len,
             .data = defaultValue.ptr,
         };
-        var _str = qtc.KIO__WorkerBase_ConfigValue22(@ptrCast(self.ptr), key_str, defaultValue_str);
+        var _str = qtc.KIO__WorkerBase_ConfigValue22(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), key_str, defaultValue_str);
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("KIO__ForwardingWorkerBase.configValue22: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -3639,7 +3644,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = _data.len,
             .data = _data.ptr,
         };
-        qtc.KIO__WorkerBase_SetTimeoutSpecialCommand2(@ptrCast(self.ptr), @bitCast(timeout), data_str);
+        qtc.KIO__WorkerBase_SetTimeoutSpecialCommand2(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(timeout), data_str);
     }
 
     /// ### DEPRECATED: Use `openPasswordDialog2` instead
@@ -3664,7 +3669,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = errorMsg.len,
             .data = errorMsg.ptr,
         };
-        return qtc.KIO__WorkerBase_OpenPasswordDialog2(@ptrCast(self.ptr), @ptrCast(info.ptr), errorMsg_str);
+        return qtc.KIO__WorkerBase_OpenPasswordDialog2(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @ptrCast(info.ptr), errorMsg_str);
     }
 
     /// ### DEPRECATED: Use `waitForAnswer4` instead
@@ -3692,7 +3697,7 @@ pub const KIO__ForwardingWorkerBase = extern struct {
             .len = _data.len,
             .data = _data.ptr,
         };
-        return qtc.KIO__WorkerBase_WaitForAnswer4(@ptrCast(self.ptr), @bitCast(expected1), @bitCast(expected2), data_str, @ptrCast(pCmd));
+        return qtc.KIO__WorkerBase_WaitForAnswer4(qtc.KIO__ForwardingWorkerBase_AsKIO__WorkerBase(self.ptr), @bitCast(expected1), @bitCast(expected2), data_str, @ptrCast(pCmd));
     }
 
     /// ### DEPRECATED: Use `event` instead

@@ -52,6 +52,11 @@ pub const QWindow = extern struct {
     pub const _is_QObject = {};
     pub const _is_QSurface = {};
 
+    /// Pointer to the QSurface base of this object
+    pub fn _as_QSurface(self: QWindow) QtC.QSurface {
+        return qtc.QWindow_AsQSurface(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -4960,7 +4965,7 @@ pub const QWindow = extern struct {
     /// ` qsurface_enums.SurfaceClass `
     ///
     pub fn surfaceClass(self: QWindow) i32 {
-        return qtc.QSurface_SurfaceClass(@ptrCast(self.ptr));
+        return qtc.QSurface_SurfaceClass(qtc.QWindow_AsQSurface(self.ptr));
     }
 
     /// ### DEPRECATED: Use `supportsOpenGL` instead
@@ -4976,7 +4981,7 @@ pub const QWindow = extern struct {
     /// ` self: QWindow `
     ///
     pub fn supportsOpenGL(self: QWindow) bool {
-        return qtc.QSurface_SupportsOpenGL(@ptrCast(self.ptr));
+        return qtc.QSurface_SupportsOpenGL(qtc.QWindow_AsQSurface(self.ptr));
     }
 
     /// ### DEPRECATED: Use `eventFilter` instead

@@ -54,6 +54,11 @@ pub const QGraphicsSvgItem = extern struct {
     pub const _is_QObject = {};
     pub const _is_QGraphicsItem = {};
 
+    /// Pointer to the QGraphicsItem base of this object
+    pub fn _as_QGraphicsItem(self: QGraphicsSvgItem) QtC.QGraphicsItem {
+        return qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -94,7 +99,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn new3(_parentItem: anytype) QGraphicsSvgItem {
         comptime _ = @TypeOf(_parentItem)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsSvgItem_new3(@ptrCast(_parentItem.ptr)) };
+        return .{ .ptr = qtc.QGraphicsSvgItem_new3(_parentItem._as_QGraphicsItem()) };
     }
 
     /// ### DEPRECATED: Use `new4` instead
@@ -115,7 +120,7 @@ pub const QGraphicsSvgItem = extern struct {
             .data = fileName.ptr,
         };
         comptime _ = @TypeOf(_parentItem)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsSvgItem_new4(fileName_str, @ptrCast(_parentItem.ptr)) };
+        return .{ .ptr = qtc.QGraphicsSvgItem_new4(fileName_str, _parentItem._as_QGraphicsItem()) };
     }
 
     /// ### DEPRECATED: Use `metaObject` instead
@@ -2079,7 +2084,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn scene(self: QGraphicsSvgItem) QGraphicsScene {
-        return .{ .ptr = qtc.QGraphicsItem_Scene(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Scene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `parentItem` instead
@@ -2095,7 +2100,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn parentItem(self: QGraphicsSvgItem) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_ParentItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ParentItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `topLevelItem` instead
@@ -2111,7 +2116,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn topLevelItem(self: QGraphicsSvgItem) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_TopLevelItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_TopLevelItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `parentObject` instead
@@ -2127,7 +2132,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn parentObject(self: QGraphicsSvgItem) QGraphicsObject {
-        return .{ .ptr = qtc.QGraphicsItem_ParentObject(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ParentObject(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `parentWidget` instead
@@ -2143,7 +2148,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn parentWidget(self: QGraphicsSvgItem) QGraphicsWidget {
-        return .{ .ptr = qtc.QGraphicsItem_ParentWidget(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ParentWidget(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `topLevelWidget` instead
@@ -2159,7 +2164,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn topLevelWidget(self: QGraphicsSvgItem) QGraphicsWidget {
-        return .{ .ptr = qtc.QGraphicsItem_TopLevelWidget(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_TopLevelWidget(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `window` instead
@@ -2175,7 +2180,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn window(self: QGraphicsSvgItem) QGraphicsWidget {
-        return .{ .ptr = qtc.QGraphicsItem_Window(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Window(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `panel` instead
@@ -2191,7 +2196,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn panel(self: QGraphicsSvgItem) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_Panel(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Panel(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setParentItem` instead
@@ -2210,7 +2215,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setParentItem(self: QGraphicsSvgItem, _parent: anytype) void {
         comptime _ = @TypeOf(_parent)._is_QGraphicsItem;
-        qtc.QGraphicsItem_SetParentItem(@ptrCast(self.ptr), @ptrCast(_parent.ptr));
+        qtc.QGraphicsItem_SetParentItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), _parent._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `childItems` instead
@@ -2228,7 +2233,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn childItems(self: QGraphicsSvgItem, allocator: std.mem.Allocator) []QGraphicsItem {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_ChildItems(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_ChildItems(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsSvgItem.childItems: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -2250,7 +2255,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isWidget(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsWidget(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsWidget(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isWindow` instead
@@ -2266,7 +2271,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isWindow(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsWindow(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsWindow(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isPanel` instead
@@ -2282,7 +2287,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isPanel(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsPanel(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsPanel(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `toGraphicsObject` instead
@@ -2298,7 +2303,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn toGraphicsObject(self: QGraphicsSvgItem) QGraphicsObject {
-        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `toGraphicsObject2` instead
@@ -2314,7 +2319,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn toGraphicsObject2(self: QGraphicsSvgItem) QGraphicsObject {
-        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject2(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `group` instead
@@ -2330,7 +2335,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn group(self: QGraphicsSvgItem) QGraphicsItemGroup {
-        return .{ .ptr = qtc.QGraphicsItem_Group(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Group(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setGroup` instead
@@ -2349,7 +2354,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setGroup(self: QGraphicsSvgItem, _group: anytype) void {
         comptime _ = @TypeOf(_group)._is_QGraphicsItemGroup;
-        qtc.QGraphicsItem_SetGroup(@ptrCast(self.ptr), @ptrCast(_group.ptr));
+        qtc.QGraphicsItem_SetGroup(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_group.ptr));
     }
 
     /// ### DEPRECATED: Use `flags` instead
@@ -2369,7 +2374,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` flag of qgraphicsitem_enums.GraphicsItemFlag `
     ///
     pub fn flags(self: QGraphicsSvgItem) i32 {
-        return qtc.QGraphicsItem_Flags(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Flags(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setFlag` instead
@@ -2387,7 +2392,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` flag: qgraphicsitem_enums.GraphicsItemFlag `
     ///
     pub fn setFlag(self: QGraphicsSvgItem, flag: i32) void {
-        qtc.QGraphicsItem_SetFlag(@ptrCast(self.ptr), @bitCast(flag));
+        qtc.QGraphicsItem_SetFlag(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(flag));
     }
 
     /// ### DEPRECATED: Use `setFlags` instead
@@ -2405,7 +2410,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _flags: flag of qgraphicsitem_enums.GraphicsItemFlag `
     ///
     pub fn setFlags(self: QGraphicsSvgItem, _flags: i32) void {
-        qtc.QGraphicsItem_SetFlags(@ptrCast(self.ptr), @bitCast(_flags));
+        qtc.QGraphicsItem_SetFlags(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_flags));
     }
 
     /// ### DEPRECATED: Use `cacheMode` instead
@@ -2425,7 +2430,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` qgraphicsitem_enums.CacheMode `
     ///
     pub fn cacheMode(self: QGraphicsSvgItem) i32 {
-        return qtc.QGraphicsItem_CacheMode(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_CacheMode(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setCacheMode` instead
@@ -2443,7 +2448,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` mode: qgraphicsitem_enums.CacheMode `
     ///
     pub fn setCacheMode(self: QGraphicsSvgItem, mode: i32) void {
-        qtc.QGraphicsItem_SetCacheMode(@ptrCast(self.ptr), @bitCast(mode));
+        qtc.QGraphicsItem_SetCacheMode(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(mode));
     }
 
     /// ### DEPRECATED: Use `panelModality` instead
@@ -2463,7 +2468,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` qgraphicsitem_enums.PanelModality `
     ///
     pub fn panelModality(self: QGraphicsSvgItem) i32 {
-        return qtc.QGraphicsItem_PanelModality(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_PanelModality(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setPanelModality` instead
@@ -2481,7 +2486,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _panelModality: qgraphicsitem_enums.PanelModality `
     ///
     pub fn setPanelModality(self: QGraphicsSvgItem, _panelModality: i32) void {
-        qtc.QGraphicsItem_SetPanelModality(@ptrCast(self.ptr), @bitCast(_panelModality));
+        qtc.QGraphicsItem_SetPanelModality(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_panelModality));
     }
 
     /// ### DEPRECATED: Use `isBlockedByModalPanel` instead
@@ -2497,7 +2502,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isBlockedByModalPanel(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsBlockedByModalPanel(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsBlockedByModalPanel(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `toolTip` instead
@@ -2515,7 +2520,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn toolTip(self: QGraphicsSvgItem, allocator: std.mem.Allocator) []const u8 {
-        var _str = qtc.QGraphicsItem_ToolTip(@ptrCast(self.ptr));
+        var _str = qtc.QGraphicsItem_ToolTip(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("QGraphicsSvgItem.toolTip: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -2541,7 +2546,7 @@ pub const QGraphicsSvgItem = extern struct {
             .len = _toolTip.len,
             .data = _toolTip.ptr,
         };
-        qtc.QGraphicsItem_SetToolTip(@ptrCast(self.ptr), toolTip_str);
+        qtc.QGraphicsItem_SetToolTip(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), toolTip_str);
     }
 
     /// ### DEPRECATED: Use `cursor` instead
@@ -2557,7 +2562,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn cursor(self: QGraphicsSvgItem) QCursor {
-        return .{ .ptr = qtc.QGraphicsItem_Cursor(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Cursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setCursor` instead
@@ -2576,7 +2581,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setCursor(self: QGraphicsSvgItem, _cursor: anytype) void {
         comptime _ = @TypeOf(_cursor)._is_QCursor;
-        qtc.QGraphicsItem_SetCursor(@ptrCast(self.ptr), @ptrCast(_cursor.ptr));
+        qtc.QGraphicsItem_SetCursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_cursor.ptr));
     }
 
     /// ### DEPRECATED: Use `hasCursor` instead
@@ -2592,7 +2597,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn hasCursor(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_HasCursor(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_HasCursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `unsetCursor` instead
@@ -2608,7 +2613,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn unsetCursor(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_UnsetCursor(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_UnsetCursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isVisible` instead
@@ -2624,7 +2629,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isVisible(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsVisible(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsVisible(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isVisibleTo` instead
@@ -2643,7 +2648,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn isVisibleTo(self: QGraphicsSvgItem, _parent: anytype) bool {
         comptime _ = @TypeOf(_parent)._is_QGraphicsItem;
-        return qtc.QGraphicsItem_IsVisibleTo(@ptrCast(self.ptr), @ptrCast(_parent.ptr));
+        return qtc.QGraphicsItem_IsVisibleTo(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), _parent._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `setVisible` instead
@@ -2661,7 +2666,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` visible: bool `
     ///
     pub fn setVisible(self: QGraphicsSvgItem, visible: bool) void {
-        qtc.QGraphicsItem_SetVisible(@ptrCast(self.ptr), visible);
+        qtc.QGraphicsItem_SetVisible(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), visible);
     }
 
     /// ### DEPRECATED: Use `hide` instead
@@ -2677,7 +2682,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn hide(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_Hide(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_Hide(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `show` instead
@@ -2693,7 +2698,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn show(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_Show(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_Show(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isEnabled` instead
@@ -2709,7 +2714,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isEnabled(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsEnabled(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsEnabled(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setEnabled` instead
@@ -2727,7 +2732,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setEnabled(self: QGraphicsSvgItem, enabled: bool) void {
-        qtc.QGraphicsItem_SetEnabled(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetEnabled(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `isSelected` instead
@@ -2743,7 +2748,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isSelected(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsSelected(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsSelected(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setSelected` instead
@@ -2761,7 +2766,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` selected: bool `
     ///
     pub fn setSelected(self: QGraphicsSvgItem, selected: bool) void {
-        qtc.QGraphicsItem_SetSelected(@ptrCast(self.ptr), selected);
+        qtc.QGraphicsItem_SetSelected(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), selected);
     }
 
     /// ### DEPRECATED: Use `acceptDrops` instead
@@ -2777,7 +2782,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn acceptDrops(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_AcceptDrops(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptDrops(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptDrops` instead
@@ -2795,7 +2800,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` on: bool `
     ///
     pub fn setAcceptDrops(self: QGraphicsSvgItem, on: bool) void {
-        qtc.QGraphicsItem_SetAcceptDrops(@ptrCast(self.ptr), on);
+        qtc.QGraphicsItem_SetAcceptDrops(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), on);
     }
 
     /// ### DEPRECATED: Use `opacity` instead
@@ -2811,7 +2816,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn opacity(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_Opacity(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Opacity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `effectiveOpacity` instead
@@ -2827,7 +2832,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn effectiveOpacity(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_EffectiveOpacity(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_EffectiveOpacity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setOpacity` instead
@@ -2845,7 +2850,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _opacity: f64 `
     ///
     pub fn setOpacity(self: QGraphicsSvgItem, _opacity: f64) void {
-        qtc.QGraphicsItem_SetOpacity(@ptrCast(self.ptr), @bitCast(_opacity));
+        qtc.QGraphicsItem_SetOpacity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_opacity));
     }
 
     /// ### DEPRECATED: Use `graphicsEffect` instead
@@ -2861,7 +2866,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn graphicsEffect(self: QGraphicsSvgItem) QGraphicsEffect {
-        return .{ .ptr = qtc.QGraphicsItem_GraphicsEffect(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_GraphicsEffect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setGraphicsEffect` instead
@@ -2880,7 +2885,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setGraphicsEffect(self: QGraphicsSvgItem, effect: anytype) void {
         comptime _ = @TypeOf(effect)._is_QGraphicsEffect;
-        qtc.QGraphicsItem_SetGraphicsEffect(@ptrCast(self.ptr), @ptrCast(effect.ptr));
+        qtc.QGraphicsItem_SetGraphicsEffect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(effect.ptr));
     }
 
     /// ### DEPRECATED: Use `acceptedMouseButtons` instead
@@ -2900,7 +2905,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` flag of qnamespace_enums.MouseButton `
     ///
     pub fn acceptedMouseButtons(self: QGraphicsSvgItem) i32 {
-        return qtc.QGraphicsItem_AcceptedMouseButtons(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptedMouseButtons(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptedMouseButtons` instead
@@ -2918,7 +2923,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` buttons: flag of qnamespace_enums.MouseButton `
     ///
     pub fn setAcceptedMouseButtons(self: QGraphicsSvgItem, buttons: i32) void {
-        qtc.QGraphicsItem_SetAcceptedMouseButtons(@ptrCast(self.ptr), @bitCast(buttons));
+        qtc.QGraphicsItem_SetAcceptedMouseButtons(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(buttons));
     }
 
     /// ### DEPRECATED: Use `acceptHoverEvents` instead
@@ -2934,7 +2939,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn acceptHoverEvents(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_AcceptHoverEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptHoverEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptHoverEvents` instead
@@ -2952,7 +2957,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setAcceptHoverEvents(self: QGraphicsSvgItem, enabled: bool) void {
-        qtc.QGraphicsItem_SetAcceptHoverEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetAcceptHoverEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `acceptTouchEvents` instead
@@ -2968,7 +2973,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn acceptTouchEvents(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_AcceptTouchEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptTouchEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptTouchEvents` instead
@@ -2986,7 +2991,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setAcceptTouchEvents(self: QGraphicsSvgItem, enabled: bool) void {
-        qtc.QGraphicsItem_SetAcceptTouchEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetAcceptTouchEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `filtersChildEvents` instead
@@ -3002,7 +3007,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn filtersChildEvents(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_FiltersChildEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_FiltersChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setFiltersChildEvents` instead
@@ -3020,7 +3025,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setFiltersChildEvents(self: QGraphicsSvgItem, enabled: bool) void {
-        qtc.QGraphicsItem_SetFiltersChildEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetFiltersChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `handlesChildEvents` instead
@@ -3036,7 +3041,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn handlesChildEvents(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_HandlesChildEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_HandlesChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setHandlesChildEvents` instead
@@ -3054,7 +3059,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setHandlesChildEvents(self: QGraphicsSvgItem, enabled: bool) void {
-        qtc.QGraphicsItem_SetHandlesChildEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetHandlesChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `isActive` instead
@@ -3070,7 +3075,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isActive(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsActive(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsActive(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setActive` instead
@@ -3088,7 +3093,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` active: bool `
     ///
     pub fn setActive(self: QGraphicsSvgItem, active: bool) void {
-        qtc.QGraphicsItem_SetActive(@ptrCast(self.ptr), active);
+        qtc.QGraphicsItem_SetActive(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), active);
     }
 
     /// ### DEPRECATED: Use `hasFocus` instead
@@ -3104,7 +3109,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn hasFocus(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_HasFocus(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_HasFocus(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setFocus` instead
@@ -3120,7 +3125,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn setFocus(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_SetFocus(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_SetFocus(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `clearFocus` instead
@@ -3136,7 +3141,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn clearFocus(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_ClearFocus(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_ClearFocus(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `focusProxy` instead
@@ -3152,7 +3157,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn focusProxy(self: QGraphicsSvgItem) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_FocusProxy(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_FocusProxy(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setFocusProxy` instead
@@ -3171,7 +3176,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setFocusProxy(self: QGraphicsSvgItem, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsItem_SetFocusProxy(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsItem_SetFocusProxy(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `focusItem` instead
@@ -3187,7 +3192,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn focusItem(self: QGraphicsSvgItem) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_FocusItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_FocusItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `focusScopeItem` instead
@@ -3203,7 +3208,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn focusScopeItem(self: QGraphicsSvgItem) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_FocusScopeItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_FocusScopeItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `grabMouse` instead
@@ -3219,7 +3224,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn grabMouse(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_GrabMouse(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_GrabMouse(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `ungrabMouse` instead
@@ -3235,7 +3240,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn ungrabMouse(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_UngrabMouse(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_UngrabMouse(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `grabKeyboard` instead
@@ -3251,7 +3256,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn grabKeyboard(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_GrabKeyboard(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_GrabKeyboard(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `ungrabKeyboard` instead
@@ -3267,7 +3272,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn ungrabKeyboard(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_UngrabKeyboard(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_UngrabKeyboard(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `pos` instead
@@ -3283,7 +3288,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn pos(self: QGraphicsSvgItem) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_Pos(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Pos(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `x` instead
@@ -3299,7 +3304,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn x(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_X(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_X(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setX` instead
@@ -3317,7 +3322,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _x: f64 `
     ///
     pub fn setX(self: QGraphicsSvgItem, _x: f64) void {
-        qtc.QGraphicsItem_SetX(@ptrCast(self.ptr), @bitCast(_x));
+        qtc.QGraphicsItem_SetX(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x));
     }
 
     /// ### DEPRECATED: Use `y` instead
@@ -3333,7 +3338,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn y(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_Y(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Y(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setY` instead
@@ -3351,7 +3356,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _y: f64 `
     ///
     pub fn setY(self: QGraphicsSvgItem, _y: f64) void {
-        qtc.QGraphicsItem_SetY(@ptrCast(self.ptr), @bitCast(_y));
+        qtc.QGraphicsItem_SetY(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_y));
     }
 
     /// ### DEPRECATED: Use `scenePos` instead
@@ -3367,7 +3372,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn scenePos(self: QGraphicsSvgItem) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_ScenePos(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ScenePos(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setPos` instead
@@ -3386,7 +3391,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setPos(self: QGraphicsSvgItem, _pos: anytype) void {
         comptime _ = @TypeOf(_pos)._is_QPointF;
-        qtc.QGraphicsItem_SetPos(@ptrCast(self.ptr), @ptrCast(_pos.ptr));
+        qtc.QGraphicsItem_SetPos(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_pos.ptr));
     }
 
     /// ### DEPRECATED: Use `setPos2` instead
@@ -3406,7 +3411,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _y: f64 `
     ///
     pub fn setPos2(self: QGraphicsSvgItem, _x: f64, _y: f64) void {
-        qtc.QGraphicsItem_SetPos2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y));
+        qtc.QGraphicsItem_SetPos2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y));
     }
 
     /// ### DEPRECATED: Use `moveBy` instead
@@ -3426,7 +3431,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` dy: f64 `
     ///
     pub fn moveBy(self: QGraphicsSvgItem, dx: f64, dy: f64) void {
-        qtc.QGraphicsItem_MoveBy(@ptrCast(self.ptr), @bitCast(dx), @bitCast(dy));
+        qtc.QGraphicsItem_MoveBy(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(dx), @bitCast(dy));
     }
 
     /// ### DEPRECATED: Use `ensureVisible` instead
@@ -3442,7 +3447,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn ensureVisible(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_EnsureVisible(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_EnsureVisible(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `ensureVisible2` instead
@@ -3466,7 +3471,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` h: f64 `
     ///
     pub fn ensureVisible2(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64) void {
-        qtc.QGraphicsItem_EnsureVisible2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
+        qtc.QGraphicsItem_EnsureVisible2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
     }
 
     /// ### DEPRECATED: Use `transform` instead
@@ -3482,7 +3487,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn transform(self: QGraphicsSvgItem) QTransform {
-        return .{ .ptr = qtc.QGraphicsItem_Transform(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Transform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `sceneTransform` instead
@@ -3498,7 +3503,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn sceneTransform(self: QGraphicsSvgItem) QTransform {
-        return .{ .ptr = qtc.QGraphicsItem_SceneTransform(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_SceneTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `deviceTransform` instead
@@ -3517,7 +3522,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn deviceTransform(self: QGraphicsSvgItem, viewportTransform: anytype) QTransform {
         comptime _ = @TypeOf(viewportTransform)._is_QTransform;
-        return .{ .ptr = qtc.QGraphicsItem_DeviceTransform(@ptrCast(self.ptr), @ptrCast(viewportTransform.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_DeviceTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(viewportTransform.ptr)) };
     }
 
     /// ### DEPRECATED: Use `itemTransform` instead
@@ -3536,7 +3541,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn itemTransform(self: QGraphicsSvgItem, other: anytype) QTransform {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_ItemTransform(@ptrCast(self.ptr), @ptrCast(other.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ItemTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), other._as_QGraphicsItem()) };
     }
 
     /// ### DEPRECATED: Use `setTransform` instead
@@ -3555,7 +3560,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setTransform(self: QGraphicsSvgItem, matrix: anytype) void {
         comptime _ = @TypeOf(matrix)._is_QTransform;
-        qtc.QGraphicsItem_SetTransform(@ptrCast(self.ptr), @ptrCast(matrix.ptr));
+        qtc.QGraphicsItem_SetTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(matrix.ptr));
     }
 
     /// ### DEPRECATED: Use `resetTransform` instead
@@ -3571,7 +3576,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn resetTransform(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_ResetTransform(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_ResetTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setRotation` instead
@@ -3589,7 +3594,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` angle: f64 `
     ///
     pub fn setRotation(self: QGraphicsSvgItem, angle: f64) void {
-        qtc.QGraphicsItem_SetRotation(@ptrCast(self.ptr), @bitCast(angle));
+        qtc.QGraphicsItem_SetRotation(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(angle));
     }
 
     /// ### DEPRECATED: Use `rotation` instead
@@ -3605,7 +3610,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn rotation(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_Rotation(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Rotation(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setScale` instead
@@ -3623,7 +3628,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _scale: f64 `
     ///
     pub fn setScale(self: QGraphicsSvgItem, _scale: f64) void {
-        qtc.QGraphicsItem_SetScale(@ptrCast(self.ptr), @bitCast(_scale));
+        qtc.QGraphicsItem_SetScale(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_scale));
     }
 
     /// ### DEPRECATED: Use `scale` instead
@@ -3639,7 +3644,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn scale(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_Scale(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Scale(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `transformations` instead
@@ -3657,7 +3662,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn transformations(self: QGraphicsSvgItem, allocator: std.mem.Allocator) []QGraphicsTransform {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_Transformations(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_Transformations(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsTransform, _arr.len) catch @panic("QGraphicsSvgItem.transformations: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsTransform = @ptrCast(@alignCast(_arr.data));
@@ -3685,7 +3690,7 @@ pub const QGraphicsSvgItem = extern struct {
             .len = _transformations.len,
             .data = @ptrCast(_transformations.ptr),
         };
-        qtc.QGraphicsItem_SetTransformations(@ptrCast(self.ptr), transformations_list);
+        qtc.QGraphicsItem_SetTransformations(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), transformations_list);
     }
 
     /// ### DEPRECATED: Use `transformOriginPoint` instead
@@ -3701,7 +3706,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn transformOriginPoint(self: QGraphicsSvgItem) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_TransformOriginPoint(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_TransformOriginPoint(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setTransformOriginPoint` instead
@@ -3720,7 +3725,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setTransformOriginPoint(self: QGraphicsSvgItem, origin: anytype) void {
         comptime _ = @TypeOf(origin)._is_QPointF;
-        qtc.QGraphicsItem_SetTransformOriginPoint(@ptrCast(self.ptr), @ptrCast(origin.ptr));
+        qtc.QGraphicsItem_SetTransformOriginPoint(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(origin.ptr));
     }
 
     /// ### DEPRECATED: Use `setTransformOriginPoint2` instead
@@ -3740,7 +3745,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` ay: f64 `
     ///
     pub fn setTransformOriginPoint2(self: QGraphicsSvgItem, ax: f64, ay: f64) void {
-        qtc.QGraphicsItem_SetTransformOriginPoint2(@ptrCast(self.ptr), @bitCast(ax), @bitCast(ay));
+        qtc.QGraphicsItem_SetTransformOriginPoint2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(ax), @bitCast(ay));
     }
 
     /// ### DEPRECATED: Use `zValue` instead
@@ -3756,7 +3761,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn zValue(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_ZValue(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_ZValue(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setZValue` instead
@@ -3774,7 +3779,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` z: f64 `
     ///
     pub fn setZValue(self: QGraphicsSvgItem, z: f64) void {
-        qtc.QGraphicsItem_SetZValue(@ptrCast(self.ptr), @bitCast(z));
+        qtc.QGraphicsItem_SetZValue(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(z));
     }
 
     /// ### DEPRECATED: Use `stackBefore` instead
@@ -3793,7 +3798,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn stackBefore(self: QGraphicsSvgItem, sibling: anytype) void {
         comptime _ = @TypeOf(sibling)._is_QGraphicsItem;
-        qtc.QGraphicsItem_StackBefore(@ptrCast(self.ptr), @ptrCast(sibling.ptr));
+        qtc.QGraphicsItem_StackBefore(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), sibling._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `childrenBoundingRect` instead
@@ -3809,7 +3814,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn childrenBoundingRect(self: QGraphicsSvgItem) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_ChildrenBoundingRect(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ChildrenBoundingRect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `sceneBoundingRect` instead
@@ -3825,7 +3830,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn sceneBoundingRect(self: QGraphicsSvgItem) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_SceneBoundingRect(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_SceneBoundingRect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `isClipped` instead
@@ -3841,7 +3846,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isClipped(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsClipped(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsClipped(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `clipPath` instead
@@ -3857,7 +3862,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn clipPath(self: QGraphicsSvgItem) QPainterPath {
-        return .{ .ptr = qtc.QGraphicsItem_ClipPath(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ClipPath(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `collidingItems` instead
@@ -3875,7 +3880,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn collidingItems(self: QGraphicsSvgItem, allocator: std.mem.Allocator) []QGraphicsItem {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsSvgItem.collidingItems: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -3897,7 +3902,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isObscured(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsObscured(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsObscured(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isObscured2` instead
@@ -3921,7 +3926,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` h: f64 `
     ///
     pub fn isObscured2(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64) bool {
-        return qtc.QGraphicsItem_IsObscured2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
+        return qtc.QGraphicsItem_IsObscured2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
     }
 
     /// ### DEPRECATED: Use `boundingRegion` instead
@@ -3940,7 +3945,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn boundingRegion(self: QGraphicsSvgItem, itemToDeviceTransform: anytype) QRegion {
         comptime _ = @TypeOf(itemToDeviceTransform)._is_QTransform;
-        return .{ .ptr = qtc.QGraphicsItem_BoundingRegion(@ptrCast(self.ptr), @ptrCast(itemToDeviceTransform.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_BoundingRegion(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(itemToDeviceTransform.ptr)) };
     }
 
     /// ### DEPRECATED: Use `boundingRegionGranularity` instead
@@ -3956,7 +3961,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn boundingRegionGranularity(self: QGraphicsSvgItem) f64 {
-        return qtc.QGraphicsItem_BoundingRegionGranularity(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_BoundingRegionGranularity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setBoundingRegionGranularity` instead
@@ -3974,7 +3979,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` granularity: f64 `
     ///
     pub fn setBoundingRegionGranularity(self: QGraphicsSvgItem, granularity: f64) void {
-        qtc.QGraphicsItem_SetBoundingRegionGranularity(@ptrCast(self.ptr), @bitCast(granularity));
+        qtc.QGraphicsItem_SetBoundingRegionGranularity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(granularity));
     }
 
     /// ### DEPRECATED: Use `update` instead
@@ -3990,7 +3995,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn update(self: QGraphicsSvgItem) void {
-        qtc.QGraphicsItem_Update(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_Update(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `update2` instead
@@ -4014,7 +4019,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` height: f64 `
     ///
     pub fn update2(self: QGraphicsSvgItem, _x: f64, _y: f64, width: f64, height: f64) void {
-        qtc.QGraphicsItem_Update2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(width), @bitCast(height));
+        qtc.QGraphicsItem_Update2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(width), @bitCast(height));
     }
 
     /// ### DEPRECATED: Use `scroll` instead
@@ -4034,7 +4039,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` dy: f64 `
     ///
     pub fn scroll(self: QGraphicsSvgItem, dx: f64, dy: f64) void {
-        qtc.QGraphicsItem_Scroll(@ptrCast(self.ptr), @bitCast(dx), @bitCast(dy));
+        qtc.QGraphicsItem_Scroll(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(dx), @bitCast(dy));
     }
 
     /// ### DEPRECATED: Use `mapToItem` instead
@@ -4056,7 +4061,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn mapToItem(self: QGraphicsSvgItem, item: anytype, point: anytype) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapToItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToParent` instead
@@ -4075,7 +4080,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapToParent(self: QGraphicsSvgItem, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapToParent(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToScene` instead
@@ -4094,7 +4099,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapToScene(self: QGraphicsSvgItem, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapToScene(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToItem` instead
@@ -4116,7 +4121,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn mapRectToItem(self: QGraphicsSvgItem, item: anytype, rect: anytype) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToParent` instead
@@ -4135,7 +4140,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapRectToParent(self: QGraphicsSvgItem, rect: anytype) QRectF {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent(@ptrCast(self.ptr), @ptrCast(rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToScene` instead
@@ -4154,7 +4159,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapRectToScene(self: QGraphicsSvgItem, rect: anytype) QRectF {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene(@ptrCast(self.ptr), @ptrCast(rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToItem4` instead
@@ -4176,7 +4181,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn mapToItem4(self: QGraphicsSvgItem, item: anytype, path: anytype) QPainterPath {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapToItem4(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToItem4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToParent4` instead
@@ -4195,7 +4200,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapToParent4(self: QGraphicsSvgItem, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapToParent4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToParent4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToScene4` instead
@@ -4214,7 +4219,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapToScene4(self: QGraphicsSvgItem, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapToScene4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToScene4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromItem` instead
@@ -4236,7 +4241,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn mapFromItem(self: QGraphicsSvgItem, item: anytype, point: anytype) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromParent` instead
@@ -4255,7 +4260,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapFromParent(self: QGraphicsSvgItem, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromParent(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromScene` instead
@@ -4274,7 +4279,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapFromScene(self: QGraphicsSvgItem, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromScene(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromItem` instead
@@ -4296,7 +4301,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn mapRectFromItem(self: QGraphicsSvgItem, item: anytype, rect: anytype) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromParent` instead
@@ -4315,7 +4320,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapRectFromParent(self: QGraphicsSvgItem, rect: anytype) QRectF {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent(@ptrCast(self.ptr), @ptrCast(rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromScene` instead
@@ -4334,7 +4339,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapRectFromScene(self: QGraphicsSvgItem, rect: anytype) QRectF {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene(@ptrCast(self.ptr), @ptrCast(rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromItem4` instead
@@ -4356,7 +4361,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn mapFromItem4(self: QGraphicsSvgItem, item: anytype, path: anytype) QPainterPath {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromItem4(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromItem4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromParent4` instead
@@ -4375,7 +4380,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapFromParent4(self: QGraphicsSvgItem, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromParent4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromParent4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromScene4` instead
@@ -4394,7 +4399,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapFromScene4(self: QGraphicsSvgItem, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromScene4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromScene4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToItem5` instead
@@ -4417,7 +4422,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapToItem5(self: QGraphicsSvgItem, item: anytype, _x: f64, _y: f64) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapToItem5(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToItem5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapToParent5` instead
@@ -4437,7 +4442,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapToParent5(self: QGraphicsSvgItem, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapToParent5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToParent5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapToScene5` instead
@@ -4457,7 +4462,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapToScene5(self: QGraphicsSvgItem, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapToScene5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToScene5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToItem2` instead
@@ -4484,7 +4489,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapRectToItem2(self: QGraphicsSvgItem, item: anytype, _x: f64, _y: f64, w: f64, h: f64) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem2(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToParent2` instead
@@ -4508,7 +4513,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectToParent2(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToScene2` instead
@@ -4532,7 +4537,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectToScene2(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapFromItem5` instead
@@ -4555,7 +4560,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapFromItem5(self: QGraphicsSvgItem, item: anytype, _x: f64, _y: f64) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromItem5(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromItem5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapFromParent5` instead
@@ -4575,7 +4580,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapFromParent5(self: QGraphicsSvgItem, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapFromParent5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromParent5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapFromScene5` instead
@@ -4595,7 +4600,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapFromScene5(self: QGraphicsSvgItem, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapFromScene5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromScene5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromItem2` instead
@@ -4622,7 +4627,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn mapRectFromItem2(self: QGraphicsSvgItem, item: anytype, _x: f64, _y: f64, w: f64, h: f64) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem2(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromParent2` instead
@@ -4646,7 +4651,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectFromParent2(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromScene2` instead
@@ -4670,7 +4675,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectFromScene2(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `isAncestorOf` instead
@@ -4689,7 +4694,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn isAncestorOf(self: QGraphicsSvgItem, child: anytype) bool {
         comptime _ = @TypeOf(child)._is_QGraphicsItem;
-        return qtc.QGraphicsItem_IsAncestorOf(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        return qtc.QGraphicsItem_IsAncestorOf(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), child._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `commonAncestorItem` instead
@@ -4708,7 +4713,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn commonAncestorItem(self: QGraphicsSvgItem, other: anytype) QGraphicsItem {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_CommonAncestorItem(@ptrCast(self.ptr), @ptrCast(other.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_CommonAncestorItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), other._as_QGraphicsItem()) };
     }
 
     /// ### DEPRECATED: Use `isUnderMouse` instead
@@ -4724,7 +4729,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` self: QGraphicsSvgItem `
     ///
     pub fn isUnderMouse(self: QGraphicsSvgItem) bool {
-        return qtc.QGraphicsItem_IsUnderMouse(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsUnderMouse(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `data` instead
@@ -4742,7 +4747,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` key: i32 `
     ///
     pub fn data(self: QGraphicsSvgItem, key: i32) QVariant {
-        return .{ .ptr = qtc.QGraphicsItem_Data(@ptrCast(self.ptr), @bitCast(key)) };
+        return .{ .ptr = qtc.QGraphicsItem_Data(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(key)) };
     }
 
     /// ### DEPRECATED: Use `setData` instead
@@ -4763,7 +4768,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setData(self: QGraphicsSvgItem, key: i32, value: anytype) void {
         comptime _ = @TypeOf(value)._is_QVariant;
-        qtc.QGraphicsItem_SetData(@ptrCast(self.ptr), @bitCast(key), @ptrCast(value.ptr));
+        qtc.QGraphicsItem_SetData(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(key), @ptrCast(value.ptr));
     }
 
     /// ### DEPRECATED: Use `inputMethodHints` instead
@@ -4783,7 +4788,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` flag of qnamespace_enums.InputMethodHint `
     ///
     pub fn inputMethodHints(self: QGraphicsSvgItem) i32 {
-        return qtc.QGraphicsItem_InputMethodHints(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_InputMethodHints(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setInputMethodHints` instead
@@ -4801,7 +4806,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` hints: flag of qnamespace_enums.InputMethodHint `
     ///
     pub fn setInputMethodHints(self: QGraphicsSvgItem, hints: i32) void {
-        qtc.QGraphicsItem_SetInputMethodHints(@ptrCast(self.ptr), @bitCast(hints));
+        qtc.QGraphicsItem_SetInputMethodHints(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(hints));
     }
 
     /// ### DEPRECATED: Use `installSceneEventFilter` instead
@@ -4820,7 +4825,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn installSceneEventFilter(self: QGraphicsSvgItem, filterItem: anytype) void {
         comptime _ = @TypeOf(filterItem)._is_QGraphicsItem;
-        qtc.QGraphicsItem_InstallSceneEventFilter(@ptrCast(self.ptr), @ptrCast(filterItem.ptr));
+        qtc.QGraphicsItem_InstallSceneEventFilter(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), filterItem._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `removeSceneEventFilter` instead
@@ -4839,7 +4844,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn removeSceneEventFilter(self: QGraphicsSvgItem, filterItem: anytype) void {
         comptime _ = @TypeOf(filterItem)._is_QGraphicsItem;
-        qtc.QGraphicsItem_RemoveSceneEventFilter(@ptrCast(self.ptr), @ptrCast(filterItem.ptr));
+        qtc.QGraphicsItem_RemoveSceneEventFilter(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), filterItem._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `setFlag2` instead
@@ -4859,7 +4864,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setFlag2(self: QGraphicsSvgItem, flag: i32, enabled: bool) void {
-        qtc.QGraphicsItem_SetFlag2(@ptrCast(self.ptr), @bitCast(flag), enabled);
+        qtc.QGraphicsItem_SetFlag2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(flag), enabled);
     }
 
     /// ### DEPRECATED: Use `setCacheMode2` instead
@@ -4880,7 +4885,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setCacheMode2(self: QGraphicsSvgItem, mode: i32, cacheSize: anytype) void {
         comptime _ = @TypeOf(cacheSize)._is_QSize;
-        qtc.QGraphicsItem_SetCacheMode2(@ptrCast(self.ptr), @bitCast(mode), @ptrCast(cacheSize.ptr));
+        qtc.QGraphicsItem_SetCacheMode2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(mode), @ptrCast(cacheSize.ptr));
     }
 
     /// ### DEPRECATED: Use `isBlockedByModalPanel1` instead
@@ -4898,7 +4903,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` blockingPanel: *QGraphicsItem.ptr `
     ///
     pub fn isBlockedByModalPanel1(self: QGraphicsSvgItem, blockingPanel: *?*anyopaque) bool {
-        return qtc.QGraphicsItem_IsBlockedByModalPanel1(@ptrCast(self.ptr), @ptrCast(blockingPanel));
+        return qtc.QGraphicsItem_IsBlockedByModalPanel1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(blockingPanel));
     }
 
     /// ### DEPRECATED: Use `setFocus1` instead
@@ -4916,7 +4921,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` focusReason: qnamespace_enums.FocusReason `
     ///
     pub fn setFocus1(self: QGraphicsSvgItem, focusReason: i32) void {
-        qtc.QGraphicsItem_SetFocus1(@ptrCast(self.ptr), @bitCast(focusReason));
+        qtc.QGraphicsItem_SetFocus1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(focusReason));
     }
 
     /// ### DEPRECATED: Use `ensureVisible1` instead
@@ -4935,7 +4940,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn ensureVisible1(self: QGraphicsSvgItem, rect: anytype) void {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        qtc.QGraphicsItem_EnsureVisible1(@ptrCast(self.ptr), @ptrCast(rect.ptr));
+        qtc.QGraphicsItem_EnsureVisible1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr));
     }
 
     /// ### DEPRECATED: Use `ensureVisible22` instead
@@ -4956,7 +4961,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn ensureVisible22(self: QGraphicsSvgItem, rect: anytype, xmargin: i32) void {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        qtc.QGraphicsItem_EnsureVisible22(@ptrCast(self.ptr), @ptrCast(rect.ptr), @bitCast(xmargin));
+        qtc.QGraphicsItem_EnsureVisible22(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr), @bitCast(xmargin));
     }
 
     /// ### DEPRECATED: Use `ensureVisible3` instead
@@ -4979,7 +4984,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn ensureVisible3(self: QGraphicsSvgItem, rect: anytype, xmargin: i32, ymargin: i32) void {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        qtc.QGraphicsItem_EnsureVisible3(@ptrCast(self.ptr), @ptrCast(rect.ptr), @bitCast(xmargin), @bitCast(ymargin));
+        qtc.QGraphicsItem_EnsureVisible3(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr), @bitCast(xmargin), @bitCast(ymargin));
     }
 
     /// ### DEPRECATED: Use `ensureVisible5` instead
@@ -5005,7 +5010,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` xmargin: i32 `
     ///
     pub fn ensureVisible5(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64, xmargin: i32) void {
-        qtc.QGraphicsItem_EnsureVisible5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin));
+        qtc.QGraphicsItem_EnsureVisible5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin));
     }
 
     /// ### DEPRECATED: Use `ensureVisible6` instead
@@ -5033,7 +5038,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` ymargin: i32 `
     ///
     pub fn ensureVisible6(self: QGraphicsSvgItem, _x: f64, _y: f64, w: f64, h: f64, xmargin: i32, ymargin: i32) void {
-        qtc.QGraphicsItem_EnsureVisible6(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin), @bitCast(ymargin));
+        qtc.QGraphicsItem_EnsureVisible6(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin), @bitCast(ymargin));
     }
 
     /// ### DEPRECATED: Use `itemTransform2` instead
@@ -5054,7 +5059,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn itemTransform2(self: QGraphicsSvgItem, other: anytype, ok: *bool) QTransform {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_ItemTransform2(@ptrCast(self.ptr), @ptrCast(other.ptr), @ptrCast(ok)) };
+        return .{ .ptr = qtc.QGraphicsItem_ItemTransform2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), other._as_QGraphicsItem(), @ptrCast(ok)) };
     }
 
     /// ### DEPRECATED: Use `setTransform2` instead
@@ -5075,7 +5080,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn setTransform2(self: QGraphicsSvgItem, matrix: anytype, combine: bool) void {
         comptime _ = @TypeOf(matrix)._is_QTransform;
-        qtc.QGraphicsItem_SetTransform2(@ptrCast(self.ptr), @ptrCast(matrix.ptr), combine);
+        qtc.QGraphicsItem_SetTransform2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(matrix.ptr), combine);
     }
 
     /// ### DEPRECATED: Use `collidingItems1` instead
@@ -5095,7 +5100,7 @@ pub const QGraphicsSvgItem = extern struct {
     /// ` mode: qnamespace_enums.ItemSelectionMode `
     ///
     pub fn collidingItems1(self: QGraphicsSvgItem, allocator: std.mem.Allocator, mode: i32) []QGraphicsItem {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems1(@ptrCast(self.ptr), @bitCast(mode));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(mode));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsSvgItem.collidingItems1: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -5120,7 +5125,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn isObscured1(self: QGraphicsSvgItem, rect: anytype) bool {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        return qtc.QGraphicsItem_IsObscured1(@ptrCast(self.ptr), @ptrCast(rect.ptr));
+        return qtc.QGraphicsItem_IsObscured1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr));
     }
 
     /// ### DEPRECATED: Use `update1` instead
@@ -5139,7 +5144,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn update1(self: QGraphicsSvgItem, rect: anytype) void {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        qtc.QGraphicsItem_Update1(@ptrCast(self.ptr), @ptrCast(rect.ptr));
+        qtc.QGraphicsItem_Update1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(rect.ptr));
     }
 
     /// ### DEPRECATED: Use `scroll3` instead
@@ -5162,7 +5167,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn scroll3(self: QGraphicsSvgItem, dx: f64, dy: f64, rect: anytype) void {
         comptime _ = @TypeOf(rect)._is_QRectF;
-        qtc.QGraphicsItem_Scroll3(@ptrCast(self.ptr), @bitCast(dx), @bitCast(dy), @ptrCast(rect.ptr));
+        qtc.QGraphicsItem_Scroll3(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(dx), @bitCast(dy), @ptrCast(rect.ptr));
     }
 
     /// ### DEPRECATED: Use `event` instead
@@ -5805,7 +5810,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn collidesWithItem(self: QGraphicsSvgItem, other: anytype, mode: i32) bool {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return qtc.QGraphicsSvgItem_CollidesWithItem(@ptrCast(self.ptr), @ptrCast(other.ptr), @bitCast(mode));
+        return qtc.QGraphicsSvgItem_CollidesWithItem(@ptrCast(self.ptr), other._as_QGraphicsItem(), @bitCast(mode));
     }
 
     /// ### DEPRECATED: Use `superCollidesWithItem` instead
@@ -5828,7 +5833,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn superCollidesWithItem(self: QGraphicsSvgItem, other: anytype, mode: i32) bool {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return qtc.QGraphicsSvgItem_SuperCollidesWithItem(@ptrCast(self.ptr), @ptrCast(other.ptr), @bitCast(mode));
+        return qtc.QGraphicsSvgItem_SuperCollidesWithItem(@ptrCast(self.ptr), other._as_QGraphicsItem(), @bitCast(mode));
     }
 
     /// ### DEPRECATED: Use `onCollidesWithItem` instead
@@ -5935,7 +5940,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn isObscuredBy(self: QGraphicsSvgItem, item: anytype) bool {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return qtc.QGraphicsSvgItem_IsObscuredBy(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QGraphicsSvgItem_IsObscuredBy(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `superIsObscuredBy` instead
@@ -5956,7 +5961,7 @@ pub const QGraphicsSvgItem = extern struct {
     ///
     pub fn superIsObscuredBy(self: QGraphicsSvgItem, item: anytype) bool {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return qtc.QGraphicsSvgItem_SuperIsObscuredBy(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QGraphicsSvgItem_SuperIsObscuredBy(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `onIsObscuredBy` instead
@@ -6058,7 +6063,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn sceneEventFilter(self: QGraphicsSvgItem, watched: anytype, _event: anytype) bool {
         comptime _ = @TypeOf(watched)._is_QGraphicsItem;
         comptime _ = @TypeOf(_event)._is_QEvent;
-        return qtc.QGraphicsSvgItem_SceneEventFilter(@ptrCast(self.ptr), @ptrCast(watched.ptr), @ptrCast(_event.ptr));
+        return qtc.QGraphicsSvgItem_SceneEventFilter(@ptrCast(self.ptr), watched._as_QGraphicsItem(), @ptrCast(_event.ptr));
     }
 
     /// ### DEPRECATED: Use `superSceneEventFilter` instead
@@ -6082,7 +6087,7 @@ pub const QGraphicsSvgItem = extern struct {
     pub fn superSceneEventFilter(self: QGraphicsSvgItem, watched: anytype, _event: anytype) bool {
         comptime _ = @TypeOf(watched)._is_QGraphicsItem;
         comptime _ = @TypeOf(_event)._is_QEvent;
-        return qtc.QGraphicsSvgItem_SuperSceneEventFilter(@ptrCast(self.ptr), @ptrCast(watched.ptr), @ptrCast(_event.ptr));
+        return qtc.QGraphicsSvgItem_SuperSceneEventFilter(@ptrCast(self.ptr), watched._as_QGraphicsItem(), @ptrCast(_event.ptr));
     }
 
     /// ### DEPRECATED: Use `onSceneEventFilter` instead

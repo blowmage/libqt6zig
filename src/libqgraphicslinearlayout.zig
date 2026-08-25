@@ -21,6 +21,11 @@ pub const QGraphicsLinearLayout = extern struct {
     pub const _is_QGraphicsLayout = {};
     pub const _is_QGraphicsLayoutItem = {};
 
+    /// Pointer to the QGraphicsLayoutItem base of this object
+    pub fn _as_QGraphicsLayoutItem(self: QGraphicsLinearLayout) QtC.QGraphicsLayoutItem {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -57,7 +62,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn new3(parent: anytype) QGraphicsLinearLayout {
         comptime _ = @TypeOf(parent)._is_QGraphicsLayoutItem;
-        return .{ .ptr = qtc.QGraphicsLinearLayout_new3(@ptrCast(parent.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLinearLayout_new3(parent._as_QGraphicsLayoutItem()) };
     }
 
     /// ### DEPRECATED: Use `new4` instead
@@ -74,7 +79,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn new4(_orientation: i32, parent: anytype) QGraphicsLinearLayout {
         comptime _ = @TypeOf(parent)._is_QGraphicsLayoutItem;
-        return .{ .ptr = qtc.QGraphicsLinearLayout_new4(@bitCast(_orientation), @ptrCast(parent.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLinearLayout_new4(@bitCast(_orientation), parent._as_QGraphicsLayoutItem()) };
     }
 
     /// ### DEPRECATED: Use `setOrientation` instead
@@ -125,7 +130,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn addItem(self: QGraphicsLinearLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLinearLayout_AddItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsLinearLayout_AddItem(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `addStretch` instead
@@ -158,7 +163,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn insertItem(self: QGraphicsLinearLayout, index: i32, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLinearLayout_InsertItem(@ptrCast(self.ptr), @bitCast(index), @ptrCast(item.ptr));
+        qtc.QGraphicsLinearLayout_InsertItem(@ptrCast(self.ptr), @bitCast(index), item._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `insertStretch` instead
@@ -191,7 +196,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn removeItem(self: QGraphicsLinearLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLinearLayout_RemoveItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsLinearLayout_RemoveItem(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `removeAt` instead
@@ -326,7 +331,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn setStretchFactor(self: QGraphicsLinearLayout, item: anytype, stretch: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLinearLayout_SetStretchFactor(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(stretch));
+        qtc.QGraphicsLinearLayout_SetStretchFactor(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem(), @bitCast(stretch));
     }
 
     /// ### DEPRECATED: Use `stretchFactor` instead
@@ -343,7 +348,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn stretchFactor(self: QGraphicsLinearLayout, item: anytype) i32 {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        return qtc.QGraphicsLinearLayout_StretchFactor(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QGraphicsLinearLayout_StretchFactor(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `setAlignment` instead
@@ -362,7 +367,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn setAlignment(self: QGraphicsLinearLayout, item: anytype, _alignment: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLinearLayout_SetAlignment(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_alignment));
+        qtc.QGraphicsLinearLayout_SetAlignment(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem(), @bitCast(_alignment));
     }
 
     /// ### DEPRECATED: Use `alignment` instead
@@ -383,7 +388,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn alignment(self: QGraphicsLinearLayout, item: anytype) i32 {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        return qtc.QGraphicsLinearLayout_Alignment(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QGraphicsLinearLayout_Alignment(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `setGeometry` instead
@@ -1302,7 +1307,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn setParentLayoutItem(self: QGraphicsLinearLayout, parent: anytype) void {
         comptime _ = @TypeOf(parent)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), @ptrCast(parent.ptr));
+        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), parent._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `isLayout` instead
@@ -1660,7 +1665,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn addChildLayoutItem(self: QGraphicsLinearLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLinearLayout_AddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsLinearLayout_AddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `superAddChildLayoutItem` instead
@@ -1681,7 +1686,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn superAddChildLayoutItem(self: QGraphicsLinearLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLinearLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsLinearLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddChildLayoutItem` instead
@@ -1722,7 +1727,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn setGraphicsItem(self: QGraphicsLinearLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsLinearLayout_SetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsLinearLayout_SetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `superSetGraphicsItem` instead
@@ -1743,7 +1748,7 @@ pub const QGraphicsLinearLayout = extern struct {
     ///
     pub fn superSetGraphicsItem(self: QGraphicsLinearLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsLinearLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsLinearLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `onSetGraphicsItem` instead

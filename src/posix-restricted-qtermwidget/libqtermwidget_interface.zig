@@ -17,6 +17,11 @@ pub const QTermWidgetInterface = extern struct {
 
     pub const _is_QTermWidgetInterface = {};
 
+    /// Pointer to the QTermWidgetInterface base of this object
+    pub fn _as_QTermWidgetInterface(self: QTermWidgetInterface) QtC.QTermWidgetInterface {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `setTerminalSizeHint` instead
     ///
     pub const SetTerminalSizeHint = setTerminalSizeHint;
@@ -1106,7 +1111,7 @@ pub const QTermWidgetInterface = extern struct {
     ///
     pub fn operatorAssign(self: QTermWidgetInterface, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QTermWidgetInterface;
-        qtc.QTermWidgetInterface_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QTermWidgetInterface_OperatorAssign(@ptrCast(self.ptr), param1._as_QTermWidgetInterface());
     }
 
     /// ### DEPRECATED: Use `delete` instead

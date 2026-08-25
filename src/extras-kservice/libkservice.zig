@@ -17,6 +17,11 @@ pub const KService = extern struct {
     pub const _is_KSycocaEntry = {};
     pub const _is_QSharedData = {};
 
+    /// Pointer to the QSharedData base of this object
+    pub fn _as_QSharedData(self: KService) QtC.QSharedData {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

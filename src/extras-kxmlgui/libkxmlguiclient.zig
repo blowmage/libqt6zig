@@ -20,6 +20,11 @@ pub const KXMLGUIClient = extern struct {
 
     pub const _is_KXMLGUIClient = {};
 
+    /// Pointer to the KXMLGUIClient base of this object
+    pub fn _as_KXMLGUIClient(self: KXMLGUIClient) QtC.KXMLGUIClient {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -42,7 +47,7 @@ pub const KXMLGUIClient = extern struct {
     ///
     pub fn new2(parent: anytype) KXMLGUIClient {
         comptime _ = @TypeOf(parent)._is_KXMLGUIClient;
-        return .{ .ptr = qtc.KXMLGUIClient_new2(@ptrCast(parent.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_new2(parent._as_KXMLGUIClient()) };
     }
 
     /// ### DEPRECATED: Use `action` instead
@@ -487,7 +492,7 @@ pub const KXMLGUIClient = extern struct {
     ///
     pub fn insertChildClient(self: KXMLGUIClient, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_InsertChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_InsertChildClient(@ptrCast(self.ptr), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `removeChildClient` instead
@@ -504,7 +509,7 @@ pub const KXMLGUIClient = extern struct {
     ///
     pub fn removeChildClient(self: KXMLGUIClient, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_RemoveChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_RemoveChildClient(@ptrCast(self.ptr), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `childClients` instead
@@ -543,7 +548,7 @@ pub const KXMLGUIClient = extern struct {
     ///
     pub fn setClientBuilder(self: KXMLGUIClient, builder: anytype) void {
         comptime _ = @TypeOf(builder)._is_KXMLGUIBuilder;
-        qtc.KXMLGUIClient_SetClientBuilder(@ptrCast(self.ptr), @ptrCast(builder.ptr));
+        qtc.KXMLGUIClient_SetClientBuilder(@ptrCast(self.ptr), builder._as_KXMLGUIBuilder());
     }
 
     /// ### DEPRECATED: Use `clientBuilder` instead

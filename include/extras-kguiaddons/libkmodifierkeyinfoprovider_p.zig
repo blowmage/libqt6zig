@@ -27,6 +27,11 @@ pub const KModifierKeyInfoProvider = extern struct {
     pub const _is_QObject = {};
     pub const _is_QSharedData = {};
 
+    /// Pointer to the QSharedData base of this object
+    pub fn _as_QSharedData(self: KModifierKeyInfoProvider) QtC.QSharedData {
+        return qtc.KModifierKeyInfoProvider_AsQSharedData(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

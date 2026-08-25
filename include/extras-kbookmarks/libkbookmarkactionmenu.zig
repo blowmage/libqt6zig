@@ -39,6 +39,11 @@ pub const KBookmarkActionMenu = extern struct {
     pub const _is_QObject = {};
     pub const _is_KBookmarkActionInterface = {};
 
+    /// Pointer to the KBookmarkActionInterface base of this object
+    pub fn _as_KBookmarkActionInterface(self: KBookmarkActionMenu) QtC.KBookmarkActionInterface {
+        return qtc.KBookmarkActionMenu_AsKBookmarkActionInterface(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -2770,7 +2775,7 @@ pub const KBookmarkActionMenu = extern struct {
     /// ` self: KBookmarkActionMenu `
     ///
     pub fn bookmark(self: KBookmarkActionMenu) KBookmark {
-        return .{ .ptr = qtc.KBookmarkActionInterface_Bookmark(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KBookmarkActionInterface_Bookmark(qtc.KBookmarkActionMenu_AsKBookmarkActionInterface(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `createWidget` instead

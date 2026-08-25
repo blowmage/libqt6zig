@@ -82,6 +82,11 @@ pub const KMultiTabBar = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: KMultiTabBar) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -2409,7 +2414,7 @@ pub const KMultiTabBar = extern struct {
     ///
     pub fn render(self: KMultiTabBar, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -5523,7 +5528,7 @@ pub const KMultiTabBar = extern struct {
     pub fn render22(self: KMultiTabBar, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -5548,7 +5553,7 @@ pub const KMultiTabBar = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -5575,7 +5580,7 @@ pub const KMultiTabBar = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -6793,7 +6798,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn paintingActive(self: KMultiTabBar) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -6809,7 +6814,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn widthMM(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -6825,7 +6830,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn heightMM(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -6841,7 +6846,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn logicalDpiX(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -6857,7 +6862,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn logicalDpiY(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -6873,7 +6878,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn physicalDpiX(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -6889,7 +6894,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn physicalDpiY(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -6905,7 +6910,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn devicePixelRatio(self: KMultiTabBar) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -6921,7 +6926,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn devicePixelRatioF(self: KMultiTabBar) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -6937,7 +6942,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn colorCount(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -6953,7 +6958,7 @@ pub const KMultiTabBar = extern struct {
     /// ` self: KMultiTabBar `
     ///
     pub fn depth(self: KMultiTabBar) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -10450,6 +10455,11 @@ pub const KMultiTabBarButton = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: KMultiTabBarButton) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `metaObject` instead
     ///
     pub const MetaObject = metaObject;
@@ -13004,7 +13014,7 @@ pub const KMultiTabBarButton = extern struct {
     ///
     pub fn render(self: KMultiTabBarButton, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -16204,7 +16214,7 @@ pub const KMultiTabBarButton = extern struct {
     pub fn render22(self: KMultiTabBarButton, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -16229,7 +16239,7 @@ pub const KMultiTabBarButton = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -16256,7 +16266,7 @@ pub const KMultiTabBarButton = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -17496,7 +17506,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn paintingActive(self: KMultiTabBarButton) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -17512,7 +17522,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn widthMM(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -17528,7 +17538,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn heightMM(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -17544,7 +17554,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn logicalDpiX(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -17560,7 +17570,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn logicalDpiY(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -17576,7 +17586,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn physicalDpiX(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -17592,7 +17602,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn physicalDpiY(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -17608,7 +17618,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn devicePixelRatio(self: KMultiTabBarButton) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -17624,7 +17634,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn devicePixelRatioF(self: KMultiTabBarButton) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -17640,7 +17650,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn colorCount(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -17656,7 +17666,7 @@ pub const KMultiTabBarButton = extern struct {
     /// ` self: KMultiTabBarButton `
     ///
     pub fn depth(self: KMultiTabBarButton) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -17741,6 +17751,11 @@ pub const KMultiTabBarTab = extern struct {
     pub const _is_QWidget = {};
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
+
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: KMultiTabBarTab) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
 
     /// ### DEPRECATED: Use `metaObject` instead
     ///
@@ -20329,7 +20344,7 @@ pub const KMultiTabBarTab = extern struct {
     ///
     pub fn render(self: KMultiTabBarTab, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -23529,7 +23544,7 @@ pub const KMultiTabBarTab = extern struct {
     pub fn render22(self: KMultiTabBarTab, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -23554,7 +23569,7 @@ pub const KMultiTabBarTab = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -23581,7 +23596,7 @@ pub const KMultiTabBarTab = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -24821,7 +24836,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn paintingActive(self: KMultiTabBarTab) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -24837,7 +24852,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn widthMM(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -24853,7 +24868,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn heightMM(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -24869,7 +24884,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn logicalDpiX(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -24885,7 +24900,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn logicalDpiY(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -24901,7 +24916,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn physicalDpiX(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -24917,7 +24932,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn physicalDpiY(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -24933,7 +24948,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn devicePixelRatio(self: KMultiTabBarTab) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -24949,7 +24964,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn devicePixelRatioF(self: KMultiTabBarTab) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -24965,7 +24980,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn colorCount(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -24981,7 +24996,7 @@ pub const KMultiTabBarTab = extern struct {
     /// ` self: KMultiTabBarTab `
     ///
     pub fn depth(self: KMultiTabBarTab) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead

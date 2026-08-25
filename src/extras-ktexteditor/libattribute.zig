@@ -34,6 +34,11 @@ pub const KTextEditor__Attribute = extern struct {
     pub const _is_QTextFormat = {};
     pub const _is_QSharedData = {};
 
+    /// Pointer to the QSharedData base of this object
+    pub fn _as_QSharedData(self: KTextEditor__Attribute) QtC.QSharedData {
+        return qtc.KTextEditor__Attribute_AsQSharedData(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

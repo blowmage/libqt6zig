@@ -15,6 +15,10 @@ KModifierKeyInfoProvider* KModifierKeyInfoProvider_new() {
     return new VirtualKModifierKeyInfoProvider();
 }
 
+QSharedData* KModifierKeyInfoProvider_AsQSharedData(KModifierKeyInfoProvider* self) {
+    return static_cast<QSharedData*>(self);
+}
+
 QMetaObject* KModifierKeyInfoProvider_MetaObject(const KModifierKeyInfoProvider* self) {
     return (QMetaObject*)self->metaObject();
 }

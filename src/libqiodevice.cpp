@@ -20,6 +20,10 @@ QIODevice* QIODevice_new2(QObject* parent) {
     return new VirtualQIODevice(parent);
 }
 
+QIODeviceBase* QIODevice_AsQIODeviceBase(QIODevice* self) {
+    return static_cast<QIODeviceBase*>(self);
+}
+
 QMetaObject* QIODevice_MetaObject(const QIODevice* self) {
     return (QMetaObject*)self->metaObject();
 }

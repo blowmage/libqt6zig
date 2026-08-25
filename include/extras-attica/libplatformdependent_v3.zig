@@ -31,6 +31,16 @@ pub const Attica__PlatformDependentV3 = extern struct {
     pub const _is_Attica__PlatformDependentV2 = {};
     pub const _is_Attica__PlatformDependent = {};
 
+    /// Pointer to the Attica__PlatformDependentV2 base of this object
+    pub fn _as_Attica__PlatformDependentV2(self: Attica__PlatformDependentV3) QtC.Attica__PlatformDependentV2 {
+        return qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr);
+    }
+
+    /// Pointer to the Attica__PlatformDependent base of this object
+    pub fn _as_Attica__PlatformDependent(self: Attica__PlatformDependentV3) QtC.Attica__PlatformDependent {
+        return @ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `metaObject` instead
     ///
     pub const MetaObject = metaObject;
@@ -1215,7 +1225,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn deleteResource(self: Attica__PlatformDependentV3, request: anytype) QNetworkReply {
         comptime _ = @TypeOf(request)._is_QNetworkRequest;
-        return .{ .ptr = qtc.Attica__PlatformDependentV2_DeleteResource(@ptrCast(self.ptr), @ptrCast(request.ptr)) };
+        return .{ .ptr = qtc.Attica__PlatformDependentV2_DeleteResource(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr), @ptrCast(request.ptr)) };
     }
 
     /// ### DEPRECATED: Use `put` instead
@@ -1237,7 +1247,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     pub fn put(self: Attica__PlatformDependentV3, request: anytype, data: anytype) QNetworkReply {
         comptime _ = @TypeOf(request)._is_QNetworkRequest;
         comptime _ = @TypeOf(data)._is_QIODevice;
-        return .{ .ptr = qtc.Attica__PlatformDependentV2_Put(@ptrCast(self.ptr), @ptrCast(request.ptr), @ptrCast(data.ptr)) };
+        return .{ .ptr = qtc.Attica__PlatformDependentV2_Put(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr), @ptrCast(request.ptr), @ptrCast(data.ptr)) };
     }
 
     /// ### DEPRECATED: Use `put2` instead
@@ -1262,7 +1272,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
             .len = data.len,
             .data = data.ptr,
         };
-        return .{ .ptr = qtc.Attica__PlatformDependentV2_Put2(@ptrCast(self.ptr), @ptrCast(request.ptr), data_str) };
+        return .{ .ptr = qtc.Attica__PlatformDependentV2_Put2(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr), @ptrCast(request.ptr), data_str) };
     }
 
     /// ### DEPRECATED: Use `operatorAssign` instead
@@ -1281,7 +1291,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn operatorAssign(self: Attica__PlatformDependentV3, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_Attica__PlatformDependentV2;
-        qtc.Attica__PlatformDependentV2_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.Attica__PlatformDependentV2_OperatorAssign(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr), param1._as_Attica__PlatformDependentV2());
     }
 
     /// ### DEPRECATED: Use `getDefaultProviderFiles` instead
@@ -1299,7 +1309,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn getDefaultProviderFiles(self: Attica__PlatformDependentV3, allocator: std.mem.Allocator) []QUrl {
-        const _arr: qtc.libqt_list = qtc.Attica__PlatformDependent_GetDefaultProviderFiles(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.Attica__PlatformDependent_GetDefaultProviderFiles(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QUrl, _arr.len) catch @panic("Attica__PlatformDependentV3.getDefaultProviderFiles: Memory allocation failed");
         const _data_val: [*]QtC.QUrl = @ptrCast(@alignCast(_arr.data));
@@ -1324,7 +1334,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn addDefaultProviderFile(self: Attica__PlatformDependentV3, url: anytype) void {
         comptime _ = @TypeOf(url)._is_QUrl;
-        qtc.Attica__PlatformDependent_AddDefaultProviderFile(@ptrCast(self.ptr), @ptrCast(url.ptr));
+        qtc.Attica__PlatformDependent_AddDefaultProviderFile(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(url.ptr));
     }
 
     /// ### DEPRECATED: Use `removeDefaultProviderFile` instead
@@ -1343,7 +1353,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn removeDefaultProviderFile(self: Attica__PlatformDependentV3, url: anytype) void {
         comptime _ = @TypeOf(url)._is_QUrl;
-        qtc.Attica__PlatformDependent_RemoveDefaultProviderFile(@ptrCast(self.ptr), @ptrCast(url.ptr));
+        qtc.Attica__PlatformDependent_RemoveDefaultProviderFile(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(url.ptr));
     }
 
     /// ### DEPRECATED: Use `enableProvider` instead
@@ -1364,7 +1374,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn enableProvider(self: Attica__PlatformDependentV3, baseUrl: anytype, enabled: bool) void {
         comptime _ = @TypeOf(baseUrl)._is_QUrl;
-        qtc.Attica__PlatformDependent_EnableProvider(@ptrCast(self.ptr), @ptrCast(baseUrl.ptr), enabled);
+        qtc.Attica__PlatformDependent_EnableProvider(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(baseUrl.ptr), enabled);
     }
 
     /// ### DEPRECATED: Use `isEnabled` instead
@@ -1383,7 +1393,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn isEnabled(self: Attica__PlatformDependentV3, baseUrl: anytype) bool {
         comptime _ = @TypeOf(baseUrl)._is_QUrl;
-        return qtc.Attica__PlatformDependent_IsEnabled(@ptrCast(self.ptr), @ptrCast(baseUrl.ptr));
+        return qtc.Attica__PlatformDependent_IsEnabled(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(baseUrl.ptr));
     }
 
     /// ### DEPRECATED: Use `hasCredentials` instead
@@ -1402,7 +1412,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn hasCredentials(self: Attica__PlatformDependentV3, baseUrl: anytype) bool {
         comptime _ = @TypeOf(baseUrl)._is_QUrl;
-        return qtc.Attica__PlatformDependent_HasCredentials(@ptrCast(self.ptr), @ptrCast(baseUrl.ptr));
+        return qtc.Attica__PlatformDependent_HasCredentials(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(baseUrl.ptr));
     }
 
     /// ### DEPRECATED: Use `loadCredentials` instead
@@ -1433,7 +1443,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
             .len = password.len,
             .data = password.ptr,
         };
-        return qtc.Attica__PlatformDependent_LoadCredentials(@ptrCast(self.ptr), @ptrCast(baseUrl.ptr), user_str, password_str);
+        return qtc.Attica__PlatformDependent_LoadCredentials(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(baseUrl.ptr), user_str, password_str);
     }
 
     /// ### DEPRECATED: Use `askForCredentials` instead
@@ -1464,7 +1474,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
             .len = password.len,
             .data = password.ptr,
         };
-        return qtc.Attica__PlatformDependent_AskForCredentials(@ptrCast(self.ptr), @ptrCast(baseUrl.ptr), user_str, password_str);
+        return qtc.Attica__PlatformDependent_AskForCredentials(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(baseUrl.ptr), user_str, password_str);
     }
 
     /// ### DEPRECATED: Use `saveCredentials` instead
@@ -1495,7 +1505,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
             .len = password.len,
             .data = password.ptr,
         };
-        return qtc.Attica__PlatformDependent_SaveCredentials(@ptrCast(self.ptr), @ptrCast(baseUrl.ptr), user_str, password_str);
+        return qtc.Attica__PlatformDependent_SaveCredentials(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(baseUrl.ptr), user_str, password_str);
     }
 
     /// ### DEPRECATED: Use `get` instead
@@ -1514,7 +1524,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn get(self: Attica__PlatformDependentV3, request: anytype) QNetworkReply {
         comptime _ = @TypeOf(request)._is_QNetworkRequest;
-        return .{ .ptr = qtc.Attica__PlatformDependent_Get(@ptrCast(self.ptr), @ptrCast(request.ptr)) };
+        return .{ .ptr = qtc.Attica__PlatformDependent_Get(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(request.ptr)) };
     }
 
     /// ### DEPRECATED: Use `post` instead
@@ -1536,7 +1546,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     pub fn post(self: Attica__PlatformDependentV3, request: anytype, data: anytype) QNetworkReply {
         comptime _ = @TypeOf(request)._is_QNetworkRequest;
         comptime _ = @TypeOf(data)._is_QIODevice;
-        return .{ .ptr = qtc.Attica__PlatformDependent_Post(@ptrCast(self.ptr), @ptrCast(request.ptr), @ptrCast(data.ptr)) };
+        return .{ .ptr = qtc.Attica__PlatformDependent_Post(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(request.ptr), @ptrCast(data.ptr)) };
     }
 
     /// ### DEPRECATED: Use `post2` instead
@@ -1561,7 +1571,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
             .len = data.len,
             .data = data.ptr,
         };
-        return .{ .ptr = qtc.Attica__PlatformDependent_Post2(@ptrCast(self.ptr), @ptrCast(request.ptr), data_str) };
+        return .{ .ptr = qtc.Attica__PlatformDependent_Post2(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(request.ptr), data_str) };
     }
 
     /// ### DEPRECATED: Use `setNam` instead
@@ -1580,7 +1590,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     ///
     pub fn setNam(self: Attica__PlatformDependentV3, _nam: anytype) void {
         comptime _ = @TypeOf(_nam)._is_QNetworkAccessManager;
-        qtc.Attica__PlatformDependent_SetNam(@ptrCast(self.ptr), @ptrCast(_nam.ptr));
+        qtc.Attica__PlatformDependent_SetNam(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr)), @ptrCast(_nam.ptr));
     }
 
     /// ### DEPRECATED: Use `nam` instead
@@ -1596,7 +1606,7 @@ pub const Attica__PlatformDependentV3 = extern struct {
     /// ` self: Attica__PlatformDependentV3 `
     ///
     pub fn nam(self: Attica__PlatformDependentV3) QNetworkAccessManager {
-        return .{ .ptr = qtc.Attica__PlatformDependent_Nam(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.Attica__PlatformDependent_Nam(@ptrCast(qtc.Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `onObjectNameChanged` instead

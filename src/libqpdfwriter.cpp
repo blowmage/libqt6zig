@@ -32,6 +32,10 @@ QPdfWriter* QPdfWriter_new2(QIODevice* device) {
     return new VirtualQPdfWriter(device);
 }
 
+QPagedPaintDevice* QPdfWriter_AsQPagedPaintDevice(QPdfWriter* self) {
+    return static_cast<QPagedPaintDevice*>(self);
+}
+
 QMetaObject* QPdfWriter_MetaObject(const QPdfWriter* self) {
     return (QMetaObject*)self->metaObject();
 }

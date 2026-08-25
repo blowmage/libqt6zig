@@ -29,6 +29,11 @@ pub const QLocalSocket = extern struct {
     pub const _is_QObject = {};
     pub const _is_QIODeviceBase = {};
 
+    /// Pointer to the QIODeviceBase base of this object
+    pub fn _as_QIODeviceBase(self: QLocalSocket) QtC.QIODeviceBase {
+        return qtc.QIODevice_AsQIODeviceBase(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

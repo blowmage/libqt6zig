@@ -91,6 +91,11 @@ pub const QDateTimeEdit = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QDateTimeEdit) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -4303,7 +4308,7 @@ pub const QDateTimeEdit = extern struct {
     ///
     pub fn render(self: QDateTimeEdit, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -7417,7 +7422,7 @@ pub const QDateTimeEdit = extern struct {
     pub fn render22(self: QDateTimeEdit, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -7442,7 +7447,7 @@ pub const QDateTimeEdit = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -7469,7 +7474,7 @@ pub const QDateTimeEdit = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -8687,7 +8692,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn paintingActive(self: QDateTimeEdit) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -8703,7 +8708,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn widthMM(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -8719,7 +8724,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn heightMM(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -8735,7 +8740,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn logicalDpiX(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -8751,7 +8756,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn logicalDpiY(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -8767,7 +8772,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn physicalDpiX(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -8783,7 +8788,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn physicalDpiY(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -8799,7 +8804,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn devicePixelRatio(self: QDateTimeEdit) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -8815,7 +8820,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn devicePixelRatioF(self: QDateTimeEdit) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -8831,7 +8836,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn colorCount(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -8847,7 +8852,7 @@ pub const QDateTimeEdit = extern struct {
     /// ` self: QDateTimeEdit `
     ///
     pub fn depth(self: QDateTimeEdit) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -12033,6 +12038,11 @@ pub const QTimeEdit = extern struct {
     pub const _is_QWidget = {};
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
+
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QTimeEdit) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
 
     /// ### DEPRECATED: Use `new` instead
     ///
@@ -15425,7 +15435,7 @@ pub const QTimeEdit = extern struct {
     ///
     pub fn render(self: QTimeEdit, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -18539,7 +18549,7 @@ pub const QTimeEdit = extern struct {
     pub fn render22(self: QTimeEdit, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -18564,7 +18574,7 @@ pub const QTimeEdit = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -18591,7 +18601,7 @@ pub const QTimeEdit = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -19809,7 +19819,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn paintingActive(self: QTimeEdit) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -19825,7 +19835,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn widthMM(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -19841,7 +19851,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn heightMM(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -19857,7 +19867,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn logicalDpiX(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -19873,7 +19883,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn logicalDpiY(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -19889,7 +19899,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn physicalDpiX(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -19905,7 +19915,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn physicalDpiY(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -19921,7 +19931,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn devicePixelRatio(self: QTimeEdit) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -19937,7 +19947,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn devicePixelRatioF(self: QTimeEdit) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -19953,7 +19963,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn colorCount(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -19969,7 +19979,7 @@ pub const QTimeEdit = extern struct {
     /// ` self: QTimeEdit `
     ///
     pub fn depth(self: QTimeEdit) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -24180,6 +24190,11 @@ pub const QDateEdit = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QDateEdit) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -27571,7 +27586,7 @@ pub const QDateEdit = extern struct {
     ///
     pub fn render(self: QDateEdit, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -30685,7 +30700,7 @@ pub const QDateEdit = extern struct {
     pub fn render22(self: QDateEdit, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -30710,7 +30725,7 @@ pub const QDateEdit = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -30737,7 +30752,7 @@ pub const QDateEdit = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -31955,7 +31970,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn paintingActive(self: QDateEdit) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -31971,7 +31986,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn widthMM(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -31987,7 +32002,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn heightMM(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -32003,7 +32018,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn logicalDpiX(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -32019,7 +32034,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn logicalDpiY(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -32035,7 +32050,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn physicalDpiX(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -32051,7 +32066,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn physicalDpiY(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -32067,7 +32082,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn devicePixelRatio(self: QDateEdit) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -32083,7 +32098,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn devicePixelRatioF(self: QDateEdit) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -32099,7 +32114,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn colorCount(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -32115,7 +32130,7 @@ pub const QDateEdit = extern struct {
     /// ` self: QDateEdit `
     ///
     pub fn depth(self: QDateEdit) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead

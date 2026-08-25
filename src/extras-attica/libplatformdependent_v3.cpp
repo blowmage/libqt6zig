@@ -9,6 +9,10 @@
 #include "libplatformdependent_v3.h"
 #include "libplatformdependent_v3.hxx"
 
+Attica__PlatformDependentV2* Attica__PlatformDependentV3_AsAttica__PlatformDependentV2(Attica__PlatformDependentV3* self) {
+    return static_cast<Attica::PlatformDependentV2*>(self);
+}
+
 QMetaObject* Attica__PlatformDependentV3_MetaObject(const Attica__PlatformDependentV3* self) {
     return (QMetaObject*)self->metaObject();
 }

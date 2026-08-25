@@ -1787,6 +1787,10 @@ QGraphicsObject* QGraphicsObject_new2(QGraphicsItem* parent) {
     return new VirtualQGraphicsObject(parent);
 }
 
+QGraphicsItem* QGraphicsObject_AsQGraphicsItem(QGraphicsObject* self) {
+    return static_cast<QGraphicsItem*>(self);
+}
+
 QMetaObject* QGraphicsObject_MetaObject(const QGraphicsObject* self) {
     return (QMetaObject*)self->metaObject();
 }

@@ -29,6 +29,10 @@
 #include "libview.h"
 #include "libview.hxx"
 
+KXMLGUIClient* KTextEditor__View_AsKXMLGUIClient(KTextEditor__View* self) {
+    return static_cast<KXMLGUIClient*>(self);
+}
+
 QMetaObject* KTextEditor__View_MetaObject(const KTextEditor__View* self) {
     return (QMetaObject*)self->metaObject();
 }

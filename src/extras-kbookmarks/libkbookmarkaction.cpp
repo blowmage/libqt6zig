@@ -18,6 +18,10 @@ KBookmarkAction* KBookmarkAction_new(const KBookmark* bk, KBookmarkOwner* owner,
     return new VirtualKBookmarkAction(*bk, owner, parent);
 }
 
+KBookmarkActionInterface* KBookmarkAction_AsKBookmarkActionInterface(KBookmarkAction* self) {
+    return static_cast<KBookmarkActionInterface*>(self);
+}
+
 QMetaObject* KBookmarkAction_MetaObject(const KBookmarkAction* self) {
     return (QMetaObject*)self->metaObject();
 }

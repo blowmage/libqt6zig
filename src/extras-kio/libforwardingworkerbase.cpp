@@ -23,6 +23,10 @@ KIO__ForwardingWorkerBase* KIO__ForwardingWorkerBase_new(const libqt_string prot
     return new VirtualKIOForwardingWorkerBase(protocol_QByteArray, poolSocket_QByteArray, appSocket_QByteArray);
 }
 
+KIO__WorkerBase* KIO__ForwardingWorkerBase_AsKIO__WorkerBase(KIO__ForwardingWorkerBase* self) {
+    return static_cast<KIO::WorkerBase*>(self);
+}
+
 QMetaObject* KIO__ForwardingWorkerBase_MetaObject(const KIO__ForwardingWorkerBase* self) {
     return (QMetaObject*)self->metaObject();
 }

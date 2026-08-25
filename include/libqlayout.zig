@@ -34,6 +34,11 @@ pub const QLayout = extern struct {
     pub const _is_QObject = {};
     pub const _is_QLayoutItem = {};
 
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QLayout) QtC.QLayoutItem {
+        return qtc.QLayout_AsQLayoutItem(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -707,7 +712,7 @@ pub const QLayout = extern struct {
     ///
     pub fn addItem(self: QLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayout_AddItem(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayout_AddItem(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddItem` instead
@@ -744,7 +749,7 @@ pub const QLayout = extern struct {
     ///
     pub fn superAddItem(self: QLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayout_SuperAddItem(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayout_SuperAddItem(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `removeWidget` instead
@@ -778,7 +783,7 @@ pub const QLayout = extern struct {
     ///
     pub fn removeItem(self: QLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `expandingDirections` instead
@@ -1163,7 +1168,7 @@ pub const QLayout = extern struct {
     ///
     pub fn indexOf2(self: QLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onIndexOf2` instead
@@ -1200,7 +1205,7 @@ pub const QLayout = extern struct {
     ///
     pub fn superIndexOf2(self: QLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `count` instead
@@ -2947,7 +2952,7 @@ pub const QLayout = extern struct {
     /// ` flag of qnamespace_enums.AlignmentFlag `
     ///
     pub fn alignment(self: QLayout) i32 {
-        return qtc.QLayoutItem_Alignment(@ptrCast(self.ptr));
+        return qtc.QLayoutItem_Alignment(qtc.QLayout_AsQLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `event` instead

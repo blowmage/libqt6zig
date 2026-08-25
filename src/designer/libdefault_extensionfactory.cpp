@@ -20,6 +20,10 @@ QExtensionFactory* QExtensionFactory_new2(QExtensionManager* parent) {
     return new VirtualQExtensionFactory(parent);
 }
 
+QAbstractExtensionFactory* QExtensionFactory_AsQAbstractExtensionFactory(QExtensionFactory* self) {
+    return static_cast<QAbstractExtensionFactory*>(self);
+}
+
 QMetaObject* QExtensionFactory_MetaObject(const QExtensionFactory* self) {
     return (QMetaObject*)self->metaObject();
 }

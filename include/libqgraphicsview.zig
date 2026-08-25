@@ -95,6 +95,11 @@ pub const QGraphicsView = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QGraphicsView) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1046,7 +1051,7 @@ pub const QGraphicsView = extern struct {
     ///
     pub fn centerOn3(self: QGraphicsView, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsView_CenterOn3(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsView_CenterOn3(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `ensureVisible` instead
@@ -1102,7 +1107,7 @@ pub const QGraphicsView = extern struct {
     ///
     pub fn ensureVisible3(self: QGraphicsView, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsView_EnsureVisible3(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsView_EnsureVisible3(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `fitInView` instead
@@ -1158,7 +1163,7 @@ pub const QGraphicsView = extern struct {
     ///
     pub fn fitInView3(self: QGraphicsView, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsView_FitInView3(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsView_FitInView3(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `render` instead
@@ -3317,7 +3322,7 @@ pub const QGraphicsView = extern struct {
     ///
     pub fn ensureVisible23(self: QGraphicsView, item: anytype, xmargin: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsView_EnsureVisible23(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(xmargin));
+        qtc.QGraphicsView_EnsureVisible23(@ptrCast(self.ptr), item._as_QGraphicsItem(), @bitCast(xmargin));
     }
 
     /// ### DEPRECATED: Use `ensureVisible33` instead
@@ -3338,7 +3343,7 @@ pub const QGraphicsView = extern struct {
     ///
     pub fn ensureVisible33(self: QGraphicsView, item: anytype, xmargin: i32, ymargin: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsView_EnsureVisible33(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(xmargin), @bitCast(ymargin));
+        qtc.QGraphicsView_EnsureVisible33(@ptrCast(self.ptr), item._as_QGraphicsItem(), @bitCast(xmargin), @bitCast(ymargin));
     }
 
     /// ### DEPRECATED: Use `fitInView22` instead
@@ -3400,7 +3405,7 @@ pub const QGraphicsView = extern struct {
     ///
     pub fn fitInView23(self: QGraphicsView, item: anytype, aspectRadioMode: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsView_FitInView23(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(aspectRadioMode));
+        qtc.QGraphicsView_FitInView23(@ptrCast(self.ptr), item._as_QGraphicsItem(), @bitCast(aspectRadioMode));
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -8815,7 +8820,7 @@ pub const QGraphicsView = extern struct {
     pub fn render22(self: QGraphicsView, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -10033,7 +10038,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn paintingActive(self: QGraphicsView) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -10049,7 +10054,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn widthMM(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -10065,7 +10070,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn heightMM(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -10081,7 +10086,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn logicalDpiX(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -10097,7 +10102,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn logicalDpiY(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -10113,7 +10118,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn physicalDpiX(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -10129,7 +10134,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn physicalDpiY(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -10145,7 +10150,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn devicePixelRatio(self: QGraphicsView) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -10161,7 +10166,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn devicePixelRatioF(self: QGraphicsView) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -10177,7 +10182,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn colorCount(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -10193,7 +10198,7 @@ pub const QGraphicsView = extern struct {
     /// ` self: QGraphicsView `
     ///
     pub fn depth(self: QGraphicsView) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead

@@ -65,6 +65,7 @@ KComboBox* KComboBox_new(QWidget* parent);
 KComboBox* KComboBox_new2();
 KComboBox* KComboBox_new3(bool rw);
 KComboBox* KComboBox_new4(bool rw, QWidget* parent);
+KCompletionBase* KComboBox_AsKCompletionBase(KComboBox* self);
 QMetaObject* KComboBox_MetaObject(const KComboBox* self);
 void* KComboBox_Metacast(KComboBox* self, const char* param1);
 int KComboBox_Metacall(KComboBox* self, int param1, int param2, void** param3);

@@ -255,7 +255,7 @@ pub const QGraphicsItemAnimation = extern struct {
     ///
     pub fn setItem(self: QGraphicsItemAnimation, _item: anytype) void {
         comptime _ = @TypeOf(_item)._is_QGraphicsItem;
-        qtc.QGraphicsItemAnimation_SetItem(@ptrCast(self.ptr), @ptrCast(_item.ptr));
+        qtc.QGraphicsItemAnimation_SetItem(@ptrCast(self.ptr), _item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `timeLine` instead

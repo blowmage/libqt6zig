@@ -89,6 +89,11 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: TextGrammarCheck__LanguageToolComboBox) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -3651,7 +3656,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     ///
     pub fn render(self: TextGrammarCheck__LanguageToolComboBox, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -6765,7 +6770,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     pub fn render22(self: TextGrammarCheck__LanguageToolComboBox, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -6790,7 +6795,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -6817,7 +6822,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -8035,7 +8040,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn paintingActive(self: TextGrammarCheck__LanguageToolComboBox) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -8051,7 +8056,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn widthMM(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -8067,7 +8072,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn heightMM(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -8083,7 +8088,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn logicalDpiX(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -8099,7 +8104,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn logicalDpiY(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -8115,7 +8120,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn physicalDpiX(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -8131,7 +8136,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn physicalDpiY(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -8147,7 +8152,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn devicePixelRatio(self: TextGrammarCheck__LanguageToolComboBox) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -8163,7 +8168,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn devicePixelRatioF(self: TextGrammarCheck__LanguageToolComboBox) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -8179,7 +8184,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn colorCount(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -8195,7 +8200,7 @@ pub const TextGrammarCheck__LanguageToolComboBox = extern struct {
     /// ` self: TextGrammarCheck__LanguageToolComboBox `
     ///
     pub fn depth(self: TextGrammarCheck__LanguageToolComboBox) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead

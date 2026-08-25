@@ -33,6 +33,10 @@ KSyntaxHighlighting__SyntaxHighlighter* KSyntaxHighlighting__SyntaxHighlighter_n
     return new VirtualKSyntaxHighlightingSyntaxHighlighter(parent);
 }
 
+KSyntaxHighlighting__AbstractHighlighter* KSyntaxHighlighting__SyntaxHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(KSyntaxHighlighting__SyntaxHighlighter* self) {
+    return static_cast<KSyntaxHighlighting::AbstractHighlighter*>(self);
+}
+
 QMetaObject* KSyntaxHighlighting__SyntaxHighlighter_MetaObject(const KSyntaxHighlighting__SyntaxHighlighter* self) {
     return (QMetaObject*)self->metaObject();
 }

@@ -399,7 +399,7 @@ pub const QTextLayout = extern struct {
         };
         comptime _ = @TypeOf(_font)._is_QFont;
         comptime _ = @TypeOf(paintdevice)._is_QPaintDevice;
-        return .{ .ptr = qtc.QTextLayout_new5(text_str, @ptrCast(_font.ptr), @ptrCast(paintdevice.ptr)) };
+        return .{ .ptr = qtc.QTextLayout_new5(text_str, @ptrCast(_font.ptr), paintdevice._as_QPaintDevice()) };
     }
 
     /// ### DEPRECATED: Use `setFont` instead

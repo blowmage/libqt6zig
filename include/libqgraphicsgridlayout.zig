@@ -21,6 +21,11 @@ pub const QGraphicsGridLayout = extern struct {
     pub const _is_QGraphicsLayout = {};
     pub const _is_QGraphicsLayoutItem = {};
 
+    /// Pointer to the QGraphicsLayoutItem base of this object
+    pub fn _as_QGraphicsLayoutItem(self: QGraphicsGridLayout) QtC.QGraphicsLayoutItem {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -43,7 +48,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn new2(parent: anytype) QGraphicsGridLayout {
         comptime _ = @TypeOf(parent)._is_QGraphicsLayoutItem;
-        return .{ .ptr = qtc.QGraphicsGridLayout_new2(@ptrCast(parent.ptr)) };
+        return .{ .ptr = qtc.QGraphicsGridLayout_new2(parent._as_QGraphicsLayoutItem()) };
     }
 
     /// ### DEPRECATED: Use `addItem` instead
@@ -68,7 +73,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn addItem(self: QGraphicsGridLayout, item: anytype, row: i32, column: i32, rowSpan: i32, columnSpan: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_AddItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan));
+        qtc.QGraphicsGridLayout_AddItem(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem(), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan));
     }
 
     /// ### DEPRECATED: Use `addItem2` instead
@@ -89,7 +94,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn addItem2(self: QGraphicsGridLayout, item: anytype, row: i32, column: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_AddItem2(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column));
+        qtc.QGraphicsGridLayout_AddItem2(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem(), @bitCast(row), @bitCast(column));
     }
 
     /// ### DEPRECATED: Use `setHorizontalSpacing` instead
@@ -636,7 +641,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn setAlignment(self: QGraphicsGridLayout, item: anytype, _alignment: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_SetAlignment(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_alignment));
+        qtc.QGraphicsGridLayout_SetAlignment(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem(), @bitCast(_alignment));
     }
 
     /// ### DEPRECATED: Use `alignment` instead
@@ -657,7 +662,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn alignment(self: QGraphicsGridLayout, item: anytype) i32 {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        return qtc.QGraphicsGridLayout_Alignment(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QGraphicsGridLayout_Alignment(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `rowCount` instead
@@ -872,7 +877,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn removeItem(self: QGraphicsGridLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_RemoveItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsGridLayout_RemoveItem(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `invalidate` instead
@@ -1061,7 +1066,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn addItem6(self: QGraphicsGridLayout, item: anytype, row: i32, column: i32, rowSpan: i32, columnSpan: i32, _alignment: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_AddItem6(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan), @bitCast(_alignment));
+        qtc.QGraphicsGridLayout_AddItem6(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem(), @bitCast(row), @bitCast(column), @bitCast(rowSpan), @bitCast(columnSpan), @bitCast(_alignment));
     }
 
     /// ### DEPRECATED: Use `addItem4` instead
@@ -1084,7 +1089,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn addItem4(self: QGraphicsGridLayout, item: anytype, row: i32, column: i32, _alignment: i32) void {
         comptime _ = @TypeOf(item)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_AddItem4(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(row), @bitCast(column), @bitCast(_alignment));
+        qtc.QGraphicsGridLayout_AddItem4(@ptrCast(self.ptr), item._as_QGraphicsLayoutItem(), @bitCast(row), @bitCast(column), @bitCast(_alignment));
     }
 
     /// ### DEPRECATED: Use `setContentsMargins` instead
@@ -1677,7 +1682,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn setParentLayoutItem(self: QGraphicsGridLayout, parent: anytype) void {
         comptime _ = @TypeOf(parent)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), @ptrCast(parent.ptr));
+        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), parent._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `isLayout` instead
@@ -2035,7 +2040,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn addChildLayoutItem(self: QGraphicsGridLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_AddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsGridLayout_AddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `superAddChildLayoutItem` instead
@@ -2056,7 +2061,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn superAddChildLayoutItem(self: QGraphicsGridLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsGridLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsGridLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddChildLayoutItem` instead
@@ -2097,7 +2102,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn setGraphicsItem(self: QGraphicsGridLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsGridLayout_SetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsGridLayout_SetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `superSetGraphicsItem` instead
@@ -2118,7 +2123,7 @@ pub const QGraphicsGridLayout = extern struct {
     ///
     pub fn superSetGraphicsItem(self: QGraphicsGridLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsGridLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsGridLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `onSetGraphicsItem` instead

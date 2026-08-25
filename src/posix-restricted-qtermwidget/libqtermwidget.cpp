@@ -58,6 +58,10 @@ QTermWidget* QTermWidget_new4(int startnow, QWidget* parent) {
     return new VirtualQTermWidget(static_cast<int>(startnow), parent);
 }
 
+QTermWidgetInterface* QTermWidget_AsQTermWidgetInterface(QTermWidget* self) {
+    return static_cast<QTermWidgetInterface*>(self);
+}
+
 QMetaObject* QTermWidget_MetaObject(const QTermWidget* self) {
     return (QMetaObject*)self->metaObject();
 }

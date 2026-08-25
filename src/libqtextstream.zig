@@ -20,6 +20,11 @@ pub const QTextStream = extern struct {
     pub const _is_QTextStream = {};
     pub const _is_QIODeviceBase = {};
 
+    /// Pointer to the QIODeviceBase base of this object
+    pub fn _as_QIODeviceBase(self: QTextStream) QtC.QIODeviceBase {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

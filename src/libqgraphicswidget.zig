@@ -70,6 +70,16 @@ pub const QGraphicsWidget = extern struct {
     pub const _is_QGraphicsItem = {};
     pub const _is_QGraphicsLayoutItem = {};
 
+    /// Pointer to the QGraphicsItem base of this object
+    pub fn _as_QGraphicsItem(self: QGraphicsWidget) QtC.QGraphicsItem {
+        return qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr));
+    }
+
+    /// Pointer to the QGraphicsLayoutItem base of this object
+    pub fn _as_QGraphicsLayoutItem(self: QGraphicsWidget) QtC.QGraphicsLayoutItem {
+        return qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -92,7 +102,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn new2(_parent: anytype) QGraphicsWidget {
         comptime _ = @TypeOf(_parent)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsWidget_new2(@ptrCast(_parent.ptr)) };
+        return .{ .ptr = qtc.QGraphicsWidget_new2(_parent._as_QGraphicsItem()) };
     }
 
     /// ### DEPRECATED: Use `new3` instead
@@ -109,7 +119,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn new3(_parent: anytype, wFlags: i32) QGraphicsWidget {
         comptime _ = @TypeOf(_parent)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsWidget_new3(@ptrCast(_parent.ptr), @bitCast(wFlags)) };
+        return .{ .ptr = qtc.QGraphicsWidget_new3(_parent._as_QGraphicsItem(), @bitCast(wFlags)) };
     }
 
     /// ### DEPRECATED: Use `metaObject` instead
@@ -4523,7 +4533,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn scene(self: QGraphicsWidget) QGraphicsScene {
-        return .{ .ptr = qtc.QGraphicsItem_Scene(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Scene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `parentItem` instead
@@ -4539,7 +4549,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn parentItem(self: QGraphicsWidget) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_ParentItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ParentItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `topLevelItem` instead
@@ -4555,7 +4565,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn topLevelItem(self: QGraphicsWidget) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_TopLevelItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_TopLevelItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `parentObject` instead
@@ -4571,7 +4581,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn parentObject(self: QGraphicsWidget) QGraphicsObject {
-        return .{ .ptr = qtc.QGraphicsItem_ParentObject(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ParentObject(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `parentWidget` instead
@@ -4587,7 +4597,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn parentWidget(self: QGraphicsWidget) QGraphicsWidget {
-        return .{ .ptr = qtc.QGraphicsItem_ParentWidget(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ParentWidget(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `topLevelWidget` instead
@@ -4603,7 +4613,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn topLevelWidget(self: QGraphicsWidget) QGraphicsWidget {
-        return .{ .ptr = qtc.QGraphicsItem_TopLevelWidget(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_TopLevelWidget(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `window` instead
@@ -4619,7 +4629,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn window(self: QGraphicsWidget) QGraphicsWidget {
-        return .{ .ptr = qtc.QGraphicsItem_Window(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Window(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `panel` instead
@@ -4635,7 +4645,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn panel(self: QGraphicsWidget) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_Panel(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Panel(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setParentItem` instead
@@ -4654,7 +4664,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setParentItem(self: QGraphicsWidget, _parent: anytype) void {
         comptime _ = @TypeOf(_parent)._is_QGraphicsItem;
-        qtc.QGraphicsItem_SetParentItem(@ptrCast(self.ptr), @ptrCast(_parent.ptr));
+        qtc.QGraphicsItem_SetParentItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), _parent._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `childItems` instead
@@ -4672,7 +4682,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn childItems(self: QGraphicsWidget, allocator: std.mem.Allocator) []QGraphicsItem {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_ChildItems(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_ChildItems(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsWidget.childItems: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -4694,7 +4704,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isWidget(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsWidget(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsWidget(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isWindow` instead
@@ -4710,7 +4720,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isWindow(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsWindow(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsWindow(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isPanel` instead
@@ -4726,7 +4736,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isPanel(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsPanel(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsPanel(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `toGraphicsObject` instead
@@ -4742,7 +4752,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn toGraphicsObject(self: QGraphicsWidget) QGraphicsObject {
-        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `toGraphicsObject2` instead
@@ -4758,7 +4768,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn toGraphicsObject2(self: QGraphicsWidget) QGraphicsObject {
-        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject2(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ToGraphicsObject2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `group` instead
@@ -4774,7 +4784,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn group(self: QGraphicsWidget) QGraphicsItemGroup {
-        return .{ .ptr = qtc.QGraphicsItem_Group(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Group(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setGroup` instead
@@ -4793,7 +4803,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setGroup(self: QGraphicsWidget, _group: anytype) void {
         comptime _ = @TypeOf(_group)._is_QGraphicsItemGroup;
-        qtc.QGraphicsItem_SetGroup(@ptrCast(self.ptr), @ptrCast(_group.ptr));
+        qtc.QGraphicsItem_SetGroup(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_group.ptr));
     }
 
     /// ### DEPRECATED: Use `flags` instead
@@ -4813,7 +4823,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` flag of qgraphicsitem_enums.GraphicsItemFlag `
     ///
     pub fn flags(self: QGraphicsWidget) i32 {
-        return qtc.QGraphicsItem_Flags(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Flags(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setFlag` instead
@@ -4831,7 +4841,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` flag: qgraphicsitem_enums.GraphicsItemFlag `
     ///
     pub fn setFlag(self: QGraphicsWidget, flag: i32) void {
-        qtc.QGraphicsItem_SetFlag(@ptrCast(self.ptr), @bitCast(flag));
+        qtc.QGraphicsItem_SetFlag(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(flag));
     }
 
     /// ### DEPRECATED: Use `setFlags` instead
@@ -4849,7 +4859,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _flags: flag of qgraphicsitem_enums.GraphicsItemFlag `
     ///
     pub fn setFlags(self: QGraphicsWidget, _flags: i32) void {
-        qtc.QGraphicsItem_SetFlags(@ptrCast(self.ptr), @bitCast(_flags));
+        qtc.QGraphicsItem_SetFlags(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_flags));
     }
 
     /// ### DEPRECATED: Use `cacheMode` instead
@@ -4869,7 +4879,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` qgraphicsitem_enums.CacheMode `
     ///
     pub fn cacheMode(self: QGraphicsWidget) i32 {
-        return qtc.QGraphicsItem_CacheMode(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_CacheMode(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setCacheMode` instead
@@ -4887,7 +4897,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` mode: qgraphicsitem_enums.CacheMode `
     ///
     pub fn setCacheMode(self: QGraphicsWidget, mode: i32) void {
-        qtc.QGraphicsItem_SetCacheMode(@ptrCast(self.ptr), @bitCast(mode));
+        qtc.QGraphicsItem_SetCacheMode(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(mode));
     }
 
     /// ### DEPRECATED: Use `panelModality` instead
@@ -4907,7 +4917,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` qgraphicsitem_enums.PanelModality `
     ///
     pub fn panelModality(self: QGraphicsWidget) i32 {
-        return qtc.QGraphicsItem_PanelModality(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_PanelModality(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setPanelModality` instead
@@ -4925,7 +4935,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _panelModality: qgraphicsitem_enums.PanelModality `
     ///
     pub fn setPanelModality(self: QGraphicsWidget, _panelModality: i32) void {
-        qtc.QGraphicsItem_SetPanelModality(@ptrCast(self.ptr), @bitCast(_panelModality));
+        qtc.QGraphicsItem_SetPanelModality(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_panelModality));
     }
 
     /// ### DEPRECATED: Use `isBlockedByModalPanel` instead
@@ -4941,7 +4951,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isBlockedByModalPanel(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsBlockedByModalPanel(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsBlockedByModalPanel(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `toolTip` instead
@@ -4959,7 +4969,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn toolTip(self: QGraphicsWidget, allocator: std.mem.Allocator) []const u8 {
-        var _str = qtc.QGraphicsItem_ToolTip(@ptrCast(self.ptr));
+        var _str = qtc.QGraphicsItem_ToolTip(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("QGraphicsWidget.toolTip: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -4985,7 +4995,7 @@ pub const QGraphicsWidget = extern struct {
             .len = _toolTip.len,
             .data = _toolTip.ptr,
         };
-        qtc.QGraphicsItem_SetToolTip(@ptrCast(self.ptr), toolTip_str);
+        qtc.QGraphicsItem_SetToolTip(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), toolTip_str);
     }
 
     /// ### DEPRECATED: Use `cursor` instead
@@ -5001,7 +5011,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn cursor(self: QGraphicsWidget) QCursor {
-        return .{ .ptr = qtc.QGraphicsItem_Cursor(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Cursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setCursor` instead
@@ -5020,7 +5030,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setCursor(self: QGraphicsWidget, _cursor: anytype) void {
         comptime _ = @TypeOf(_cursor)._is_QCursor;
-        qtc.QGraphicsItem_SetCursor(@ptrCast(self.ptr), @ptrCast(_cursor.ptr));
+        qtc.QGraphicsItem_SetCursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_cursor.ptr));
     }
 
     /// ### DEPRECATED: Use `hasCursor` instead
@@ -5036,7 +5046,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn hasCursor(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_HasCursor(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_HasCursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `unsetCursor` instead
@@ -5052,7 +5062,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn unsetCursor(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_UnsetCursor(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_UnsetCursor(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isVisible` instead
@@ -5068,7 +5078,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isVisible(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsVisible(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsVisible(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isVisibleTo` instead
@@ -5087,7 +5097,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn isVisibleTo(self: QGraphicsWidget, _parent: anytype) bool {
         comptime _ = @TypeOf(_parent)._is_QGraphicsItem;
-        return qtc.QGraphicsItem_IsVisibleTo(@ptrCast(self.ptr), @ptrCast(_parent.ptr));
+        return qtc.QGraphicsItem_IsVisibleTo(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), _parent._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `setVisible` instead
@@ -5105,7 +5115,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` visible: bool `
     ///
     pub fn setVisible(self: QGraphicsWidget, visible: bool) void {
-        qtc.QGraphicsItem_SetVisible(@ptrCast(self.ptr), visible);
+        qtc.QGraphicsItem_SetVisible(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), visible);
     }
 
     /// ### DEPRECATED: Use `hide` instead
@@ -5121,7 +5131,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn hide(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_Hide(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_Hide(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `show` instead
@@ -5137,7 +5147,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn show(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_Show(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_Show(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isEnabled` instead
@@ -5153,7 +5163,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isEnabled(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsEnabled(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsEnabled(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setEnabled` instead
@@ -5171,7 +5181,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setEnabled(self: QGraphicsWidget, enabled: bool) void {
-        qtc.QGraphicsItem_SetEnabled(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetEnabled(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `isSelected` instead
@@ -5187,7 +5197,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isSelected(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsSelected(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsSelected(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setSelected` instead
@@ -5205,7 +5215,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` selected: bool `
     ///
     pub fn setSelected(self: QGraphicsWidget, selected: bool) void {
-        qtc.QGraphicsItem_SetSelected(@ptrCast(self.ptr), selected);
+        qtc.QGraphicsItem_SetSelected(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), selected);
     }
 
     /// ### DEPRECATED: Use `acceptDrops` instead
@@ -5221,7 +5231,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn acceptDrops(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_AcceptDrops(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptDrops(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptDrops` instead
@@ -5239,7 +5249,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` on: bool `
     ///
     pub fn setAcceptDrops(self: QGraphicsWidget, on: bool) void {
-        qtc.QGraphicsItem_SetAcceptDrops(@ptrCast(self.ptr), on);
+        qtc.QGraphicsItem_SetAcceptDrops(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), on);
     }
 
     /// ### DEPRECATED: Use `opacity` instead
@@ -5255,7 +5265,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn opacity(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_Opacity(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Opacity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `effectiveOpacity` instead
@@ -5271,7 +5281,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn effectiveOpacity(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_EffectiveOpacity(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_EffectiveOpacity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setOpacity` instead
@@ -5289,7 +5299,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _opacity: f64 `
     ///
     pub fn setOpacity(self: QGraphicsWidget, _opacity: f64) void {
-        qtc.QGraphicsItem_SetOpacity(@ptrCast(self.ptr), @bitCast(_opacity));
+        qtc.QGraphicsItem_SetOpacity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_opacity));
     }
 
     /// ### DEPRECATED: Use `graphicsEffect` instead
@@ -5305,7 +5315,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn graphicsEffect(self: QGraphicsWidget) QGraphicsEffect {
-        return .{ .ptr = qtc.QGraphicsItem_GraphicsEffect(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_GraphicsEffect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setGraphicsEffect` instead
@@ -5324,7 +5334,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setGraphicsEffect(self: QGraphicsWidget, effect: anytype) void {
         comptime _ = @TypeOf(effect)._is_QGraphicsEffect;
-        qtc.QGraphicsItem_SetGraphicsEffect(@ptrCast(self.ptr), @ptrCast(effect.ptr));
+        qtc.QGraphicsItem_SetGraphicsEffect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(effect.ptr));
     }
 
     /// ### DEPRECATED: Use `acceptedMouseButtons` instead
@@ -5344,7 +5354,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` flag of qnamespace_enums.MouseButton `
     ///
     pub fn acceptedMouseButtons(self: QGraphicsWidget) i32 {
-        return qtc.QGraphicsItem_AcceptedMouseButtons(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptedMouseButtons(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptedMouseButtons` instead
@@ -5362,7 +5372,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` buttons: flag of qnamespace_enums.MouseButton `
     ///
     pub fn setAcceptedMouseButtons(self: QGraphicsWidget, buttons: i32) void {
-        qtc.QGraphicsItem_SetAcceptedMouseButtons(@ptrCast(self.ptr), @bitCast(buttons));
+        qtc.QGraphicsItem_SetAcceptedMouseButtons(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(buttons));
     }
 
     /// ### DEPRECATED: Use `acceptHoverEvents` instead
@@ -5378,7 +5388,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn acceptHoverEvents(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_AcceptHoverEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptHoverEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptHoverEvents` instead
@@ -5396,7 +5406,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setAcceptHoverEvents(self: QGraphicsWidget, enabled: bool) void {
-        qtc.QGraphicsItem_SetAcceptHoverEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetAcceptHoverEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `acceptTouchEvents` instead
@@ -5412,7 +5422,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn acceptTouchEvents(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_AcceptTouchEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_AcceptTouchEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setAcceptTouchEvents` instead
@@ -5430,7 +5440,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setAcceptTouchEvents(self: QGraphicsWidget, enabled: bool) void {
-        qtc.QGraphicsItem_SetAcceptTouchEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetAcceptTouchEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `filtersChildEvents` instead
@@ -5446,7 +5456,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn filtersChildEvents(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_FiltersChildEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_FiltersChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setFiltersChildEvents` instead
@@ -5464,7 +5474,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setFiltersChildEvents(self: QGraphicsWidget, enabled: bool) void {
-        qtc.QGraphicsItem_SetFiltersChildEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetFiltersChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `handlesChildEvents` instead
@@ -5480,7 +5490,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn handlesChildEvents(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_HandlesChildEvents(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_HandlesChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setHandlesChildEvents` instead
@@ -5498,7 +5508,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setHandlesChildEvents(self: QGraphicsWidget, enabled: bool) void {
-        qtc.QGraphicsItem_SetHandlesChildEvents(@ptrCast(self.ptr), enabled);
+        qtc.QGraphicsItem_SetHandlesChildEvents(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), enabled);
     }
 
     /// ### DEPRECATED: Use `isActive` instead
@@ -5514,7 +5524,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isActive(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsActive(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsActive(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setActive` instead
@@ -5532,7 +5542,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` active: bool `
     ///
     pub fn setActive(self: QGraphicsWidget, active: bool) void {
-        qtc.QGraphicsItem_SetActive(@ptrCast(self.ptr), active);
+        qtc.QGraphicsItem_SetActive(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), active);
     }
 
     /// ### DEPRECATED: Use `hasFocus` instead
@@ -5548,7 +5558,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn hasFocus(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_HasFocus(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_HasFocus(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setFocus` instead
@@ -5564,7 +5574,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn setFocus(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_SetFocus(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_SetFocus(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `clearFocus` instead
@@ -5580,7 +5590,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn clearFocus(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_ClearFocus(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_ClearFocus(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `focusProxy` instead
@@ -5596,7 +5606,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn focusProxy(self: QGraphicsWidget) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_FocusProxy(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_FocusProxy(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setFocusProxy` instead
@@ -5615,7 +5625,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setFocusProxy(self: QGraphicsWidget, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsItem_SetFocusProxy(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsItem_SetFocusProxy(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `focusItem` instead
@@ -5631,7 +5641,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn focusItem(self: QGraphicsWidget) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_FocusItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_FocusItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `focusScopeItem` instead
@@ -5647,7 +5657,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn focusScopeItem(self: QGraphicsWidget) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsItem_FocusScopeItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_FocusScopeItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `grabMouse` instead
@@ -5663,7 +5673,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn grabMouse(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_GrabMouse(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_GrabMouse(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `ungrabMouse` instead
@@ -5679,7 +5689,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn ungrabMouse(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_UngrabMouse(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_UngrabMouse(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `grabKeyboard` instead
@@ -5695,7 +5705,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn grabKeyboard(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_GrabKeyboard(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_GrabKeyboard(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `ungrabKeyboard` instead
@@ -5711,7 +5721,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn ungrabKeyboard(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_UngrabKeyboard(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_UngrabKeyboard(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `pos` instead
@@ -5727,7 +5737,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn pos(self: QGraphicsWidget) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_Pos(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Pos(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `x` instead
@@ -5743,7 +5753,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn x(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_X(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_X(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setX` instead
@@ -5761,7 +5771,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _x: f64 `
     ///
     pub fn setX(self: QGraphicsWidget, _x: f64) void {
-        qtc.QGraphicsItem_SetX(@ptrCast(self.ptr), @bitCast(_x));
+        qtc.QGraphicsItem_SetX(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x));
     }
 
     /// ### DEPRECATED: Use `y` instead
@@ -5777,7 +5787,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn y(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_Y(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Y(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setY` instead
@@ -5795,7 +5805,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _y: f64 `
     ///
     pub fn setY(self: QGraphicsWidget, _y: f64) void {
-        qtc.QGraphicsItem_SetY(@ptrCast(self.ptr), @bitCast(_y));
+        qtc.QGraphicsItem_SetY(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_y));
     }
 
     /// ### DEPRECATED: Use `scenePos` instead
@@ -5811,7 +5821,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn scenePos(self: QGraphicsWidget) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_ScenePos(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ScenePos(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setPos` instead
@@ -5830,7 +5840,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setPos(self: QGraphicsWidget, _pos: anytype) void {
         comptime _ = @TypeOf(_pos)._is_QPointF;
-        qtc.QGraphicsItem_SetPos(@ptrCast(self.ptr), @ptrCast(_pos.ptr));
+        qtc.QGraphicsItem_SetPos(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_pos.ptr));
     }
 
     /// ### DEPRECATED: Use `setPos2` instead
@@ -5850,7 +5860,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _y: f64 `
     ///
     pub fn setPos2(self: QGraphicsWidget, _x: f64, _y: f64) void {
-        qtc.QGraphicsItem_SetPos2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y));
+        qtc.QGraphicsItem_SetPos2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y));
     }
 
     /// ### DEPRECATED: Use `moveBy` instead
@@ -5870,7 +5880,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` dy: f64 `
     ///
     pub fn moveBy(self: QGraphicsWidget, dx: f64, dy: f64) void {
-        qtc.QGraphicsItem_MoveBy(@ptrCast(self.ptr), @bitCast(dx), @bitCast(dy));
+        qtc.QGraphicsItem_MoveBy(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(dx), @bitCast(dy));
     }
 
     /// ### DEPRECATED: Use `ensureVisible` instead
@@ -5886,7 +5896,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn ensureVisible(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_EnsureVisible(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_EnsureVisible(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `ensureVisible2` instead
@@ -5910,7 +5920,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn ensureVisible2(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64) void {
-        qtc.QGraphicsItem_EnsureVisible2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
+        qtc.QGraphicsItem_EnsureVisible2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
     }
 
     /// ### DEPRECATED: Use `transform` instead
@@ -5926,7 +5936,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn transform(self: QGraphicsWidget) QTransform {
-        return .{ .ptr = qtc.QGraphicsItem_Transform(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_Transform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `sceneTransform` instead
@@ -5942,7 +5952,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn sceneTransform(self: QGraphicsWidget) QTransform {
-        return .{ .ptr = qtc.QGraphicsItem_SceneTransform(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_SceneTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `deviceTransform` instead
@@ -5961,7 +5971,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn deviceTransform(self: QGraphicsWidget, viewportTransform: anytype) QTransform {
         comptime _ = @TypeOf(viewportTransform)._is_QTransform;
-        return .{ .ptr = qtc.QGraphicsItem_DeviceTransform(@ptrCast(self.ptr), @ptrCast(viewportTransform.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_DeviceTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(viewportTransform.ptr)) };
     }
 
     /// ### DEPRECATED: Use `itemTransform` instead
@@ -5980,7 +5990,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn itemTransform(self: QGraphicsWidget, other: anytype) QTransform {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_ItemTransform(@ptrCast(self.ptr), @ptrCast(other.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ItemTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), other._as_QGraphicsItem()) };
     }
 
     /// ### DEPRECATED: Use `setTransform` instead
@@ -5999,7 +6009,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setTransform(self: QGraphicsWidget, matrix: anytype) void {
         comptime _ = @TypeOf(matrix)._is_QTransform;
-        qtc.QGraphicsItem_SetTransform(@ptrCast(self.ptr), @ptrCast(matrix.ptr));
+        qtc.QGraphicsItem_SetTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(matrix.ptr));
     }
 
     /// ### DEPRECATED: Use `resetTransform` instead
@@ -6015,7 +6025,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn resetTransform(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_ResetTransform(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_ResetTransform(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setRotation` instead
@@ -6033,7 +6043,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` angle: f64 `
     ///
     pub fn setRotation(self: QGraphicsWidget, angle: f64) void {
-        qtc.QGraphicsItem_SetRotation(@ptrCast(self.ptr), @bitCast(angle));
+        qtc.QGraphicsItem_SetRotation(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(angle));
     }
 
     /// ### DEPRECATED: Use `rotation` instead
@@ -6049,7 +6059,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn rotation(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_Rotation(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Rotation(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setScale` instead
@@ -6067,7 +6077,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _scale: f64 `
     ///
     pub fn setScale(self: QGraphicsWidget, _scale: f64) void {
-        qtc.QGraphicsItem_SetScale(@ptrCast(self.ptr), @bitCast(_scale));
+        qtc.QGraphicsItem_SetScale(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_scale));
     }
 
     /// ### DEPRECATED: Use `scale` instead
@@ -6083,7 +6093,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn scale(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_Scale(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_Scale(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `transformations` instead
@@ -6101,7 +6111,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn transformations(self: QGraphicsWidget, allocator: std.mem.Allocator) []QGraphicsTransform {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_Transformations(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_Transformations(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsTransform, _arr.len) catch @panic("QGraphicsWidget.transformations: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsTransform = @ptrCast(@alignCast(_arr.data));
@@ -6129,7 +6139,7 @@ pub const QGraphicsWidget = extern struct {
             .len = _transformations.len,
             .data = @ptrCast(_transformations.ptr),
         };
-        qtc.QGraphicsItem_SetTransformations(@ptrCast(self.ptr), transformations_list);
+        qtc.QGraphicsItem_SetTransformations(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), transformations_list);
     }
 
     /// ### DEPRECATED: Use `transformOriginPoint` instead
@@ -6145,7 +6155,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn transformOriginPoint(self: QGraphicsWidget) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_TransformOriginPoint(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_TransformOriginPoint(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `setTransformOriginPoint` instead
@@ -6164,7 +6174,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setTransformOriginPoint(self: QGraphicsWidget, origin: anytype) void {
         comptime _ = @TypeOf(origin)._is_QPointF;
-        qtc.QGraphicsItem_SetTransformOriginPoint(@ptrCast(self.ptr), @ptrCast(origin.ptr));
+        qtc.QGraphicsItem_SetTransformOriginPoint(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(origin.ptr));
     }
 
     /// ### DEPRECATED: Use `setTransformOriginPoint2` instead
@@ -6184,7 +6194,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` ay: f64 `
     ///
     pub fn setTransformOriginPoint2(self: QGraphicsWidget, ax: f64, ay: f64) void {
-        qtc.QGraphicsItem_SetTransformOriginPoint2(@ptrCast(self.ptr), @bitCast(ax), @bitCast(ay));
+        qtc.QGraphicsItem_SetTransformOriginPoint2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(ax), @bitCast(ay));
     }
 
     /// ### DEPRECATED: Use `zValue` instead
@@ -6200,7 +6210,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn zValue(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_ZValue(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_ZValue(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setZValue` instead
@@ -6218,7 +6228,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` z: f64 `
     ///
     pub fn setZValue(self: QGraphicsWidget, z: f64) void {
-        qtc.QGraphicsItem_SetZValue(@ptrCast(self.ptr), @bitCast(z));
+        qtc.QGraphicsItem_SetZValue(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(z));
     }
 
     /// ### DEPRECATED: Use `stackBefore` instead
@@ -6237,7 +6247,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn stackBefore(self: QGraphicsWidget, sibling: anytype) void {
         comptime _ = @TypeOf(sibling)._is_QGraphicsItem;
-        qtc.QGraphicsItem_StackBefore(@ptrCast(self.ptr), @ptrCast(sibling.ptr));
+        qtc.QGraphicsItem_StackBefore(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), sibling._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `childrenBoundingRect` instead
@@ -6253,7 +6263,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn childrenBoundingRect(self: QGraphicsWidget) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_ChildrenBoundingRect(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ChildrenBoundingRect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `sceneBoundingRect` instead
@@ -6269,7 +6279,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn sceneBoundingRect(self: QGraphicsWidget) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_SceneBoundingRect(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_SceneBoundingRect(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `isClipped` instead
@@ -6285,7 +6295,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isClipped(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsClipped(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsClipped(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `clipPath` instead
@@ -6301,7 +6311,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn clipPath(self: QGraphicsWidget) QPainterPath {
-        return .{ .ptr = qtc.QGraphicsItem_ClipPath(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_ClipPath(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `collidingItems` instead
@@ -6319,7 +6329,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn collidingItems(self: QGraphicsWidget, allocator: std.mem.Allocator) []QGraphicsItem {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsWidget.collidingItems: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -6341,7 +6351,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isObscured(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsObscured(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsObscured(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `isObscured2` instead
@@ -6365,7 +6375,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn isObscured2(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64) bool {
-        return qtc.QGraphicsItem_IsObscured2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
+        return qtc.QGraphicsItem_IsObscured2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h));
     }
 
     /// ### DEPRECATED: Use `boundingRegion` instead
@@ -6384,7 +6394,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn boundingRegion(self: QGraphicsWidget, itemToDeviceTransform: anytype) QRegion {
         comptime _ = @TypeOf(itemToDeviceTransform)._is_QTransform;
-        return .{ .ptr = qtc.QGraphicsItem_BoundingRegion(@ptrCast(self.ptr), @ptrCast(itemToDeviceTransform.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_BoundingRegion(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(itemToDeviceTransform.ptr)) };
     }
 
     /// ### DEPRECATED: Use `boundingRegionGranularity` instead
@@ -6400,7 +6410,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn boundingRegionGranularity(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsItem_BoundingRegionGranularity(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_BoundingRegionGranularity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setBoundingRegionGranularity` instead
@@ -6418,7 +6428,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` granularity: f64 `
     ///
     pub fn setBoundingRegionGranularity(self: QGraphicsWidget, granularity: f64) void {
-        qtc.QGraphicsItem_SetBoundingRegionGranularity(@ptrCast(self.ptr), @bitCast(granularity));
+        qtc.QGraphicsItem_SetBoundingRegionGranularity(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(granularity));
     }
 
     /// ### DEPRECATED: Use `update` instead
@@ -6434,7 +6444,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn update(self: QGraphicsWidget) void {
-        qtc.QGraphicsItem_Update(@ptrCast(self.ptr));
+        qtc.QGraphicsItem_Update(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `update2` instead
@@ -6458,7 +6468,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` height: f64 `
     ///
     pub fn update2(self: QGraphicsWidget, _x: f64, _y: f64, width: f64, height: f64) void {
-        qtc.QGraphicsItem_Update2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(width), @bitCast(height));
+        qtc.QGraphicsItem_Update2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(width), @bitCast(height));
     }
 
     /// ### DEPRECATED: Use `scroll` instead
@@ -6478,7 +6488,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` dy: f64 `
     ///
     pub fn scroll(self: QGraphicsWidget, dx: f64, dy: f64) void {
-        qtc.QGraphicsItem_Scroll(@ptrCast(self.ptr), @bitCast(dx), @bitCast(dy));
+        qtc.QGraphicsItem_Scroll(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(dx), @bitCast(dy));
     }
 
     /// ### DEPRECATED: Use `mapToItem` instead
@@ -6500,7 +6510,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn mapToItem(self: QGraphicsWidget, item: anytype, point: anytype) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapToItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToParent` instead
@@ -6519,7 +6529,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapToParent(self: QGraphicsWidget, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapToParent(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToScene` instead
@@ -6538,7 +6548,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapToScene(self: QGraphicsWidget, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapToScene(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToItem` instead
@@ -6560,7 +6570,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn mapRectToItem(self: QGraphicsWidget, item: anytype, _rect: anytype) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(_rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(_rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToParent` instead
@@ -6579,7 +6589,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapRectToParent(self: QGraphicsWidget, _rect: anytype) QRectF {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent(@ptrCast(self.ptr), @ptrCast(_rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToScene` instead
@@ -6598,7 +6608,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapRectToScene(self: QGraphicsWidget, _rect: anytype) QRectF {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene(@ptrCast(self.ptr), @ptrCast(_rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToItem4` instead
@@ -6620,7 +6630,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn mapToItem4(self: QGraphicsWidget, item: anytype, path: anytype) QPainterPath {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapToItem4(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToItem4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToParent4` instead
@@ -6639,7 +6649,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapToParent4(self: QGraphicsWidget, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapToParent4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToParent4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToScene4` instead
@@ -6658,7 +6668,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapToScene4(self: QGraphicsWidget, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapToScene4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToScene4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromItem` instead
@@ -6680,7 +6690,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn mapFromItem(self: QGraphicsWidget, item: anytype, point: anytype) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromParent` instead
@@ -6699,7 +6709,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapFromParent(self: QGraphicsWidget, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromParent(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromScene` instead
@@ -6718,7 +6728,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapFromScene(self: QGraphicsWidget, point: anytype) QPointF {
         comptime _ = @TypeOf(point)._is_QPointF;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromScene(@ptrCast(self.ptr), @ptrCast(point.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(point.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromItem` instead
@@ -6740,7 +6750,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn mapRectFromItem(self: QGraphicsWidget, item: anytype, _rect: anytype) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(_rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(_rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromParent` instead
@@ -6759,7 +6769,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapRectFromParent(self: QGraphicsWidget, _rect: anytype) QRectF {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent(@ptrCast(self.ptr), @ptrCast(_rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromScene` instead
@@ -6778,7 +6788,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapRectFromScene(self: QGraphicsWidget, _rect: anytype) QRectF {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene(@ptrCast(self.ptr), @ptrCast(_rect.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromItem4` instead
@@ -6800,7 +6810,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn mapFromItem4(self: QGraphicsWidget, item: anytype, path: anytype) QPainterPath {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromItem4(@ptrCast(self.ptr), @ptrCast(item.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromItem4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromParent4` instead
@@ -6819,7 +6829,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapFromParent4(self: QGraphicsWidget, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromParent4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromParent4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapFromScene4` instead
@@ -6838,7 +6848,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapFromScene4(self: QGraphicsWidget, path: anytype) QPainterPath {
         comptime _ = @TypeOf(path)._is_QPainterPath;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromScene4(@ptrCast(self.ptr), @ptrCast(path.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromScene4(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(path.ptr)) };
     }
 
     /// ### DEPRECATED: Use `mapToItem5` instead
@@ -6861,7 +6871,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapToItem5(self: QGraphicsWidget, item: anytype, _x: f64, _y: f64) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapToItem5(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToItem5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapToParent5` instead
@@ -6881,7 +6891,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapToParent5(self: QGraphicsWidget, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapToParent5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToParent5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapToScene5` instead
@@ -6901,7 +6911,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapToScene5(self: QGraphicsWidget, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapToScene5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapToScene5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToItem2` instead
@@ -6928,7 +6938,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapRectToItem2(self: QGraphicsWidget, item: anytype, _x: f64, _y: f64, w: f64, h: f64) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem2(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToItem2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToParent2` instead
@@ -6952,7 +6962,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectToParent2(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToParent2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectToScene2` instead
@@ -6976,7 +6986,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectToScene2(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectToScene2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapFromItem5` instead
@@ -6999,7 +7009,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapFromItem5(self: QGraphicsWidget, item: anytype, _x: f64, _y: f64) QPointF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapFromItem5(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromItem5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapFromParent5` instead
@@ -7019,7 +7029,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapFromParent5(self: QGraphicsWidget, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapFromParent5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromParent5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapFromScene5` instead
@@ -7039,7 +7049,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` _y: f64 `
     ///
     pub fn mapFromScene5(self: QGraphicsWidget, _x: f64, _y: f64) QPointF {
-        return .{ .ptr = qtc.QGraphicsItem_MapFromScene5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapFromScene5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromItem2` instead
@@ -7066,7 +7076,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn mapRectFromItem2(self: QGraphicsWidget, item: anytype, _x: f64, _y: f64, w: f64, h: f64) QRectF {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem2(@ptrCast(self.ptr), @ptrCast(item.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromItem2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), item._as_QGraphicsItem(), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromParent2` instead
@@ -7090,7 +7100,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectFromParent2(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromParent2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `mapRectFromScene2` instead
@@ -7114,7 +7124,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn mapRectFromScene2(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64) QRectF {
-        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene2(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
+        return .{ .ptr = qtc.QGraphicsItem_MapRectFromScene2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h)) };
     }
 
     /// ### DEPRECATED: Use `isAncestorOf` instead
@@ -7133,7 +7143,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn isAncestorOf(self: QGraphicsWidget, child: anytype) bool {
         comptime _ = @TypeOf(child)._is_QGraphicsItem;
-        return qtc.QGraphicsItem_IsAncestorOf(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        return qtc.QGraphicsItem_IsAncestorOf(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), child._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `commonAncestorItem` instead
@@ -7152,7 +7162,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn commonAncestorItem(self: QGraphicsWidget, other: anytype) QGraphicsItem {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_CommonAncestorItem(@ptrCast(self.ptr), @ptrCast(other.ptr)) };
+        return .{ .ptr = qtc.QGraphicsItem_CommonAncestorItem(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), other._as_QGraphicsItem()) };
     }
 
     /// ### DEPRECATED: Use `isUnderMouse` instead
@@ -7168,7 +7178,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isUnderMouse(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsItem_IsUnderMouse(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_IsUnderMouse(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `data` instead
@@ -7186,7 +7196,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` key: i32 `
     ///
     pub fn data(self: QGraphicsWidget, key: i32) QVariant {
-        return .{ .ptr = qtc.QGraphicsItem_Data(@ptrCast(self.ptr), @bitCast(key)) };
+        return .{ .ptr = qtc.QGraphicsItem_Data(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(key)) };
     }
 
     /// ### DEPRECATED: Use `setData` instead
@@ -7207,7 +7217,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setData(self: QGraphicsWidget, key: i32, value: anytype) void {
         comptime _ = @TypeOf(value)._is_QVariant;
-        qtc.QGraphicsItem_SetData(@ptrCast(self.ptr), @bitCast(key), @ptrCast(value.ptr));
+        qtc.QGraphicsItem_SetData(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(key), @ptrCast(value.ptr));
     }
 
     /// ### DEPRECATED: Use `inputMethodHints` instead
@@ -7227,7 +7237,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` flag of qnamespace_enums.InputMethodHint `
     ///
     pub fn inputMethodHints(self: QGraphicsWidget) i32 {
-        return qtc.QGraphicsItem_InputMethodHints(@ptrCast(self.ptr));
+        return qtc.QGraphicsItem_InputMethodHints(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `setInputMethodHints` instead
@@ -7245,7 +7255,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` hints: flag of qnamespace_enums.InputMethodHint `
     ///
     pub fn setInputMethodHints(self: QGraphicsWidget, hints: i32) void {
-        qtc.QGraphicsItem_SetInputMethodHints(@ptrCast(self.ptr), @bitCast(hints));
+        qtc.QGraphicsItem_SetInputMethodHints(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(hints));
     }
 
     /// ### DEPRECATED: Use `installSceneEventFilter` instead
@@ -7264,7 +7274,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn installSceneEventFilter(self: QGraphicsWidget, filterItem: anytype) void {
         comptime _ = @TypeOf(filterItem)._is_QGraphicsItem;
-        qtc.QGraphicsItem_InstallSceneEventFilter(@ptrCast(self.ptr), @ptrCast(filterItem.ptr));
+        qtc.QGraphicsItem_InstallSceneEventFilter(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), filterItem._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `removeSceneEventFilter` instead
@@ -7283,7 +7293,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn removeSceneEventFilter(self: QGraphicsWidget, filterItem: anytype) void {
         comptime _ = @TypeOf(filterItem)._is_QGraphicsItem;
-        qtc.QGraphicsItem_RemoveSceneEventFilter(@ptrCast(self.ptr), @ptrCast(filterItem.ptr));
+        qtc.QGraphicsItem_RemoveSceneEventFilter(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), filterItem._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `setFlag2` instead
@@ -7303,7 +7313,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` enabled: bool `
     ///
     pub fn setFlag2(self: QGraphicsWidget, flag: i32, enabled: bool) void {
-        qtc.QGraphicsItem_SetFlag2(@ptrCast(self.ptr), @bitCast(flag), enabled);
+        qtc.QGraphicsItem_SetFlag2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(flag), enabled);
     }
 
     /// ### DEPRECATED: Use `setCacheMode2` instead
@@ -7324,7 +7334,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setCacheMode2(self: QGraphicsWidget, mode: i32, cacheSize: anytype) void {
         comptime _ = @TypeOf(cacheSize)._is_QSize;
-        qtc.QGraphicsItem_SetCacheMode2(@ptrCast(self.ptr), @bitCast(mode), @ptrCast(cacheSize.ptr));
+        qtc.QGraphicsItem_SetCacheMode2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(mode), @ptrCast(cacheSize.ptr));
     }
 
     /// ### DEPRECATED: Use `isBlockedByModalPanel1` instead
@@ -7342,7 +7352,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` blockingPanel: *QGraphicsItem.ptr `
     ///
     pub fn isBlockedByModalPanel1(self: QGraphicsWidget, blockingPanel: *?*anyopaque) bool {
-        return qtc.QGraphicsItem_IsBlockedByModalPanel1(@ptrCast(self.ptr), @ptrCast(blockingPanel));
+        return qtc.QGraphicsItem_IsBlockedByModalPanel1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(blockingPanel));
     }
 
     /// ### DEPRECATED: Use `setFocus1` instead
@@ -7360,7 +7370,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` focusReason: qnamespace_enums.FocusReason `
     ///
     pub fn setFocus1(self: QGraphicsWidget, focusReason: i32) void {
-        qtc.QGraphicsItem_SetFocus1(@ptrCast(self.ptr), @bitCast(focusReason));
+        qtc.QGraphicsItem_SetFocus1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(focusReason));
     }
 
     /// ### DEPRECATED: Use `ensureVisible1` instead
@@ -7379,7 +7389,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn ensureVisible1(self: QGraphicsWidget, _rect: anytype) void {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        qtc.QGraphicsItem_EnsureVisible1(@ptrCast(self.ptr), @ptrCast(_rect.ptr));
+        qtc.QGraphicsItem_EnsureVisible1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr));
     }
 
     /// ### DEPRECATED: Use `ensureVisible22` instead
@@ -7400,7 +7410,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn ensureVisible22(self: QGraphicsWidget, _rect: anytype, xmargin: i32) void {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        qtc.QGraphicsItem_EnsureVisible22(@ptrCast(self.ptr), @ptrCast(_rect.ptr), @bitCast(xmargin));
+        qtc.QGraphicsItem_EnsureVisible22(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr), @bitCast(xmargin));
     }
 
     /// ### DEPRECATED: Use `ensureVisible3` instead
@@ -7423,7 +7433,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn ensureVisible3(self: QGraphicsWidget, _rect: anytype, xmargin: i32, ymargin: i32) void {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        qtc.QGraphicsItem_EnsureVisible3(@ptrCast(self.ptr), @ptrCast(_rect.ptr), @bitCast(xmargin), @bitCast(ymargin));
+        qtc.QGraphicsItem_EnsureVisible3(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr), @bitCast(xmargin), @bitCast(ymargin));
     }
 
     /// ### DEPRECATED: Use `ensureVisible5` instead
@@ -7449,7 +7459,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` xmargin: i32 `
     ///
     pub fn ensureVisible5(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64, xmargin: i32) void {
-        qtc.QGraphicsItem_EnsureVisible5(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin));
+        qtc.QGraphicsItem_EnsureVisible5(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin));
     }
 
     /// ### DEPRECATED: Use `ensureVisible6` instead
@@ -7477,7 +7487,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` ymargin: i32 `
     ///
     pub fn ensureVisible6(self: QGraphicsWidget, _x: f64, _y: f64, w: f64, h: f64, xmargin: i32, ymargin: i32) void {
-        qtc.QGraphicsItem_EnsureVisible6(@ptrCast(self.ptr), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin), @bitCast(ymargin));
+        qtc.QGraphicsItem_EnsureVisible6(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(_x), @bitCast(_y), @bitCast(w), @bitCast(h), @bitCast(xmargin), @bitCast(ymargin));
     }
 
     /// ### DEPRECATED: Use `itemTransform2` instead
@@ -7498,7 +7508,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn itemTransform2(self: QGraphicsWidget, other: anytype, ok: *bool) QTransform {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return .{ .ptr = qtc.QGraphicsItem_ItemTransform2(@ptrCast(self.ptr), @ptrCast(other.ptr), @ptrCast(ok)) };
+        return .{ .ptr = qtc.QGraphicsItem_ItemTransform2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), other._as_QGraphicsItem(), @ptrCast(ok)) };
     }
 
     /// ### DEPRECATED: Use `setTransform2` instead
@@ -7519,7 +7529,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setTransform2(self: QGraphicsWidget, matrix: anytype, combine: bool) void {
         comptime _ = @TypeOf(matrix)._is_QTransform;
-        qtc.QGraphicsItem_SetTransform2(@ptrCast(self.ptr), @ptrCast(matrix.ptr), combine);
+        qtc.QGraphicsItem_SetTransform2(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(matrix.ptr), combine);
     }
 
     /// ### DEPRECATED: Use `collidingItems1` instead
@@ -7539,7 +7549,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` mode: qnamespace_enums.ItemSelectionMode `
     ///
     pub fn collidingItems1(self: QGraphicsWidget, allocator: std.mem.Allocator, mode: i32) []QGraphicsItem {
-        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems1(@ptrCast(self.ptr), @bitCast(mode));
+        const _arr: qtc.libqt_list = qtc.QGraphicsItem_CollidingItems1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(mode));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QGraphicsItem, _arr.len) catch @panic("QGraphicsWidget.collidingItems1: Memory allocation failed");
         const _data_val: [*]QtC.QGraphicsItem = @ptrCast(@alignCast(_arr.data));
@@ -7564,7 +7574,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn isObscured1(self: QGraphicsWidget, _rect: anytype) bool {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        return qtc.QGraphicsItem_IsObscured1(@ptrCast(self.ptr), @ptrCast(_rect.ptr));
+        return qtc.QGraphicsItem_IsObscured1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr));
     }
 
     /// ### DEPRECATED: Use `update1` instead
@@ -7583,7 +7593,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn update1(self: QGraphicsWidget, _rect: anytype) void {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        qtc.QGraphicsItem_Update1(@ptrCast(self.ptr), @ptrCast(_rect.ptr));
+        qtc.QGraphicsItem_Update1(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @ptrCast(_rect.ptr));
     }
 
     /// ### DEPRECATED: Use `scroll3` instead
@@ -7606,7 +7616,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn scroll3(self: QGraphicsWidget, dx: f64, dy: f64, _rect: anytype) void {
         comptime _ = @TypeOf(_rect)._is_QRectF;
-        qtc.QGraphicsItem_Scroll3(@ptrCast(self.ptr), @bitCast(dx), @bitCast(dy), @ptrCast(_rect.ptr));
+        qtc.QGraphicsItem_Scroll3(qtc.QGraphicsObject_AsQGraphicsItem(@ptrCast(self.ptr)), @bitCast(dx), @bitCast(dy), @ptrCast(_rect.ptr));
     }
 
     /// ### DEPRECATED: Use `setSizePolicy` instead
@@ -7625,7 +7635,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setSizePolicy(self: QGraphicsWidget, policy: anytype) void {
         comptime _ = @TypeOf(policy)._is_QSizePolicy;
-        qtc.QGraphicsLayoutItem_SetSizePolicy(@ptrCast(self.ptr), @ptrCast(policy.ptr));
+        qtc.QGraphicsLayoutItem_SetSizePolicy(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @ptrCast(policy.ptr));
     }
 
     /// ### DEPRECATED: Use `setSizePolicy2` instead
@@ -7645,7 +7655,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` vPolicy: qsizepolicy_enums.Policy `
     ///
     pub fn setSizePolicy2(self: QGraphicsWidget, hPolicy: i32, vPolicy: i32) void {
-        qtc.QGraphicsLayoutItem_SetSizePolicy2(@ptrCast(self.ptr), @bitCast(hPolicy), @bitCast(vPolicy));
+        qtc.QGraphicsLayoutItem_SetSizePolicy2(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(hPolicy), @bitCast(vPolicy));
     }
 
     /// ### DEPRECATED: Use `sizePolicy` instead
@@ -7661,7 +7671,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn sizePolicy(self: QGraphicsWidget) QSizePolicy {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_SizePolicy(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_SizePolicy(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setMinimumSize` instead
@@ -7680,7 +7690,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setMinimumSize(self: QGraphicsWidget, _size: anytype) void {
         comptime _ = @TypeOf(_size)._is_QSizeF;
-        qtc.QGraphicsLayoutItem_SetMinimumSize(@ptrCast(self.ptr), @ptrCast(_size.ptr));
+        qtc.QGraphicsLayoutItem_SetMinimumSize(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @ptrCast(_size.ptr));
     }
 
     /// ### DEPRECATED: Use `setMinimumSize2` instead
@@ -7700,7 +7710,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn setMinimumSize2(self: QGraphicsWidget, w: f64, h: f64) void {
-        qtc.QGraphicsLayoutItem_SetMinimumSize2(@ptrCast(self.ptr), @bitCast(w), @bitCast(h));
+        qtc.QGraphicsLayoutItem_SetMinimumSize2(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(w), @bitCast(h));
     }
 
     /// ### DEPRECATED: Use `minimumSize` instead
@@ -7716,7 +7726,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn minimumSize(self: QGraphicsWidget) QSizeF {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_MinimumSize(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_MinimumSize(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setMinimumWidth` instead
@@ -7734,7 +7744,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` width: f64 `
     ///
     pub fn setMinimumWidth(self: QGraphicsWidget, width: f64) void {
-        qtc.QGraphicsLayoutItem_SetMinimumWidth(@ptrCast(self.ptr), @bitCast(width));
+        qtc.QGraphicsLayoutItem_SetMinimumWidth(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(width));
     }
 
     /// ### DEPRECATED: Use `minimumWidth` instead
@@ -7750,7 +7760,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn minimumWidth(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsLayoutItem_MinimumWidth(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_MinimumWidth(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setMinimumHeight` instead
@@ -7768,7 +7778,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` height: f64 `
     ///
     pub fn setMinimumHeight(self: QGraphicsWidget, height: f64) void {
-        qtc.QGraphicsLayoutItem_SetMinimumHeight(@ptrCast(self.ptr), @bitCast(height));
+        qtc.QGraphicsLayoutItem_SetMinimumHeight(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(height));
     }
 
     /// ### DEPRECATED: Use `minimumHeight` instead
@@ -7784,7 +7794,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn minimumHeight(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsLayoutItem_MinimumHeight(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_MinimumHeight(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setPreferredSize` instead
@@ -7803,7 +7813,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setPreferredSize(self: QGraphicsWidget, _size: anytype) void {
         comptime _ = @TypeOf(_size)._is_QSizeF;
-        qtc.QGraphicsLayoutItem_SetPreferredSize(@ptrCast(self.ptr), @ptrCast(_size.ptr));
+        qtc.QGraphicsLayoutItem_SetPreferredSize(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @ptrCast(_size.ptr));
     }
 
     /// ### DEPRECATED: Use `setPreferredSize2` instead
@@ -7823,7 +7833,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn setPreferredSize2(self: QGraphicsWidget, w: f64, h: f64) void {
-        qtc.QGraphicsLayoutItem_SetPreferredSize2(@ptrCast(self.ptr), @bitCast(w), @bitCast(h));
+        qtc.QGraphicsLayoutItem_SetPreferredSize2(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(w), @bitCast(h));
     }
 
     /// ### DEPRECATED: Use `preferredSize` instead
@@ -7839,7 +7849,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn preferredSize(self: QGraphicsWidget) QSizeF {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_PreferredSize(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_PreferredSize(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setPreferredWidth` instead
@@ -7857,7 +7867,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` width: f64 `
     ///
     pub fn setPreferredWidth(self: QGraphicsWidget, width: f64) void {
-        qtc.QGraphicsLayoutItem_SetPreferredWidth(@ptrCast(self.ptr), @bitCast(width));
+        qtc.QGraphicsLayoutItem_SetPreferredWidth(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(width));
     }
 
     /// ### DEPRECATED: Use `preferredWidth` instead
@@ -7873,7 +7883,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn preferredWidth(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsLayoutItem_PreferredWidth(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_PreferredWidth(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setPreferredHeight` instead
@@ -7891,7 +7901,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` height: f64 `
     ///
     pub fn setPreferredHeight(self: QGraphicsWidget, height: f64) void {
-        qtc.QGraphicsLayoutItem_SetPreferredHeight(@ptrCast(self.ptr), @bitCast(height));
+        qtc.QGraphicsLayoutItem_SetPreferredHeight(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(height));
     }
 
     /// ### DEPRECATED: Use `preferredHeight` instead
@@ -7907,7 +7917,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn preferredHeight(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsLayoutItem_PreferredHeight(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_PreferredHeight(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setMaximumSize` instead
@@ -7926,7 +7936,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setMaximumSize(self: QGraphicsWidget, _size: anytype) void {
         comptime _ = @TypeOf(_size)._is_QSizeF;
-        qtc.QGraphicsLayoutItem_SetMaximumSize(@ptrCast(self.ptr), @ptrCast(_size.ptr));
+        qtc.QGraphicsLayoutItem_SetMaximumSize(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @ptrCast(_size.ptr));
     }
 
     /// ### DEPRECATED: Use `setMaximumSize2` instead
@@ -7946,7 +7956,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` h: f64 `
     ///
     pub fn setMaximumSize2(self: QGraphicsWidget, w: f64, h: f64) void {
-        qtc.QGraphicsLayoutItem_SetMaximumSize2(@ptrCast(self.ptr), @bitCast(w), @bitCast(h));
+        qtc.QGraphicsLayoutItem_SetMaximumSize2(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(w), @bitCast(h));
     }
 
     /// ### DEPRECATED: Use `maximumSize` instead
@@ -7962,7 +7972,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn maximumSize(self: QGraphicsWidget) QSizeF {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_MaximumSize(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_MaximumSize(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setMaximumWidth` instead
@@ -7980,7 +7990,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` width: f64 `
     ///
     pub fn setMaximumWidth(self: QGraphicsWidget, width: f64) void {
-        qtc.QGraphicsLayoutItem_SetMaximumWidth(@ptrCast(self.ptr), @bitCast(width));
+        qtc.QGraphicsLayoutItem_SetMaximumWidth(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(width));
     }
 
     /// ### DEPRECATED: Use `maximumWidth` instead
@@ -7996,7 +8006,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn maximumWidth(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsLayoutItem_MaximumWidth(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_MaximumWidth(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setMaximumHeight` instead
@@ -8014,7 +8024,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` height: f64 `
     ///
     pub fn setMaximumHeight(self: QGraphicsWidget, height: f64) void {
-        qtc.QGraphicsLayoutItem_SetMaximumHeight(@ptrCast(self.ptr), @bitCast(height));
+        qtc.QGraphicsLayoutItem_SetMaximumHeight(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(height));
     }
 
     /// ### DEPRECATED: Use `maximumHeight` instead
@@ -8030,7 +8040,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn maximumHeight(self: QGraphicsWidget) f64 {
-        return qtc.QGraphicsLayoutItem_MaximumHeight(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_MaximumHeight(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `geometry` instead
@@ -8046,7 +8056,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn geometry(self: QGraphicsWidget) QRectF {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_Geometry(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_Geometry(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `contentsRect` instead
@@ -8062,7 +8072,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn contentsRect(self: QGraphicsWidget) QRectF {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_ContentsRect(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_ContentsRect(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `effectiveSizeHint` instead
@@ -8080,7 +8090,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` which: qnamespace_enums.SizeHint `
     ///
     pub fn effectiveSizeHint(self: QGraphicsWidget, which: i32) QSizeF {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_EffectiveSizeHint(@ptrCast(self.ptr), @bitCast(which)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_EffectiveSizeHint(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(which)) };
     }
 
     /// ### DEPRECATED: Use `parentLayoutItem` instead
@@ -8096,7 +8106,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn parentLayoutItem(self: QGraphicsWidget) QGraphicsLayoutItem {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_ParentLayoutItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_ParentLayoutItem(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setParentLayoutItem` instead
@@ -8115,7 +8125,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setParentLayoutItem(self: QGraphicsWidget, _parent: anytype) void {
         comptime _ = @TypeOf(_parent)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), @ptrCast(_parent.ptr));
+        qtc.QGraphicsLayoutItem_SetParentLayoutItem(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), _parent._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `isLayout` instead
@@ -8131,7 +8141,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn isLayout(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsLayoutItem_IsLayout(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_IsLayout(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `graphicsItem` instead
@@ -8147,7 +8157,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn graphicsItem(self: QGraphicsWidget) QGraphicsItem {
-        return .{ .ptr = qtc.QGraphicsLayoutItem_GraphicsItem(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_GraphicsItem(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `ownedByLayout` instead
@@ -8163,7 +8173,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` self: QGraphicsWidget `
     ///
     pub fn ownedByLayout(self: QGraphicsWidget) bool {
-        return qtc.QGraphicsLayoutItem_OwnedByLayout(@ptrCast(self.ptr));
+        return qtc.QGraphicsLayoutItem_OwnedByLayout(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setSizePolicy3` instead
@@ -8185,7 +8195,7 @@ pub const QGraphicsWidget = extern struct {
     /// ` controlType: qsizepolicy_enums.ControlType `
     ///
     pub fn setSizePolicy3(self: QGraphicsWidget, hPolicy: i32, vPolicy: i32, controlType: i32) void {
-        qtc.QGraphicsLayoutItem_SetSizePolicy3(@ptrCast(self.ptr), @bitCast(hPolicy), @bitCast(vPolicy), @bitCast(controlType));
+        qtc.QGraphicsLayoutItem_SetSizePolicy3(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(hPolicy), @bitCast(vPolicy), @bitCast(controlType));
     }
 
     /// ### DEPRECATED: Use `effectiveSizeHint2` instead
@@ -8206,7 +8216,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn effectiveSizeHint2(self: QGraphicsWidget, which: i32, constraint: anytype) QSizeF {
         comptime _ = @TypeOf(constraint)._is_QSizeF;
-        return .{ .ptr = qtc.QGraphicsLayoutItem_EffectiveSizeHint2(@ptrCast(self.ptr), @bitCast(which), @ptrCast(constraint.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayoutItem_EffectiveSizeHint2(qtc.QGraphicsWidget_AsQGraphicsLayoutItem(self.ptr), @bitCast(which), @ptrCast(constraint.ptr)) };
     }
 
     /// ### DEPRECATED: Use `eventFilter` instead
@@ -8729,7 +8739,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn collidesWithItem(self: QGraphicsWidget, other: anytype, mode: i32) bool {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return qtc.QGraphicsWidget_CollidesWithItem(@ptrCast(self.ptr), @ptrCast(other.ptr), @bitCast(mode));
+        return qtc.QGraphicsWidget_CollidesWithItem(@ptrCast(self.ptr), other._as_QGraphicsItem(), @bitCast(mode));
     }
 
     /// ### DEPRECATED: Use `superCollidesWithItem` instead
@@ -8752,7 +8762,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn superCollidesWithItem(self: QGraphicsWidget, other: anytype, mode: i32) bool {
         comptime _ = @TypeOf(other)._is_QGraphicsItem;
-        return qtc.QGraphicsWidget_SuperCollidesWithItem(@ptrCast(self.ptr), @ptrCast(other.ptr), @bitCast(mode));
+        return qtc.QGraphicsWidget_SuperCollidesWithItem(@ptrCast(self.ptr), other._as_QGraphicsItem(), @bitCast(mode));
     }
 
     /// ### DEPRECATED: Use `onCollidesWithItem` instead
@@ -8859,7 +8869,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn isObscuredBy(self: QGraphicsWidget, item: anytype) bool {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return qtc.QGraphicsWidget_IsObscuredBy(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QGraphicsWidget_IsObscuredBy(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `superIsObscuredBy` instead
@@ -8880,7 +8890,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn superIsObscuredBy(self: QGraphicsWidget, item: anytype) bool {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        return qtc.QGraphicsWidget_SuperIsObscuredBy(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QGraphicsWidget_SuperIsObscuredBy(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `onIsObscuredBy` instead
@@ -8982,7 +8992,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn sceneEventFilter(self: QGraphicsWidget, watched: anytype, _event: anytype) bool {
         comptime _ = @TypeOf(watched)._is_QGraphicsItem;
         comptime _ = @TypeOf(_event)._is_QEvent;
-        return qtc.QGraphicsWidget_SceneEventFilter(@ptrCast(self.ptr), @ptrCast(watched.ptr), @ptrCast(_event.ptr));
+        return qtc.QGraphicsWidget_SceneEventFilter(@ptrCast(self.ptr), watched._as_QGraphicsItem(), @ptrCast(_event.ptr));
     }
 
     /// ### DEPRECATED: Use `superSceneEventFilter` instead
@@ -9006,7 +9016,7 @@ pub const QGraphicsWidget = extern struct {
     pub fn superSceneEventFilter(self: QGraphicsWidget, watched: anytype, _event: anytype) bool {
         comptime _ = @TypeOf(watched)._is_QGraphicsItem;
         comptime _ = @TypeOf(_event)._is_QEvent;
-        return qtc.QGraphicsWidget_SuperSceneEventFilter(@ptrCast(self.ptr), @ptrCast(watched.ptr), @ptrCast(_event.ptr));
+        return qtc.QGraphicsWidget_SuperSceneEventFilter(@ptrCast(self.ptr), watched._as_QGraphicsItem(), @ptrCast(_event.ptr));
     }
 
     /// ### DEPRECATED: Use `onSceneEventFilter` instead
@@ -10683,7 +10693,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn setGraphicsItem(self: QGraphicsWidget, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsWidget_SetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsWidget_SetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `superSetGraphicsItem` instead
@@ -10704,7 +10714,7 @@ pub const QGraphicsWidget = extern struct {
     ///
     pub fn superSetGraphicsItem(self: QGraphicsWidget, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsWidget_SuperSetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsWidget_SuperSetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `onSetGraphicsItem` instead

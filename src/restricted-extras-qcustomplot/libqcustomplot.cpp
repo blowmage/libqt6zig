@@ -43129,6 +43129,10 @@ QCPErrorBars* QCPErrorBars_new(QCPAxis* keyAxis, QCPAxis* valueAxis) {
     return new VirtualQCPErrorBars(keyAxis, valueAxis);
 }
 
+QCPPlottableInterface1D* QCPErrorBars_AsQCPPlottableInterface1D(QCPErrorBars* self) {
+    return static_cast<QCPPlottableInterface1D*>(self);
+}
+
 QMetaObject* QCPErrorBars_MetaObject(const QCPErrorBars* self) {
     return (QMetaObject*)self->metaObject();
 }

@@ -21,6 +21,11 @@ pub const KSharedConfig = extern struct {
     pub const _is_KConfigBase = {};
     pub const _is_QSharedData = {};
 
+    /// Pointer to the QSharedData base of this object
+    pub fn _as_QSharedData(self: KSharedConfig) QtC.QSharedData {
+        return qtc.KSharedConfig_AsQSharedData(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `locationType` instead
     ///
     pub const LocationType = locationType;

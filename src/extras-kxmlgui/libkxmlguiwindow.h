@@ -65,6 +65,8 @@ typedef struct QWidget QWidget;
 KXmlGuiWindow* KXmlGuiWindow_new(QWidget* parent);
 KXmlGuiWindow* KXmlGuiWindow_new2();
 KXmlGuiWindow* KXmlGuiWindow_new3(QWidget* parent, int flags);
+KXMLGUIBuilder* KXmlGuiWindow_AsKXMLGUIBuilder(KXmlGuiWindow* self);
+KXMLGUIClient* KXmlGuiWindow_AsKXMLGUIClient(KXmlGuiWindow* self);
 QMetaObject* KXmlGuiWindow_MetaObject(const KXmlGuiWindow* self);
 void* KXmlGuiWindow_Metacast(KXmlGuiWindow* self, const char* param1);
 int KXmlGuiWindow_Metacall(KXmlGuiWindow* self, int param1, int param2, void** param3);

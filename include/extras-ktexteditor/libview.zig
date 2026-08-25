@@ -83,6 +83,16 @@ pub const KTextEditor__View = extern struct {
     pub const _is_QPaintDevice = {};
     pub const _is_KXMLGUIClient = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: KTextEditor__View) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
+    /// Pointer to the KXMLGUIClient base of this object
+    pub fn _as_KXMLGUIClient(self: KTextEditor__View) QtC.KXMLGUIClient {
+        return qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `metaObject` instead
     ///
     pub const MetaObject = metaObject;
@@ -3767,7 +3777,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn render(self: KTextEditor__View, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -6999,7 +7009,7 @@ pub const KTextEditor__View = extern struct {
     pub fn render22(self: KTextEditor__View, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -7024,7 +7034,7 @@ pub const KTextEditor__View = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -7051,7 +7061,7 @@ pub const KTextEditor__View = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -8291,7 +8301,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn paintingActive(self: KTextEditor__View) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -8307,7 +8317,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn widthMM(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -8323,7 +8333,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn heightMM(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -8339,7 +8349,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn logicalDpiX(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -8355,7 +8365,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn logicalDpiY(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -8371,7 +8381,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn physicalDpiX(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -8387,7 +8397,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn physicalDpiY(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -8403,7 +8413,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn devicePixelRatio(self: KTextEditor__View) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -8419,7 +8429,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn devicePixelRatioF(self: KTextEditor__View) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -8435,7 +8445,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn colorCount(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -8451,7 +8461,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn depth(self: KTextEditor__View) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -8503,7 +8513,7 @@ pub const KTextEditor__View = extern struct {
             .len = name.len,
             .data = name.ptr,
         };
-        return .{ .ptr = qtc.KXMLGUIClient_Action(@ptrCast(self.ptr), name_str) };
+        return .{ .ptr = qtc.KXMLGUIClient_Action(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), name_str) };
     }
 
     /// ### DEPRECATED: Use `action2` instead
@@ -8522,7 +8532,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn action2(self: KTextEditor__View, element: anytype) QAction {
         comptime _ = @TypeOf(element)._is_QDomElement;
-        return .{ .ptr = qtc.KXMLGUIClient_Action2(@ptrCast(self.ptr), @ptrCast(element.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_Action2(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), @ptrCast(element.ptr)) };
     }
 
     /// ### DEPRECATED: Use `actionCollection` instead
@@ -8538,7 +8548,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn actionCollection(self: KTextEditor__View) KActionCollection {
-        return .{ .ptr = qtc.KXMLGUIClient_ActionCollection(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_ActionCollection(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `componentName` instead
@@ -8556,7 +8566,7 @@ pub const KTextEditor__View = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn componentName(self: KTextEditor__View, allocator: std.mem.Allocator) []const u8 {
-        var _str = qtc.KXMLGUIClient_ComponentName(@ptrCast(self.ptr));
+        var _str = qtc.KXMLGUIClient_ComponentName(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr));
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("KTextEditor__View.componentName: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -8576,7 +8586,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn domDocument(self: KTextEditor__View) QDomDocument {
-        return .{ .ptr = qtc.KXMLGUIClient_DomDocument(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_DomDocument(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `xmlFile` instead
@@ -8594,7 +8604,7 @@ pub const KTextEditor__View = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn xmlFile(self: KTextEditor__View, allocator: std.mem.Allocator) []const u8 {
-        var _str = qtc.KXMLGUIClient_XmlFile(@ptrCast(self.ptr));
+        var _str = qtc.KXMLGUIClient_XmlFile(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr));
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("KTextEditor__View.xmlFile: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -8616,7 +8626,7 @@ pub const KTextEditor__View = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn localXMLFile(self: KTextEditor__View, allocator: std.mem.Allocator) []const u8 {
-        var _str = qtc.KXMLGUIClient_LocalXMLFile(@ptrCast(self.ptr));
+        var _str = qtc.KXMLGUIClient_LocalXMLFile(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr));
         defer qtc.libqt_string_free(&_str);
         const _ret = allocator.alloc(u8, _str.len) catch @panic("KTextEditor__View.localXMLFile: Memory allocation failed");
         @memcpy(_ret, _str.data[0.._str.len]);
@@ -8639,7 +8649,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn setXMLGUIBuildDocument(self: KTextEditor__View, doc: anytype) void {
         comptime _ = @TypeOf(doc)._is_QDomDocument;
-        qtc.KXMLGUIClient_SetXMLGUIBuildDocument(@ptrCast(self.ptr), @ptrCast(doc.ptr));
+        qtc.KXMLGUIClient_SetXMLGUIBuildDocument(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), @ptrCast(doc.ptr));
     }
 
     /// ### DEPRECATED: Use `xmlguiBuildDocument` instead
@@ -8655,7 +8665,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn xmlguiBuildDocument(self: KTextEditor__View) QDomDocument {
-        return .{ .ptr = qtc.KXMLGUIClient_XmlguiBuildDocument(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_XmlguiBuildDocument(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setFactory` instead
@@ -8674,7 +8684,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn setFactory(self: KTextEditor__View, _factory: anytype) void {
         comptime _ = @TypeOf(_factory)._is_KXMLGUIFactory;
-        qtc.KXMLGUIClient_SetFactory(@ptrCast(self.ptr), @ptrCast(_factory.ptr));
+        qtc.KXMLGUIClient_SetFactory(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), @ptrCast(_factory.ptr));
     }
 
     /// ### DEPRECATED: Use `factory` instead
@@ -8690,7 +8700,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn factory(self: KTextEditor__View) KXMLGUIFactory {
-        return .{ .ptr = qtc.KXMLGUIClient_Factory(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_Factory(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `parentClient` instead
@@ -8706,7 +8716,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn parentClient(self: KTextEditor__View) KXMLGUIClient {
-        return .{ .ptr = qtc.KXMLGUIClient_ParentClient(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_ParentClient(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `insertChildClient` instead
@@ -8725,7 +8735,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn insertChildClient(self: KTextEditor__View, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_InsertChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_InsertChildClient(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `removeChildClient` instead
@@ -8744,7 +8754,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn removeChildClient(self: KTextEditor__View, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_RemoveChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_RemoveChildClient(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `childClients` instead
@@ -8762,7 +8772,7 @@ pub const KTextEditor__View = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn childClients(self: KTextEditor__View, allocator: std.mem.Allocator) []KXMLGUIClient {
-        const _arr: qtc.libqt_list = qtc.KXMLGUIClient_ChildClients(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.KXMLGUIClient_ChildClients(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(KXMLGUIClient, _arr.len) catch @panic("KTextEditor__View.childClients: Memory allocation failed");
         const _data_val: [*]QtC.KXMLGUIClient = @ptrCast(@alignCast(_arr.data));
@@ -8787,7 +8797,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn setClientBuilder(self: KTextEditor__View, builder: anytype) void {
         comptime _ = @TypeOf(builder)._is_KXMLGUIBuilder;
-        qtc.KXMLGUIClient_SetClientBuilder(@ptrCast(self.ptr), @ptrCast(builder.ptr));
+        qtc.KXMLGUIClient_SetClientBuilder(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), builder._as_KXMLGUIBuilder());
     }
 
     /// ### DEPRECATED: Use `clientBuilder` instead
@@ -8803,7 +8813,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn clientBuilder(self: KTextEditor__View) KXMLGUIBuilder {
-        return .{ .ptr = qtc.KXMLGUIClient_ClientBuilder(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_ClientBuilder(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `reloadXML` instead
@@ -8819,7 +8829,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn reloadXML(self: KTextEditor__View) void {
-        qtc.KXMLGUIClient_ReloadXML(@ptrCast(self.ptr));
+        qtc.KXMLGUIClient_ReloadXML(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr));
     }
 
     /// ### DEPRECATED: Use `plugActionList` instead
@@ -8847,7 +8857,7 @@ pub const KTextEditor__View = extern struct {
             .len = actionList.len,
             .data = @ptrCast(actionList.ptr),
         };
-        qtc.KXMLGUIClient_PlugActionList(@ptrCast(self.ptr), name_str, actionList_list);
+        qtc.KXMLGUIClient_PlugActionList(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), name_str, actionList_list);
     }
 
     /// ### DEPRECATED: Use `unplugActionList` instead
@@ -8869,7 +8879,7 @@ pub const KTextEditor__View = extern struct {
             .len = name.len,
             .data = name.ptr,
         };
-        qtc.KXMLGUIClient_UnplugActionList(@ptrCast(self.ptr), name_str);
+        qtc.KXMLGUIClient_UnplugActionList(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), name_str);
     }
 
     /// ### DEPRECATED: Use `findMostRecentXMLFile` instead
@@ -8936,7 +8946,7 @@ pub const KTextEditor__View = extern struct {
             .len = _action.len,
             .data = _action.ptr,
         };
-        qtc.KXMLGUIClient_AddStateActionEnabled(@ptrCast(self.ptr), state_str, action_str);
+        qtc.KXMLGUIClient_AddStateActionEnabled(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), state_str, action_str);
     }
 
     /// ### DEPRECATED: Use `addStateActionDisabled` instead
@@ -8964,7 +8974,7 @@ pub const KTextEditor__View = extern struct {
             .len = _action.len,
             .data = _action.ptr,
         };
-        qtc.KXMLGUIClient_AddStateActionDisabled(@ptrCast(self.ptr), state_str, action_str);
+        qtc.KXMLGUIClient_AddStateActionDisabled(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), state_str, action_str);
     }
 
     /// ### DEPRECATED: Use `getActionsToChangeForState` instead
@@ -8986,7 +8996,7 @@ pub const KTextEditor__View = extern struct {
             .len = state.len,
             .data = state.ptr,
         };
-        return .{ .ptr = qtc.KXMLGUIClient_GetActionsToChangeForState(@ptrCast(self.ptr), state_str) };
+        return .{ .ptr = qtc.KXMLGUIClient_GetActionsToChangeForState(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), state_str) };
     }
 
     /// ### DEPRECATED: Use `beginXMLPlug` instead
@@ -9005,7 +9015,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn beginXMLPlug(self: KTextEditor__View, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QWidget;
-        qtc.KXMLGUIClient_BeginXMLPlug(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.KXMLGUIClient_BeginXMLPlug(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), @ptrCast(param1.ptr));
     }
 
     /// ### DEPRECATED: Use `endXMLPlug` instead
@@ -9021,7 +9031,7 @@ pub const KTextEditor__View = extern struct {
     /// ` self: KTextEditor__View `
     ///
     pub fn endXMLPlug(self: KTextEditor__View) void {
-        qtc.KXMLGUIClient_EndXMLPlug(@ptrCast(self.ptr));
+        qtc.KXMLGUIClient_EndXMLPlug(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr));
     }
 
     /// ### DEPRECATED: Use `prepareXMLUnplug` instead
@@ -9040,7 +9050,7 @@ pub const KTextEditor__View = extern struct {
     ///
     pub fn prepareXMLUnplug(self: KTextEditor__View, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QWidget;
-        qtc.KXMLGUIClient_PrepareXMLUnplug(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.KXMLGUIClient_PrepareXMLUnplug(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), @ptrCast(param1.ptr));
     }
 
     /// ### DEPRECATED: Use `replaceXMLFile` instead
@@ -9068,7 +9078,7 @@ pub const KTextEditor__View = extern struct {
             .len = localxmlfile.len,
             .data = localxmlfile.ptr,
         };
-        qtc.KXMLGUIClient_ReplaceXMLFile(@ptrCast(self.ptr), xmlfile_str, localxmlfile_str);
+        qtc.KXMLGUIClient_ReplaceXMLFile(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), xmlfile_str, localxmlfile_str);
     }
 
     /// ### DEPRECATED: Use `findVersionNumber` instead
@@ -9124,7 +9134,7 @@ pub const KTextEditor__View = extern struct {
             .len = localxmlfile.len,
             .data = localxmlfile.ptr,
         };
-        qtc.KXMLGUIClient_ReplaceXMLFile3(@ptrCast(self.ptr), xmlfile_str, localxmlfile_str, merge);
+        qtc.KXMLGUIClient_ReplaceXMLFile3(qtc.KTextEditor__View_AsKXMLGUIClient(self.ptr), xmlfile_str, localxmlfile_str, merge);
     }
 
     /// ### DEPRECATED: Use `onObjectNameChanged` instead

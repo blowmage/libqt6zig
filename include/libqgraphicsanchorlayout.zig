@@ -1280,6 +1280,11 @@ pub const QGraphicsAnchorLayout = extern struct {
     pub const _is_QGraphicsLayout = {};
     pub const _is_QGraphicsLayoutItem = {};
 
+    /// Pointer to the QGraphicsLayoutItem base of this object
+    pub fn _as_QGraphicsLayoutItem(self: QGraphicsAnchorLayout) QtC.QGraphicsLayoutItem {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1302,7 +1307,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     ///
     pub fn new2(_parent: anytype) QGraphicsAnchorLayout {
         comptime _ = @TypeOf(_parent)._is_QGraphicsLayoutItem;
-        return .{ .ptr = qtc.QGraphicsAnchorLayout_new2(@ptrCast(_parent.ptr)) };
+        return .{ .ptr = qtc.QGraphicsAnchorLayout_new2(_parent._as_QGraphicsLayoutItem()) };
     }
 
     /// ### DEPRECATED: Use `addAnchor` instead
@@ -1326,7 +1331,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     pub fn addAnchor(self: QGraphicsAnchorLayout, firstItem: anytype, firstEdge: i32, secondItem: anytype, secondEdge: i32) QGraphicsAnchor {
         comptime _ = @TypeOf(firstItem)._is_QGraphicsLayoutItem;
         comptime _ = @TypeOf(secondItem)._is_QGraphicsLayoutItem;
-        return .{ .ptr = qtc.QGraphicsAnchorLayout_AddAnchor(@ptrCast(self.ptr), @ptrCast(firstItem.ptr), @bitCast(firstEdge), @ptrCast(secondItem.ptr), @bitCast(secondEdge)) };
+        return .{ .ptr = qtc.QGraphicsAnchorLayout_AddAnchor(@ptrCast(self.ptr), firstItem._as_QGraphicsLayoutItem(), @bitCast(firstEdge), secondItem._as_QGraphicsLayoutItem(), @bitCast(secondEdge)) };
     }
 
     /// ### DEPRECATED: Use `anchor` instead
@@ -1350,7 +1355,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     pub fn anchor(self: QGraphicsAnchorLayout, firstItem: anytype, firstEdge: i32, secondItem: anytype, secondEdge: i32) QGraphicsAnchor {
         comptime _ = @TypeOf(firstItem)._is_QGraphicsLayoutItem;
         comptime _ = @TypeOf(secondItem)._is_QGraphicsLayoutItem;
-        return .{ .ptr = qtc.QGraphicsAnchorLayout_Anchor(@ptrCast(self.ptr), @ptrCast(firstItem.ptr), @bitCast(firstEdge), @ptrCast(secondItem.ptr), @bitCast(secondEdge)) };
+        return .{ .ptr = qtc.QGraphicsAnchorLayout_Anchor(@ptrCast(self.ptr), firstItem._as_QGraphicsLayoutItem(), @bitCast(firstEdge), secondItem._as_QGraphicsLayoutItem(), @bitCast(secondEdge)) };
     }
 
     /// ### DEPRECATED: Use `addCornerAnchors` instead
@@ -1374,7 +1379,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     pub fn addCornerAnchors(self: QGraphicsAnchorLayout, firstItem: anytype, firstCorner: i32, secondItem: anytype, secondCorner: i32) void {
         comptime _ = @TypeOf(firstItem)._is_QGraphicsLayoutItem;
         comptime _ = @TypeOf(secondItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsAnchorLayout_AddCornerAnchors(@ptrCast(self.ptr), @ptrCast(firstItem.ptr), @bitCast(firstCorner), @ptrCast(secondItem.ptr), @bitCast(secondCorner));
+        qtc.QGraphicsAnchorLayout_AddCornerAnchors(@ptrCast(self.ptr), firstItem._as_QGraphicsLayoutItem(), @bitCast(firstCorner), secondItem._as_QGraphicsLayoutItem(), @bitCast(secondCorner));
     }
 
     /// ### DEPRECATED: Use `addAnchors` instead
@@ -1394,7 +1399,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     pub fn addAnchors(self: QGraphicsAnchorLayout, firstItem: anytype, secondItem: anytype) void {
         comptime _ = @TypeOf(firstItem)._is_QGraphicsLayoutItem;
         comptime _ = @TypeOf(secondItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsAnchorLayout_AddAnchors(@ptrCast(self.ptr), @ptrCast(firstItem.ptr), @ptrCast(secondItem.ptr));
+        qtc.QGraphicsAnchorLayout_AddAnchors(@ptrCast(self.ptr), firstItem._as_QGraphicsLayoutItem(), secondItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `setHorizontalSpacing` instead
@@ -1806,7 +1811,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     pub fn addAnchors3(self: QGraphicsAnchorLayout, firstItem: anytype, secondItem: anytype, orientations: i32) void {
         comptime _ = @TypeOf(firstItem)._is_QGraphicsLayoutItem;
         comptime _ = @TypeOf(secondItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsAnchorLayout_AddAnchors3(@ptrCast(self.ptr), @ptrCast(firstItem.ptr), @ptrCast(secondItem.ptr), @bitCast(orientations));
+        qtc.QGraphicsAnchorLayout_AddAnchors3(@ptrCast(self.ptr), firstItem._as_QGraphicsLayoutItem(), secondItem._as_QGraphicsLayoutItem(), @bitCast(orientations));
     }
 
     /// ### DEPRECATED: Use `setContentsMargins` instead
@@ -2399,7 +2404,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     ///
     pub fn setParentLayoutItem(self: QGraphicsAnchorLayout, _parent: anytype) void {
         comptime _ = @TypeOf(_parent)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), @ptrCast(_parent.ptr));
+        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), _parent._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `isLayout` instead
@@ -2757,7 +2762,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     ///
     pub fn addChildLayoutItem(self: QGraphicsAnchorLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsAnchorLayout_AddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsAnchorLayout_AddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `superAddChildLayoutItem` instead
@@ -2778,7 +2783,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     ///
     pub fn superAddChildLayoutItem(self: QGraphicsAnchorLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsAnchorLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsAnchorLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddChildLayoutItem` instead
@@ -2819,7 +2824,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     ///
     pub fn setGraphicsItem(self: QGraphicsAnchorLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsAnchorLayout_SetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsAnchorLayout_SetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `superSetGraphicsItem` instead
@@ -2840,7 +2845,7 @@ pub const QGraphicsAnchorLayout = extern struct {
     ///
     pub fn superSetGraphicsItem(self: QGraphicsAnchorLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsAnchorLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsAnchorLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `onSetGraphicsItem` instead

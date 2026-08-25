@@ -26,6 +26,11 @@ pub const QDBusPendingCall = extern struct {
 
     pub const _is_QDBusPendingCall = {};
 
+    /// Pointer to the QDBusPendingCall base of this object
+    pub fn _as_QDBusPendingCall(self: QDBusPendingCall) QtC.QDBusPendingCall {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -38,7 +43,7 @@ pub const QDBusPendingCall = extern struct {
     ///
     pub fn new(other: anytype) QDBusPendingCall {
         comptime _ = @TypeOf(other)._is_QDBusPendingCall;
-        return .{ .ptr = qtc.QDBusPendingCall_new(@ptrCast(other.ptr)) };
+        return .{ .ptr = qtc.QDBusPendingCall_new(other._as_QDBusPendingCall()) };
     }
 
     /// ### DEPRECATED: Use `operatorAssign` instead
@@ -55,7 +60,7 @@ pub const QDBusPendingCall = extern struct {
     ///
     pub fn operatorAssign(self: QDBusPendingCall, other: anytype) void {
         comptime _ = @TypeOf(other)._is_QDBusPendingCall;
-        qtc.QDBusPendingCall_OperatorAssign(@ptrCast(self.ptr), @ptrCast(other.ptr));
+        qtc.QDBusPendingCall_OperatorAssign(@ptrCast(self.ptr), other._as_QDBusPendingCall());
     }
 
     /// ### DEPRECATED: Use `swap` instead
@@ -72,7 +77,7 @@ pub const QDBusPendingCall = extern struct {
     ///
     pub fn swap(self: QDBusPendingCall, other: anytype) void {
         comptime _ = @TypeOf(other)._is_QDBusPendingCall;
-        qtc.QDBusPendingCall_Swap(@ptrCast(self.ptr), @ptrCast(other.ptr));
+        qtc.QDBusPendingCall_Swap(@ptrCast(self.ptr), other._as_QDBusPendingCall());
     }
 
     /// ### DEPRECATED: Use `isFinished` instead
@@ -220,6 +225,11 @@ pub const QDBusPendingCallWatcher = extern struct {
     pub const _is_QObject = {};
     pub const _is_QDBusPendingCall = {};
 
+    /// Pointer to the QDBusPendingCall base of this object
+    pub fn _as_QDBusPendingCall(self: QDBusPendingCallWatcher) QtC.QDBusPendingCall {
+        return qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -232,7 +242,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     ///
     pub fn new(call: anytype) QDBusPendingCallWatcher {
         comptime _ = @TypeOf(call)._is_QDBusPendingCall;
-        return .{ .ptr = qtc.QDBusPendingCallWatcher_new(@ptrCast(call.ptr)) };
+        return .{ .ptr = qtc.QDBusPendingCallWatcher_new(call._as_QDBusPendingCall()) };
     }
 
     /// ### DEPRECATED: Use `new2` instead
@@ -250,7 +260,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     pub fn new2(call: anytype, _parent: anytype) QDBusPendingCallWatcher {
         comptime _ = @TypeOf(call)._is_QDBusPendingCall;
         comptime _ = @TypeOf(_parent)._is_QObject;
-        return .{ .ptr = qtc.QDBusPendingCallWatcher_new2(@ptrCast(call.ptr), @ptrCast(_parent.ptr)) };
+        return .{ .ptr = qtc.QDBusPendingCallWatcher_new2(call._as_QDBusPendingCall(), @ptrCast(_parent.ptr)) };
     }
 
     /// ### DEPRECATED: Use `metaObject` instead
@@ -1532,7 +1542,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     ///
     pub fn operatorAssign(self: QDBusPendingCallWatcher, other: anytype) void {
         comptime _ = @TypeOf(other)._is_QDBusPendingCall;
-        qtc.QDBusPendingCall_OperatorAssign(@ptrCast(self.ptr), @ptrCast(other.ptr));
+        qtc.QDBusPendingCall_OperatorAssign(qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr), other._as_QDBusPendingCall());
     }
 
     /// ### DEPRECATED: Use `swap` instead
@@ -1551,7 +1561,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     ///
     pub fn swap(self: QDBusPendingCallWatcher, other: anytype) void {
         comptime _ = @TypeOf(other)._is_QDBusPendingCall;
-        qtc.QDBusPendingCall_Swap(@ptrCast(self.ptr), @ptrCast(other.ptr));
+        qtc.QDBusPendingCall_Swap(qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr), other._as_QDBusPendingCall());
     }
 
     /// ### DEPRECATED: Use `isFinished` instead
@@ -1567,7 +1577,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     /// ` self: QDBusPendingCallWatcher `
     ///
     pub fn isFinished(self: QDBusPendingCallWatcher) bool {
-        return qtc.QDBusPendingCall_IsFinished(@ptrCast(self.ptr));
+        return qtc.QDBusPendingCall_IsFinished(qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr));
     }
 
     /// ### DEPRECATED: Use `isError` instead
@@ -1583,7 +1593,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     /// ` self: QDBusPendingCallWatcher `
     ///
     pub fn isError(self: QDBusPendingCallWatcher) bool {
-        return qtc.QDBusPendingCall_IsError(@ptrCast(self.ptr));
+        return qtc.QDBusPendingCall_IsError(qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr));
     }
 
     /// ### DEPRECATED: Use `isValid` instead
@@ -1599,7 +1609,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     /// ` self: QDBusPendingCallWatcher `
     ///
     pub fn isValid(self: QDBusPendingCallWatcher) bool {
-        return qtc.QDBusPendingCall_IsValid(@ptrCast(self.ptr));
+        return qtc.QDBusPendingCall_IsValid(qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr));
     }
 
     /// ### DEPRECATED: Use `error0` instead
@@ -1617,7 +1627,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     /// ` self: QDBusPendingCallWatcher `
     ///
     pub fn error0(self: QDBusPendingCallWatcher) QDBusError {
-        return .{ .ptr = qtc.QDBusPendingCall_Error(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QDBusPendingCall_Error(qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `reply` instead
@@ -1633,7 +1643,7 @@ pub const QDBusPendingCallWatcher = extern struct {
     /// ` self: QDBusPendingCallWatcher `
     ///
     pub fn reply(self: QDBusPendingCallWatcher) QDBusMessage {
-        return .{ .ptr = qtc.QDBusPendingCall_Reply(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.QDBusPendingCall_Reply(qtc.QDBusPendingCallWatcher_AsQDBusPendingCall(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `fromError` instead

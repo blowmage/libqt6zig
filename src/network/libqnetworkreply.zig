@@ -37,6 +37,11 @@ pub const QNetworkReply = extern struct {
     pub const _is_QObject = {};
     pub const _is_QIODeviceBase = {};
 
+    /// Pointer to the QIODeviceBase base of this object
+    pub fn _as_QIODeviceBase(self: QNetworkReply) QtC.QIODeviceBase {
+        return qtc.QIODevice_AsQIODeviceBase(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `metaObject` instead
     ///
     pub const MetaObject = metaObject;

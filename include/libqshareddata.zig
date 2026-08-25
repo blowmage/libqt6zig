@@ -11,6 +11,11 @@ pub const QSharedData = extern struct {
 
     pub const _is_QSharedData = {};
 
+    /// Pointer to the QSharedData base of this object
+    pub fn _as_QSharedData(self: QSharedData) QtC.QSharedData {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -33,7 +38,7 @@ pub const QSharedData = extern struct {
     ///
     pub fn new2(param1: anytype) QSharedData {
         comptime _ = @TypeOf(param1)._is_QSharedData;
-        return .{ .ptr = qtc.QSharedData_new2(@ptrCast(param1.ptr)) };
+        return .{ .ptr = qtc.QSharedData_new2(param1._as_QSharedData()) };
     }
 
     /// ### DEPRECATED: Use `delete` instead

@@ -16,6 +16,29 @@ pub const QString = extern struct {
         return qtc.QString_MaxSize();
     }
 
+    /// ### DEPRECATED: Use `vasprintf` instead
+    ///
+    pub const Vasprintf = vasprintf;
+
+    /// ### [Upstream resources](https://doc.qt.io/qt-6/qstring.html#vasprintf)
+    ///
+    /// ## Parameter(s):
+    ///
+    /// ` allocator: std.mem.Allocator `
+    ///
+    /// ` format: [:0]const u8 `
+    ///
+    /// ` ap: va_list `
+    ///
+    pub fn vasprintf(allocator: std.mem.Allocator, format: [:0]const u8, ap: va_list) []const u8 {
+        const format_Cstring = format.ptr;
+        var _str = qtc.QString_Vasprintf(format_Cstring, ap);
+        defer qtc.libqt_string_free(&_str);
+        const _ret = allocator.alloc(u8, _str.len) catch @panic("QString.vasprintf: Memory allocation failed");
+        @memcpy(_ret, _str.data[0.._str.len]);
+        return _ret;
+    }
+
     /// ### DEPRECATED: Use `fromLatin1` instead
     ///
     pub const FromLatin1 = fromLatin1;

@@ -5,3 +5,7 @@
 #include <ksharedconfig.h>
 #include "libksharedconfig.h"
 #include "libksharedconfig.hxx"
+
+QSharedData* KSharedConfig_AsQSharedData(KSharedConfig* self) {
+    return static_cast<QSharedData*>(self);
+}

@@ -18,6 +18,16 @@ pub const Attica__PlatformDependentV2 = extern struct {
     pub const _is_Attica__PlatformDependentV2 = {};
     pub const _is_Attica__PlatformDependent = {};
 
+    /// Pointer to the Attica__PlatformDependentV2 base of this object
+    pub fn _as_Attica__PlatformDependentV2(self: Attica__PlatformDependentV2) QtC.Attica__PlatformDependentV2 {
+        return self.ptr;
+    }
+
+    /// Pointer to the Attica__PlatformDependent base of this object
+    pub fn _as_Attica__PlatformDependent(self: Attica__PlatformDependentV2) QtC.Attica__PlatformDependent {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `deleteResource` instead
     ///
     pub const DeleteResource = deleteResource;
@@ -92,7 +102,7 @@ pub const Attica__PlatformDependentV2 = extern struct {
     ///
     pub fn operatorAssign(self: Attica__PlatformDependentV2, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_Attica__PlatformDependentV2;
-        qtc.Attica__PlatformDependentV2_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.Attica__PlatformDependentV2_OperatorAssign(@ptrCast(self.ptr), param1._as_Attica__PlatformDependentV2());
     }
 
     /// ### DEPRECATED: Use `getDefaultProviderFiles` instead

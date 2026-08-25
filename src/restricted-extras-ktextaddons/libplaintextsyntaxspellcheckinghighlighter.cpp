@@ -31,6 +31,10 @@ TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter* TextCustomEditor__Pla
     return new VirtualTextCustomEditorPlainTextSyntaxSpellCheckingHighlighter(plainText, *misspelledColor);
 }
 
+KSyntaxHighlighting__AbstractHighlighter* TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter* self) {
+    return static_cast<KSyntaxHighlighting::AbstractHighlighter*>(self);
+}
+
 void TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter_ToggleSpellHighlighting(TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter* self, bool on) {
     self->toggleSpellHighlighting(on);
 }

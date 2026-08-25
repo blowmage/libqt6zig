@@ -14,6 +14,10 @@
 #include "libjobuidelegate.h"
 #include "libjobuidelegate.hxx"
 
+KIO__JobUiDelegateExtension* KIO__JobUiDelegate_AsKIO__JobUiDelegateExtension(KIO__JobUiDelegate* self) {
+    return static_cast<KIO::JobUiDelegateExtension*>(self);
+}
+
 QMetaObject* KIO__JobUiDelegate_MetaObject(const KIO__JobUiDelegate* self) {
     return (QMetaObject*)self->metaObject();
 }

@@ -43,7 +43,7 @@ pub const KXMLGUIFactory = extern struct {
     ///
     pub fn new(builder: anytype) KXMLGUIFactory {
         comptime _ = @TypeOf(builder)._is_KXMLGUIBuilder;
-        return .{ .ptr = qtc.KXMLGUIFactory_new(@ptrCast(builder.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIFactory_new(builder._as_KXMLGUIBuilder()) };
     }
 
     /// ### DEPRECATED: Use `new2` instead
@@ -61,7 +61,7 @@ pub const KXMLGUIFactory = extern struct {
     pub fn new2(builder: anytype, _parent: anytype) KXMLGUIFactory {
         comptime _ = @TypeOf(builder)._is_KXMLGUIBuilder;
         comptime _ = @TypeOf(_parent)._is_QObject;
-        return .{ .ptr = qtc.KXMLGUIFactory_new2(@ptrCast(builder.ptr), @ptrCast(_parent.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIFactory_new2(builder._as_KXMLGUIBuilder(), @ptrCast(_parent.ptr)) };
     }
 
     /// ### DEPRECATED: Use `metaObject` instead
@@ -332,7 +332,7 @@ pub const KXMLGUIFactory = extern struct {
     ///
     pub fn addClient(self: KXMLGUIFactory, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIFactory_AddClient(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIFactory_AddClient(@ptrCast(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `removeClient` instead
@@ -349,7 +349,7 @@ pub const KXMLGUIFactory = extern struct {
     ///
     pub fn removeClient(self: KXMLGUIFactory, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIFactory_RemoveClient(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIFactory_RemoveClient(@ptrCast(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `plugActionList` instead
@@ -378,7 +378,7 @@ pub const KXMLGUIFactory = extern struct {
             .len = actionList.len,
             .data = @ptrCast(actionList.ptr),
         };
-        qtc.KXMLGUIFactory_PlugActionList(@ptrCast(self.ptr), @ptrCast(client.ptr), name_str, actionList_list);
+        qtc.KXMLGUIFactory_PlugActionList(@ptrCast(self.ptr), client._as_KXMLGUIClient(), name_str, actionList_list);
     }
 
     /// ### DEPRECATED: Use `unplugActionList` instead
@@ -401,7 +401,7 @@ pub const KXMLGUIFactory = extern struct {
             .len = name.len,
             .data = name.ptr,
         };
-        qtc.KXMLGUIFactory_UnplugActionList(@ptrCast(self.ptr), @ptrCast(client.ptr), name_str);
+        qtc.KXMLGUIFactory_UnplugActionList(@ptrCast(self.ptr), client._as_KXMLGUIClient(), name_str);
     }
 
     /// ### DEPRECATED: Use `clients` instead
@@ -446,7 +446,7 @@ pub const KXMLGUIFactory = extern struct {
             .data = containerName.ptr,
         };
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        return .{ .ptr = qtc.KXMLGUIFactory_Container(@ptrCast(self.ptr), containerName_str, @ptrCast(client.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIFactory_Container(@ptrCast(self.ptr), containerName_str, client._as_KXMLGUIClient()) };
     }
 
     /// ### DEPRECATED: Use `containers` instead
@@ -573,7 +573,7 @@ pub const KXMLGUIFactory = extern struct {
     ///
     pub fn clientAdded(self: KXMLGUIFactory, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIFactory_ClientAdded(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIFactory_ClientAdded(@ptrCast(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `onClientAdded` instead
@@ -606,7 +606,7 @@ pub const KXMLGUIFactory = extern struct {
     ///
     pub fn clientRemoved(self: KXMLGUIFactory, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIFactory_ClientRemoved(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIFactory_ClientRemoved(@ptrCast(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `onClientRemoved` instead
@@ -816,7 +816,7 @@ pub const KXMLGUIFactory = extern struct {
             .data = containerName.ptr,
         };
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        return .{ .ptr = qtc.KXMLGUIFactory_Container3(@ptrCast(self.ptr), containerName_str, @ptrCast(client.ptr), useTagName) };
+        return .{ .ptr = qtc.KXMLGUIFactory_Container3(@ptrCast(self.ptr), containerName_str, client._as_KXMLGUIClient(), useTagName) };
     }
 
     /// ### DEPRECATED: Use `resetContainer2` instead

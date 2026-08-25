@@ -1606,6 +1606,11 @@ pub const QAccessibleActionInterface = extern struct {
 
     pub const _is_QAccessibleActionInterface = {};
 
+    /// Pointer to the QAccessibleActionInterface base of this object
+    pub fn _as_QAccessibleActionInterface(self: QAccessibleActionInterface) QtC.QAccessibleActionInterface {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `tr` instead
     ///
     pub const Tr = tr;
@@ -1995,7 +2000,7 @@ pub const QAccessibleActionInterface = extern struct {
     ///
     pub fn operatorAssign(self: QAccessibleActionInterface, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QAccessibleActionInterface;
-        qtc.QAccessibleActionInterface_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QAccessibleActionInterface_OperatorAssign(@ptrCast(self.ptr), param1._as_QAccessibleActionInterface());
     }
 
     /// ### DEPRECATED: Use `tr2` instead

@@ -85,7 +85,7 @@ pub const QFont = extern struct {
     pub fn new4(font: anytype, pd: anytype) QFont {
         comptime _ = @TypeOf(font)._is_QFont;
         comptime _ = @TypeOf(pd)._is_QPaintDevice;
-        return .{ .ptr = qtc.QFont_new4(@ptrCast(font.ptr), @ptrCast(pd.ptr)) };
+        return .{ .ptr = qtc.QFont_new4(@ptrCast(font.ptr), pd._as_QPaintDevice()) };
     }
 
     /// ### DEPRECATED: Use `new5` instead

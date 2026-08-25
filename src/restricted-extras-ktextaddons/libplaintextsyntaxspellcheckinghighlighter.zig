@@ -40,6 +40,11 @@ pub const TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter = extern str
     pub const _is_QObject = {};
     pub const _is_KSyntaxHighlighting__AbstractHighlighter = {};
 
+    /// Pointer to the KSyntaxHighlighting__AbstractHighlighter base of this object
+    pub fn _as_KSyntaxHighlighting__AbstractHighlighter(self: TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter) QtC.KSyntaxHighlighting__AbstractHighlighter {
+        return qtc.TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1999,7 +2004,7 @@ pub const TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter = extern str
     /// ` self: TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter `
     ///
     pub fn definition(self: TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter) KSyntaxHighlighting__Definition {
-        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Definition(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Definition(qtc.TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `theme` instead
@@ -2015,7 +2020,7 @@ pub const TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter = extern str
     /// ` self: TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter `
     ///
     pub fn theme(self: TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter) KSyntaxHighlighting__Theme {
-        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Theme(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Theme(qtc.TextCustomEditor__PlainTextSyntaxSpellCheckingHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `metaObject` instead

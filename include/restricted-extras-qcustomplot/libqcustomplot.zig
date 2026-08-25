@@ -1092,7 +1092,7 @@ pub const QCPPainter = extern struct {
     ///
     pub fn new2(_device: anytype) QCPPainter {
         comptime _ = @TypeOf(_device)._is_QPaintDevice;
-        return .{ .ptr = qtc.QCPPainter_new2(@ptrCast(_device.ptr)) };
+        return .{ .ptr = qtc.QCPPainter_new2(_device._as_QPaintDevice()) };
     }
 
     /// ### DEPRECATED: Use `antialiasing` instead
@@ -1189,7 +1189,7 @@ pub const QCPPainter = extern struct {
     ///
     pub fn begin(self: QCPPainter, _device: anytype) bool {
         comptime _ = @TypeOf(_device)._is_QPaintDevice;
-        return qtc.QCPPainter_Begin(@ptrCast(self.ptr), @ptrCast(_device.ptr));
+        return qtc.QCPPainter_Begin(@ptrCast(self.ptr), _device._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `setPen` instead
@@ -65823,6 +65823,11 @@ pub const QCustomPlot = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QCustomPlot) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -72729,7 +72734,7 @@ pub const QCustomPlot = extern struct {
     ///
     pub fn render(self: QCustomPlot, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -75843,7 +75848,7 @@ pub const QCustomPlot = extern struct {
     pub fn render22(self: QCustomPlot, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -75868,7 +75873,7 @@ pub const QCustomPlot = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -75895,7 +75900,7 @@ pub const QCustomPlot = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -77113,7 +77118,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn paintingActive(self: QCustomPlot) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -77129,7 +77134,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn widthMM(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -77145,7 +77150,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn heightMM(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -77161,7 +77166,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn logicalDpiX(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -77177,7 +77182,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn logicalDpiY(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -77193,7 +77198,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn physicalDpiX(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -77209,7 +77214,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn physicalDpiY(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -77225,7 +77230,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn devicePixelRatio(self: QCustomPlot) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -77241,7 +77246,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn devicePixelRatioF(self: QCustomPlot) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -77257,7 +77262,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn colorCount(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -77273,7 +77278,7 @@ pub const QCustomPlot = extern struct {
     /// ` self: QCustomPlot `
     ///
     pub fn depth(self: QCustomPlot) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -80277,6 +80282,11 @@ pub const QCPPlottableInterface1D = extern struct {
 
     pub const _is_QCPPlottableInterface1D = {};
 
+    /// Pointer to the QCPPlottableInterface1D base of this object
+    pub fn _as_QCPPlottableInterface1D(self: QCPPlottableInterface1D) QtC.QCPPlottableInterface1D {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `dataCount` instead
     ///
     pub const DataCount = dataCount;
@@ -80454,7 +80464,7 @@ pub const QCPPlottableInterface1D = extern struct {
     ///
     pub fn operatorAssign(self: QCPPlottableInterface1D, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QCPPlottableInterface1D;
-        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), param1._as_QCPPlottableInterface1D());
     }
 
     /// ### DEPRECATED: Use `delete` instead
@@ -81431,7 +81441,7 @@ pub const QCPSelectionDecoratorBracket = extern struct {
     ///
     pub fn getTangentAngle(self: QCPSelectionDecoratorBracket, interface1d: anytype, dataIndex: i32, direction: i32) f64 {
         comptime _ = @TypeOf(interface1d)._is_QCPPlottableInterface1D;
-        return qtc.QCPSelectionDecoratorBracket_GetTangentAngle(@ptrCast(self.ptr), @ptrCast(interface1d.ptr), @bitCast(dataIndex), @bitCast(direction));
+        return qtc.QCPSelectionDecoratorBracket_GetTangentAngle(@ptrCast(self.ptr), interface1d._as_QCPPlottableInterface1D(), @bitCast(dataIndex), @bitCast(direction));
     }
 
     /// ### DEPRECATED: Use `onGetTangentAngle` instead
@@ -81472,7 +81482,7 @@ pub const QCPSelectionDecoratorBracket = extern struct {
     ///
     pub fn superGetTangentAngle(self: QCPSelectionDecoratorBracket, interface1d: anytype, dataIndex: i32, direction: i32) f64 {
         comptime _ = @TypeOf(interface1d)._is_QCPPlottableInterface1D;
-        return qtc.QCPSelectionDecoratorBracket_SuperGetTangentAngle(@ptrCast(self.ptr), @ptrCast(interface1d.ptr), @bitCast(dataIndex), @bitCast(direction));
+        return qtc.QCPSelectionDecoratorBracket_SuperGetTangentAngle(@ptrCast(self.ptr), interface1d._as_QCPPlottableInterface1D(), @bitCast(dataIndex), @bitCast(direction));
     }
 
     /// ### DEPRECATED: Use `getPixelCoordinates` instead
@@ -81491,7 +81501,7 @@ pub const QCPSelectionDecoratorBracket = extern struct {
     ///
     pub fn getPixelCoordinates(self: QCPSelectionDecoratorBracket, interface1d: anytype, dataIndex: i32) QPointF {
         comptime _ = @TypeOf(interface1d)._is_QCPPlottableInterface1D;
-        return .{ .ptr = qtc.QCPSelectionDecoratorBracket_GetPixelCoordinates(@ptrCast(self.ptr), @ptrCast(interface1d.ptr), @bitCast(dataIndex)) };
+        return .{ .ptr = qtc.QCPSelectionDecoratorBracket_GetPixelCoordinates(@ptrCast(self.ptr), interface1d._as_QCPPlottableInterface1D(), @bitCast(dataIndex)) };
     }
 
     /// ### DEPRECATED: Use `onGetPixelCoordinates` instead
@@ -81532,7 +81542,7 @@ pub const QCPSelectionDecoratorBracket = extern struct {
     ///
     pub fn superGetPixelCoordinates(self: QCPSelectionDecoratorBracket, interface1d: anytype, dataIndex: i32) QPointF {
         comptime _ = @TypeOf(interface1d)._is_QCPPlottableInterface1D;
-        return .{ .ptr = qtc.QCPSelectionDecoratorBracket_SuperGetPixelCoordinates(@ptrCast(self.ptr), @ptrCast(interface1d.ptr), @bitCast(dataIndex)) };
+        return .{ .ptr = qtc.QCPSelectionDecoratorBracket_SuperGetPixelCoordinates(@ptrCast(self.ptr), interface1d._as_QCPPlottableInterface1D(), @bitCast(dataIndex)) };
     }
 
     /// ### DEPRECATED: Use `pen` instead
@@ -113172,7 +113182,7 @@ pub const QCPGraph = extern struct {
     ///
     pub fn operatorAssign(self: QCPGraph, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QCPPlottableInterface1D;
-        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), param1._as_QCPPlottableInterface1D());
     }
 
     /// ### DEPRECATED: Use `name` instead
@@ -119523,7 +119533,7 @@ pub const QCPCurve = extern struct {
     ///
     pub fn operatorAssign(self: QCPCurve, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QCPPlottableInterface1D;
-        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), param1._as_QCPPlottableInterface1D());
     }
 
     /// ### DEPRECATED: Use `name` instead
@@ -127789,7 +127799,7 @@ pub const QCPBars = extern struct {
     ///
     pub fn operatorAssign(self: QCPBars, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QCPPlottableInterface1D;
-        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), param1._as_QCPPlottableInterface1D());
     }
 
     /// ### DEPRECATED: Use `name` instead
@@ -133546,7 +133556,7 @@ pub const QCPStatisticalBox = extern struct {
     ///
     pub fn operatorAssign(self: QCPStatisticalBox, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QCPPlottableInterface1D;
-        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), param1._as_QCPPlottableInterface1D());
     }
 
     /// ### DEPRECATED: Use `name` instead
@@ -144631,7 +144641,7 @@ pub const QCPFinancial = extern struct {
     ///
     pub fn operatorAssign(self: QCPFinancial, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QCPPlottableInterface1D;
-        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), param1._as_QCPPlottableInterface1D());
     }
 
     /// ### DEPRECATED: Use `name` instead
@@ -149152,6 +149162,11 @@ pub const QCPErrorBars = extern struct {
     pub const _is_QObject = {};
     pub const _is_QCPPlottableInterface1D = {};
 
+    /// Pointer to the QCPPlottableInterface1D base of this object
+    pub fn _as_QCPPlottableInterface1D(self: QCPErrorBars) QtC.QCPPlottableInterface1D {
+        return qtc.QCPErrorBars_AsQCPPlottableInterface1D(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -152611,7 +152626,7 @@ pub const QCPErrorBars = extern struct {
     ///
     pub fn operatorAssign(self: QCPErrorBars, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QCPPlottableInterface1D;
-        qtc.QCPPlottableInterface1D_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QCPPlottableInterface1D_OperatorAssign(qtc.QCPErrorBars_AsQCPPlottableInterface1D(self.ptr), param1._as_QCPPlottableInterface1D());
     }
 
     /// ### DEPRECATED: Use `clipRect` instead

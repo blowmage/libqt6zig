@@ -26,6 +26,10 @@ KBookmarkActionMenu* KBookmarkActionMenu_new2(const KBookmark* bm, const libqt_s
     return new VirtualKBookmarkActionMenu(*bm, text_QString, parent);
 }
 
+KBookmarkActionInterface* KBookmarkActionMenu_AsKBookmarkActionInterface(KBookmarkActionMenu* self) {
+    return static_cast<KBookmarkActionInterface*>(self);
+}
+
 QMetaObject* KBookmarkActionMenu_MetaObject(const KBookmarkActionMenu* self) {
     return (QMetaObject*)self->metaObject();
 }

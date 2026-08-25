@@ -18,6 +18,11 @@ pub const QLayoutItem = extern struct {
 
     pub const _is_QLayoutItem = {};
 
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QLayoutItem) QtC.QLayoutItem {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -40,7 +45,7 @@ pub const QLayoutItem = extern struct {
     ///
     pub fn new2(param1: anytype) QLayoutItem {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return .{ .ptr = qtc.QLayoutItem_new2(@ptrCast(param1.ptr)) };
+        return .{ .ptr = qtc.QLayoutItem_new2(param1._as_QLayoutItem()) };
     }
 
     /// ### DEPRECATED: Use `new3` instead
@@ -863,7 +868,7 @@ pub const QLayoutItem = extern struct {
     ///
     pub fn operatorAssign(self: QLayoutItem, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayoutItem_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayoutItem_OperatorAssign(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onOperatorAssign` instead
@@ -900,7 +905,7 @@ pub const QLayoutItem = extern struct {
     ///
     pub fn superOperatorAssign(self: QLayoutItem, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayoutItem_SuperOperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayoutItem_SuperOperatorAssign(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `delete` instead
@@ -930,6 +935,11 @@ pub const QSpacerItem = extern struct {
 
     pub const _is_QSpacerItem = {};
     pub const _is_QLayoutItem = {};
+
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QSpacerItem) QtC.QLayoutItem {
+        return @ptrCast(self.ptr);
+    }
 
     /// ### DEPRECATED: Use `new` instead
     ///
@@ -1954,6 +1964,11 @@ pub const QWidgetItem = extern struct {
     pub const _is_QWidgetItem = {};
     pub const _is_QLayoutItem = {};
 
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QWidgetItem) QtC.QLayoutItem {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -2817,6 +2832,11 @@ pub const QWidgetItemV2 = extern struct {
     pub const _is_QWidgetItemV2 = {};
     pub const _is_QWidgetItem = {};
     pub const _is_QLayoutItem = {};
+
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QWidgetItemV2) QtC.QLayoutItem {
+        return @ptrCast(self.ptr);
+    }
 
     /// ### DEPRECATED: Use `new` instead
     ///

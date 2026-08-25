@@ -62,6 +62,14 @@ KXmlGuiWindow* KXmlGuiWindow_new3(QWidget* parent, int flags) {
     return new VirtualKXmlGuiWindow(parent, static_cast<Qt::WindowFlags>(flags));
 }
 
+KXMLGUIBuilder* KXmlGuiWindow_AsKXMLGUIBuilder(KXmlGuiWindow* self) {
+    return static_cast<KXMLGUIBuilder*>(self);
+}
+
+KXMLGUIClient* KXmlGuiWindow_AsKXMLGUIClient(KXmlGuiWindow* self) {
+    return static_cast<KXMLGUIClient*>(self);
+}
+
 QMetaObject* KXmlGuiWindow_MetaObject(const KXmlGuiWindow* self) {
     return (QMetaObject*)self->metaObject();
 }

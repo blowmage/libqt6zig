@@ -35,6 +35,11 @@ pub const KBookmarkAction = extern struct {
     pub const _is_QObject = {};
     pub const _is_KBookmarkActionInterface = {};
 
+    /// Pointer to the KBookmarkActionInterface base of this object
+    pub fn _as_KBookmarkActionInterface(self: KBookmarkAction) QtC.KBookmarkActionInterface {
+        return qtc.KBookmarkAction_AsKBookmarkActionInterface(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -2557,7 +2562,7 @@ pub const KBookmarkAction = extern struct {
     /// ` self: KBookmarkAction `
     ///
     pub fn bookmark(self: KBookmarkAction) KBookmark {
-        return .{ .ptr = qtc.KBookmarkActionInterface_Bookmark(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KBookmarkActionInterface_Bookmark(qtc.KBookmarkAction_AsKBookmarkActionInterface(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `event` instead

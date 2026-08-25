@@ -103,6 +103,21 @@ pub const KXmlGuiWindow = extern struct {
     pub const _is_KXMLGUIBuilder = {};
     pub const _is_KXMLGUIClient = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: KXmlGuiWindow) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
+    /// Pointer to the KXMLGUIBuilder base of this object
+    pub fn _as_KXMLGUIBuilder(self: KXmlGuiWindow) QtC.KXMLGUIBuilder {
+        return qtc.KXmlGuiWindow_AsKXMLGUIBuilder(self.ptr);
+    }
+
+    /// Pointer to the KXMLGUIClient base of this object
+    pub fn _as_KXMLGUIClient(self: KXmlGuiWindow) QtC.KXMLGUIClient {
+        return qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -4429,7 +4444,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn render(self: KXmlGuiWindow, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -7543,7 +7558,7 @@ pub const KXmlGuiWindow = extern struct {
     pub fn render22(self: KXmlGuiWindow, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -7568,7 +7583,7 @@ pub const KXmlGuiWindow = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -7595,7 +7610,7 @@ pub const KXmlGuiWindow = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -8813,7 +8828,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn paintingActive(self: KXmlGuiWindow) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -8829,7 +8844,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn widthMM(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -8845,7 +8860,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn heightMM(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -8861,7 +8876,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn logicalDpiX(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -8877,7 +8892,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn logicalDpiY(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -8893,7 +8908,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn physicalDpiX(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -8909,7 +8924,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn physicalDpiY(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -8925,7 +8940,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn devicePixelRatio(self: KXmlGuiWindow) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -8941,7 +8956,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn devicePixelRatioF(self: KXmlGuiWindow) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -8957,7 +8972,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn colorCount(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -8973,7 +8988,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn depth(self: KXmlGuiWindow) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -9019,7 +9034,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn builderClient(self: KXmlGuiWindow) KXMLGUIClient {
-        return .{ .ptr = qtc.KXMLGUIBuilder_BuilderClient(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIBuilder_BuilderClient(qtc.KXmlGuiWindow_AsKXMLGUIBuilder(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setBuilderClient` instead
@@ -9038,7 +9053,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn setBuilderClient(self: KXmlGuiWindow, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIBuilder_SetBuilderClient(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIBuilder_SetBuilderClient(qtc.KXmlGuiWindow_AsKXMLGUIBuilder(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `widget` instead
@@ -9054,7 +9069,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn widget(self: KXmlGuiWindow) QWidget {
-        return .{ .ptr = qtc.KXMLGUIBuilder_Widget(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIBuilder_Widget(qtc.KXmlGuiWindow_AsKXMLGUIBuilder(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `action` instead
@@ -9076,7 +9091,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = name.len,
             .data = name.ptr,
         };
-        return .{ .ptr = qtc.KXMLGUIClient_Action(@ptrCast(self.ptr), name_str) };
+        return .{ .ptr = qtc.KXMLGUIClient_Action(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), name_str) };
     }
 
     /// ### DEPRECATED: Use `setXMLGUIBuildDocument` instead
@@ -9095,7 +9110,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn setXMLGUIBuildDocument(self: KXmlGuiWindow, doc: anytype) void {
         comptime _ = @TypeOf(doc)._is_QDomDocument;
-        qtc.KXMLGUIClient_SetXMLGUIBuildDocument(@ptrCast(self.ptr), @ptrCast(doc.ptr));
+        qtc.KXMLGUIClient_SetXMLGUIBuildDocument(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), @ptrCast(doc.ptr));
     }
 
     /// ### DEPRECATED: Use `xmlguiBuildDocument` instead
@@ -9111,7 +9126,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn xmlguiBuildDocument(self: KXmlGuiWindow) QDomDocument {
-        return .{ .ptr = qtc.KXMLGUIClient_XmlguiBuildDocument(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_XmlguiBuildDocument(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `setFactory` instead
@@ -9130,7 +9145,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn setFactory(self: KXmlGuiWindow, _factory: anytype) void {
         comptime _ = @TypeOf(_factory)._is_KXMLGUIFactory;
-        qtc.KXMLGUIClient_SetFactory(@ptrCast(self.ptr), @ptrCast(_factory.ptr));
+        qtc.KXMLGUIClient_SetFactory(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), @ptrCast(_factory.ptr));
     }
 
     /// ### DEPRECATED: Use `factory` instead
@@ -9146,7 +9161,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn factory(self: KXmlGuiWindow) KXMLGUIFactory {
-        return .{ .ptr = qtc.KXMLGUIClient_Factory(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_Factory(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `parentClient` instead
@@ -9162,7 +9177,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn parentClient(self: KXmlGuiWindow) KXMLGUIClient {
-        return .{ .ptr = qtc.KXMLGUIClient_ParentClient(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_ParentClient(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `insertChildClient` instead
@@ -9181,7 +9196,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn insertChildClient(self: KXmlGuiWindow, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_InsertChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_InsertChildClient(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `removeChildClient` instead
@@ -9200,7 +9215,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn removeChildClient(self: KXmlGuiWindow, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_RemoveChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_RemoveChildClient(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `childClients` instead
@@ -9218,7 +9233,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn childClients(self: KXmlGuiWindow, allocator: std.mem.Allocator) []KXMLGUIClient {
-        const _arr: qtc.libqt_list = qtc.KXMLGUIClient_ChildClients(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.KXMLGUIClient_ChildClients(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(KXMLGUIClient, _arr.len) catch @panic("KXmlGuiWindow.childClients: Memory allocation failed");
         const _data_val: [*]QtC.KXMLGUIClient = @ptrCast(@alignCast(_arr.data));
@@ -9243,7 +9258,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn setClientBuilder(self: KXmlGuiWindow, builder: anytype) void {
         comptime _ = @TypeOf(builder)._is_KXMLGUIBuilder;
-        qtc.KXMLGUIClient_SetClientBuilder(@ptrCast(self.ptr), @ptrCast(builder.ptr));
+        qtc.KXMLGUIClient_SetClientBuilder(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), builder._as_KXMLGUIBuilder());
     }
 
     /// ### DEPRECATED: Use `clientBuilder` instead
@@ -9259,7 +9274,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn clientBuilder(self: KXmlGuiWindow) KXMLGUIBuilder {
-        return .{ .ptr = qtc.KXMLGUIClient_ClientBuilder(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_ClientBuilder(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `reloadXML` instead
@@ -9275,7 +9290,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn reloadXML(self: KXmlGuiWindow) void {
-        qtc.KXMLGUIClient_ReloadXML(@ptrCast(self.ptr));
+        qtc.KXMLGUIClient_ReloadXML(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr));
     }
 
     /// ### DEPRECATED: Use `plugActionList` instead
@@ -9303,7 +9318,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = actionList.len,
             .data = @ptrCast(actionList.ptr),
         };
-        qtc.KXMLGUIClient_PlugActionList(@ptrCast(self.ptr), name_str, actionList_list);
+        qtc.KXMLGUIClient_PlugActionList(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), name_str, actionList_list);
     }
 
     /// ### DEPRECATED: Use `unplugActionList` instead
@@ -9325,7 +9340,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = name.len,
             .data = name.ptr,
         };
-        qtc.KXMLGUIClient_UnplugActionList(@ptrCast(self.ptr), name_str);
+        qtc.KXMLGUIClient_UnplugActionList(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), name_str);
     }
 
     /// ### DEPRECATED: Use `findMostRecentXMLFile` instead
@@ -9392,7 +9407,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = _action.len,
             .data = _action.ptr,
         };
-        qtc.KXMLGUIClient_AddStateActionEnabled(@ptrCast(self.ptr), state_str, action_str);
+        qtc.KXMLGUIClient_AddStateActionEnabled(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), state_str, action_str);
     }
 
     /// ### DEPRECATED: Use `addStateActionDisabled` instead
@@ -9420,7 +9435,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = _action.len,
             .data = _action.ptr,
         };
-        qtc.KXMLGUIClient_AddStateActionDisabled(@ptrCast(self.ptr), state_str, action_str);
+        qtc.KXMLGUIClient_AddStateActionDisabled(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), state_str, action_str);
     }
 
     /// ### DEPRECATED: Use `getActionsToChangeForState` instead
@@ -9442,7 +9457,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = state.len,
             .data = state.ptr,
         };
-        return .{ .ptr = qtc.KXMLGUIClient_GetActionsToChangeForState(@ptrCast(self.ptr), state_str) };
+        return .{ .ptr = qtc.KXMLGUIClient_GetActionsToChangeForState(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), state_str) };
     }
 
     /// ### DEPRECATED: Use `beginXMLPlug` instead
@@ -9461,7 +9476,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn beginXMLPlug(self: KXmlGuiWindow, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QWidget;
-        qtc.KXMLGUIClient_BeginXMLPlug(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.KXMLGUIClient_BeginXMLPlug(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), @ptrCast(param1.ptr));
     }
 
     /// ### DEPRECATED: Use `endXMLPlug` instead
@@ -9477,7 +9492,7 @@ pub const KXmlGuiWindow = extern struct {
     /// ` self: KXmlGuiWindow `
     ///
     pub fn endXMLPlug(self: KXmlGuiWindow) void {
-        qtc.KXMLGUIClient_EndXMLPlug(@ptrCast(self.ptr));
+        qtc.KXMLGUIClient_EndXMLPlug(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr));
     }
 
     /// ### DEPRECATED: Use `prepareXMLUnplug` instead
@@ -9496,7 +9511,7 @@ pub const KXmlGuiWindow = extern struct {
     ///
     pub fn prepareXMLUnplug(self: KXmlGuiWindow, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QWidget;
-        qtc.KXMLGUIClient_PrepareXMLUnplug(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.KXMLGUIClient_PrepareXMLUnplug(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), @ptrCast(param1.ptr));
     }
 
     /// ### DEPRECATED: Use `replaceXMLFile` instead
@@ -9524,7 +9539,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = localxmlfile.len,
             .data = localxmlfile.ptr,
         };
-        qtc.KXMLGUIClient_ReplaceXMLFile(@ptrCast(self.ptr), xmlfile_str, localxmlfile_str);
+        qtc.KXMLGUIClient_ReplaceXMLFile(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), xmlfile_str, localxmlfile_str);
     }
 
     /// ### DEPRECATED: Use `findVersionNumber` instead
@@ -9580,7 +9595,7 @@ pub const KXmlGuiWindow = extern struct {
             .len = localxmlfile.len,
             .data = localxmlfile.ptr,
         };
-        qtc.KXMLGUIClient_ReplaceXMLFile3(@ptrCast(self.ptr), xmlfile_str, localxmlfile_str, merge);
+        qtc.KXMLGUIClient_ReplaceXMLFile3(qtc.KXmlGuiWindow_AsKXMLGUIClient(self.ptr), xmlfile_str, localxmlfile_str, merge);
     }
 
     /// ### DEPRECATED: Use `setCaption` instead

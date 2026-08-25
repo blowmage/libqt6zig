@@ -21,6 +21,7 @@ typedef struct QRegularExpressionMatch QRegularExpressionMatch;
 #endif
 
 ptrdiff_t QString_MaxSize();
+libqt_string QString_Vasprintf(const char* format, va_list ap);
 libqt_string QString_FromLatin1(libqt_string ba);
 libqt_string QString_FromLatin12(const char* str, ptrdiff_t size);
 libqt_string QString_FromUtf8(libqt_string utf8);

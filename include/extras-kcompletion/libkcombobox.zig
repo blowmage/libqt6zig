@@ -98,6 +98,16 @@ pub const KComboBox = extern struct {
     pub const _is_QPaintDevice = {};
     pub const _is_KCompletionBase = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: KComboBox) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
+    /// Pointer to the KCompletionBase base of this object
+    pub fn _as_KCompletionBase(self: KComboBox) QtC.KCompletionBase {
+        return qtc.KComboBox_AsKCompletionBase(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -4611,7 +4621,7 @@ pub const KComboBox = extern struct {
     ///
     pub fn render(self: KComboBox, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -7725,7 +7735,7 @@ pub const KComboBox = extern struct {
     pub fn render22(self: KComboBox, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -7750,7 +7760,7 @@ pub const KComboBox = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -7777,7 +7787,7 @@ pub const KComboBox = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -8995,7 +9005,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn paintingActive(self: KComboBox) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -9011,7 +9021,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn widthMM(self: KComboBox) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -9027,7 +9037,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn heightMM(self: KComboBox) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -9043,7 +9053,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn logicalDpiX(self: KComboBox) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -9059,7 +9069,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn logicalDpiY(self: KComboBox) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -9075,7 +9085,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn physicalDpiX(self: KComboBox) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -9091,7 +9101,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn physicalDpiY(self: KComboBox) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -9107,7 +9117,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn devicePixelRatio(self: KComboBox) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -9123,7 +9133,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn devicePixelRatioF(self: KComboBox) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -9139,7 +9149,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn colorCount(self: KComboBox) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -9155,7 +9165,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn depth(self: KComboBox) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead
@@ -9201,7 +9211,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn completionObject(self: KComboBox) KCompletion {
-        return .{ .ptr = qtc.KCompletionBase_CompletionObject(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KCompletionBase_CompletionObject(qtc.KComboBox_AsKCompletionBase(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `isCompletionObjectAutoDeleted` instead
@@ -9217,7 +9227,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn isCompletionObjectAutoDeleted(self: KComboBox) bool {
-        return qtc.KCompletionBase_IsCompletionObjectAutoDeleted(@ptrCast(self.ptr));
+        return qtc.KCompletionBase_IsCompletionObjectAutoDeleted(qtc.KComboBox_AsKCompletionBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setAutoDeleteCompletionObject` instead
@@ -9235,7 +9245,7 @@ pub const KComboBox = extern struct {
     /// ` autoDelete: bool `
     ///
     pub fn setAutoDeleteCompletionObject(self: KComboBox, autoDelete: bool) void {
-        qtc.KCompletionBase_SetAutoDeleteCompletionObject(@ptrCast(self.ptr), autoDelete);
+        qtc.KCompletionBase_SetAutoDeleteCompletionObject(qtc.KComboBox_AsKCompletionBase(self.ptr), autoDelete);
     }
 
     /// ### DEPRECATED: Use `setEnableSignals` instead
@@ -9253,7 +9263,7 @@ pub const KComboBox = extern struct {
     /// ` enable: bool `
     ///
     pub fn setEnableSignals(self: KComboBox, enable: bool) void {
-        qtc.KCompletionBase_SetEnableSignals(@ptrCast(self.ptr), enable);
+        qtc.KCompletionBase_SetEnableSignals(qtc.KComboBox_AsKCompletionBase(self.ptr), enable);
     }
 
     /// ### DEPRECATED: Use `handleSignals` instead
@@ -9269,7 +9279,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn handleSignals(self: KComboBox) bool {
-        return qtc.KCompletionBase_HandleSignals(@ptrCast(self.ptr));
+        return qtc.KCompletionBase_HandleSignals(qtc.KComboBox_AsKCompletionBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `emitSignals` instead
@@ -9285,7 +9295,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn emitSignals(self: KComboBox) bool {
-        return qtc.KCompletionBase_EmitSignals(@ptrCast(self.ptr));
+        return qtc.KCompletionBase_EmitSignals(qtc.KComboBox_AsKCompletionBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setEmitSignals` instead
@@ -9303,7 +9313,7 @@ pub const KComboBox = extern struct {
     /// ` emitRotationSignals: bool `
     ///
     pub fn setEmitSignals(self: KComboBox, emitRotationSignals: bool) void {
-        qtc.KCompletionBase_SetEmitSignals(@ptrCast(self.ptr), emitRotationSignals);
+        qtc.KCompletionBase_SetEmitSignals(qtc.KComboBox_AsKCompletionBase(self.ptr), emitRotationSignals);
     }
 
     /// ### DEPRECATED: Use `completionMode` instead
@@ -9323,7 +9333,7 @@ pub const KComboBox = extern struct {
     /// ` kcompletion_enums.CompletionMode `
     ///
     pub fn completionMode(self: KComboBox) i32 {
-        return qtc.KCompletionBase_CompletionMode(@ptrCast(self.ptr));
+        return qtc.KCompletionBase_CompletionMode(qtc.KComboBox_AsKCompletionBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `setKeyBinding` instead
@@ -9347,7 +9357,7 @@ pub const KComboBox = extern struct {
             .len = key.len,
             .data = @ptrCast(key.ptr),
         };
-        return qtc.KCompletionBase_SetKeyBinding(@ptrCast(self.ptr), @bitCast(item), key_list);
+        return qtc.KCompletionBase_SetKeyBinding(qtc.KComboBox_AsKCompletionBase(self.ptr), @bitCast(item), key_list);
     }
 
     /// ### DEPRECATED: Use `keyBinding` instead
@@ -9367,7 +9377,7 @@ pub const KComboBox = extern struct {
     /// ` item: kcompletionbase_enums.KeyBindingType `
     ///
     pub fn keyBinding(self: KComboBox, allocator: std.mem.Allocator, item: i32) []QKeySequence {
-        const _arr: qtc.libqt_list = qtc.KCompletionBase_KeyBinding(@ptrCast(self.ptr), @bitCast(item));
+        const _arr: qtc.libqt_list = qtc.KCompletionBase_KeyBinding(qtc.KComboBox_AsKCompletionBase(self.ptr), @bitCast(item));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(QKeySequence, _arr.len) catch @panic("KComboBox.keyBinding: Memory allocation failed");
         const _data_val: [*]QtC.QKeySequence = @ptrCast(@alignCast(_arr.data));
@@ -9389,7 +9399,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn useGlobalKeyBindings(self: KComboBox) void {
-        qtc.KCompletionBase_UseGlobalKeyBindings(@ptrCast(self.ptr));
+        qtc.KCompletionBase_UseGlobalKeyBindings(qtc.KComboBox_AsKCompletionBase(self.ptr));
     }
 
     /// ### DEPRECATED: Use `compObj` instead
@@ -9405,7 +9415,7 @@ pub const KComboBox = extern struct {
     /// ` self: KComboBox `
     ///
     pub fn compObj(self: KComboBox) KCompletion {
-        return .{ .ptr = qtc.KCompletionBase_CompObj(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KCompletionBase_CompObj(qtc.KComboBox_AsKCompletionBase(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `completionObject1` instead
@@ -9423,7 +9433,7 @@ pub const KComboBox = extern struct {
     /// ` _handleSignals: bool `
     ///
     pub fn completionObject1(self: KComboBox, _handleSignals: bool) KCompletion {
-        return .{ .ptr = qtc.KCompletionBase_CompletionObject1(@ptrCast(self.ptr), _handleSignals) };
+        return .{ .ptr = qtc.KCompletionBase_CompletionObject1(qtc.KComboBox_AsKCompletionBase(self.ptr), _handleSignals) };
     }
 
     /// ### DEPRECATED: Use `setModel` instead
@@ -13570,7 +13580,7 @@ pub const KComboBox = extern struct {
     ///
     pub fn setDelegate(self: KComboBox, _delegate: anytype) void {
         comptime _ = @TypeOf(_delegate)._is_KCompletionBase;
-        qtc.KComboBox_SetDelegate(@ptrCast(self.ptr), @ptrCast(_delegate.ptr));
+        qtc.KComboBox_SetDelegate(@ptrCast(self.ptr), _delegate._as_KCompletionBase());
     }
 
     /// ### DEPRECATED: Use `superSetDelegate` instead
@@ -13591,7 +13601,7 @@ pub const KComboBox = extern struct {
     ///
     pub fn superSetDelegate(self: KComboBox, _delegate: anytype) void {
         comptime _ = @TypeOf(_delegate)._is_KCompletionBase;
-        qtc.KComboBox_SuperSetDelegate(@ptrCast(self.ptr), @ptrCast(_delegate.ptr));
+        qtc.KComboBox_SuperSetDelegate(@ptrCast(self.ptr), _delegate._as_KCompletionBase());
     }
 
     /// ### DEPRECATED: Use `onSetDelegate` instead

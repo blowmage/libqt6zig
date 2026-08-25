@@ -61,7 +61,7 @@ pub const QPainter = extern struct {
     ///
     pub fn new2(param1: anytype) QPainter {
         comptime _ = @TypeOf(param1)._is_QPaintDevice;
-        return .{ .ptr = qtc.QPainter_new2(@ptrCast(param1.ptr)) };
+        return .{ .ptr = qtc.QPainter_new2(param1._as_QPaintDevice()) };
     }
 
     /// ### DEPRECATED: Use `device` instead
@@ -92,7 +92,7 @@ pub const QPainter = extern struct {
     ///
     pub fn begin(self: QPainter, param1: anytype) bool {
         comptime _ = @TypeOf(param1)._is_QPaintDevice;
-        return qtc.QPainter_Begin(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QPainter_Begin(@ptrCast(self.ptr), param1._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `end` instead

@@ -14,6 +14,10 @@ KParts__PartBase* KParts__PartBase_new() {
     return new VirtualKPartsPartBase();
 }
 
+KXMLGUIClient* KParts__PartBase_AsKXMLGUIClient(KParts__PartBase* self) {
+    return static_cast<KXMLGUIClient*>(self);
+}
+
 void KParts__PartBase_SetPartObject(KParts__PartBase* self, QObject* object) {
     self->setPartObject(object);
 }

@@ -88,7 +88,7 @@ pub const QStylePainter = extern struct {
     pub fn new3(pd: anytype, w: anytype) QStylePainter {
         comptime _ = @TypeOf(pd)._is_QPaintDevice;
         comptime _ = @TypeOf(w)._is_QWidget;
-        return .{ .ptr = qtc.QStylePainter_new3(@ptrCast(pd.ptr), @ptrCast(w.ptr)) };
+        return .{ .ptr = qtc.QStylePainter_new3(pd._as_QPaintDevice(), @ptrCast(w.ptr)) };
     }
 
     /// ### DEPRECATED: Use `begin` instead
@@ -125,7 +125,7 @@ pub const QStylePainter = extern struct {
     pub fn begin2(self: QStylePainter, pd: anytype, w: anytype) bool {
         comptime _ = @TypeOf(pd)._is_QPaintDevice;
         comptime _ = @TypeOf(w)._is_QWidget;
-        return qtc.QStylePainter_Begin2(@ptrCast(self.ptr), @ptrCast(pd.ptr), @ptrCast(w.ptr));
+        return qtc.QStylePainter_Begin2(@ptrCast(self.ptr), pd._as_QPaintDevice(), @ptrCast(w.ptr));
     }
 
     /// ### DEPRECATED: Use `drawPrimitive` instead

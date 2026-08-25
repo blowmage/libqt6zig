@@ -34,6 +34,10 @@ KParts__Part* KParts__Part_new3(QObject* parent, const KPluginMetaData* data) {
     return new VirtualKPartsPart(parent, *data);
 }
 
+KParts__PartBase* KParts__Part_AsKParts__PartBase(KParts__Part* self) {
+    return static_cast<KParts::PartBase*>(self);
+}
+
 QMetaObject* KParts__Part_MetaObject(const KParts__Part* self) {
     return (QMetaObject*)self->metaObject();
 }

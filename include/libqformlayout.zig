@@ -37,6 +37,11 @@ pub const QFormLayout = extern struct {
     pub const _is_QObject = {};
     pub const _is_QLayoutItem = {};
 
+    /// Pointer to the QLayoutItem base of this object
+    pub fn _as_QLayoutItem(self: QFormLayout) QtC.QLayoutItem {
+        return qtc.QLayout_AsQLayoutItem(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -899,7 +904,7 @@ pub const QFormLayout = extern struct {
     ///
     pub fn setItem(self: QFormLayout, row: i32, role: i32, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QFormLayout_SetItem(@ptrCast(self.ptr), @bitCast(row), @bitCast(role), @ptrCast(item.ptr));
+        qtc.QFormLayout_SetItem(@ptrCast(self.ptr), @bitCast(row), @bitCast(role), item._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `setWidget` instead
@@ -1178,7 +1183,7 @@ pub const QFormLayout = extern struct {
     ///
     pub fn addItem(self: QFormLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QFormLayout_AddItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QFormLayout_AddItem(@ptrCast(self.ptr), item._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddItem` instead
@@ -1215,7 +1220,7 @@ pub const QFormLayout = extern struct {
     ///
     pub fn superAddItem(self: QFormLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        qtc.QFormLayout_SuperAddItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QFormLayout_SuperAddItem(@ptrCast(self.ptr), item._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `itemAt2` instead
@@ -2124,7 +2129,7 @@ pub const QFormLayout = extern struct {
     ///
     pub fn removeItem(self: QFormLayout, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QLayout_RemoveItem(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `indexOf2` instead
@@ -2143,7 +2148,7 @@ pub const QFormLayout = extern struct {
     ///
     pub fn indexOf2(self: QFormLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_IndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onIndexOf2` instead
@@ -2184,7 +2189,7 @@ pub const QFormLayout = extern struct {
     ///
     pub fn superIndexOf2(self: QFormLayout, param1: anytype) i32 {
         comptime _ = @TypeOf(param1)._is_QLayoutItem;
-        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        return qtc.QLayout_SuperIndexOf2(@ptrCast(self.ptr), param1._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `totalMinimumHeightForWidth` instead
@@ -3307,7 +3312,7 @@ pub const QFormLayout = extern struct {
     /// ` flag of qnamespace_enums.AlignmentFlag `
     ///
     pub fn alignment(self: QFormLayout) i32 {
-        return qtc.QLayoutItem_Alignment(@ptrCast(self.ptr));
+        return qtc.QLayoutItem_Alignment(qtc.QLayout_AsQLayoutItem(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `geometry` instead
@@ -4996,7 +5001,7 @@ pub const QFormLayout__TakeRowResult = extern struct {
     ///
     pub fn setLabelItem(self: QFormLayout__TakeRowResult, _labelItem: anytype) void {
         comptime _ = @TypeOf(_labelItem)._is_QLayoutItem;
-        qtc.QFormLayout__TakeRowResult_SetLabelItem(@ptrCast(self.ptr), @ptrCast(_labelItem.ptr));
+        qtc.QFormLayout__TakeRowResult_SetLabelItem(@ptrCast(self.ptr), _labelItem._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `fieldItem` instead
@@ -5027,7 +5032,7 @@ pub const QFormLayout__TakeRowResult = extern struct {
     ///
     pub fn setFieldItem(self: QFormLayout__TakeRowResult, _fieldItem: anytype) void {
         comptime _ = @TypeOf(_fieldItem)._is_QLayoutItem;
-        qtc.QFormLayout__TakeRowResult_SetFieldItem(@ptrCast(self.ptr), @ptrCast(_fieldItem.ptr));
+        qtc.QFormLayout__TakeRowResult_SetFieldItem(@ptrCast(self.ptr), _fieldItem._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `delete` instead

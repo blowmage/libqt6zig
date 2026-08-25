@@ -12,6 +12,18 @@ ptrdiff_t QString_MaxSize() {
     return static_cast<ptrdiff_t>(QString::maxSize());
 }
 
+libqt_string QString_Vasprintf(const char* format, va_list ap) {
+    auto _ret = QString::vasprintf(format, ap);
+    // Convert QString from UTF-16 in C++ RAII memory to UTF-8 in manually-managed C memory
+    QByteArray _b = _ret.toUtf8();
+    libqt_string _str;
+    _str.len = _b.length();
+    _str.data = static_cast<const char*>(malloc(_str.len + 1));
+    memcpy((void*)_str.data, _b.data(), _str.len);
+    ((char*)_str.data)[_str.len] = '\0';
+    return _str;
+}
+
 libqt_string QString_FromLatin1(libqt_string ba) {
     QByteArrayView ba_QByteArrayView(ba.data, ba.len);
     auto _ret = QString::fromLatin1(ba_QByteArrayView);

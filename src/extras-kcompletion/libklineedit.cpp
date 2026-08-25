@@ -66,6 +66,10 @@ KLineEdit* KLineEdit_new4(const libqt_string string, QWidget* parent) {
     return new VirtualKLineEdit(string_QString, parent);
 }
 
+KCompletionBase* KLineEdit_AsKCompletionBase(KLineEdit* self) {
+    return static_cast<KCompletionBase*>(self);
+}
+
 QMetaObject* KLineEdit_MetaObject(const KLineEdit* self) {
     return (QMetaObject*)self->metaObject();
 }

@@ -28,6 +28,10 @@ QAccessibleWidget* QAccessibleWidget_new3(QWidget* o, int r, const libqt_string 
     return new VirtualQAccessibleWidget(o, static_cast<QAccessible::Role>(r), name_QString);
 }
 
+QAccessibleActionInterface* QAccessibleWidget_AsQAccessibleActionInterface(QAccessibleWidget* self) {
+    return static_cast<QAccessibleActionInterface*>(self);
+}
+
 bool QAccessibleWidget_IsValid(const QAccessibleWidget* self) {
     return self->isValid();
 }

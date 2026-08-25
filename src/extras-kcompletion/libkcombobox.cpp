@@ -66,6 +66,10 @@ KComboBox* KComboBox_new4(bool rw, QWidget* parent) {
     return new VirtualKComboBox(rw, parent);
 }
 
+KCompletionBase* KComboBox_AsKCompletionBase(KComboBox* self) {
+    return static_cast<KCompletionBase*>(self);
+}
+
 QMetaObject* KComboBox_MetaObject(const KComboBox* self) {
     return (QMetaObject*)self->metaObject();
 }

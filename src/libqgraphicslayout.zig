@@ -20,6 +20,11 @@ pub const QGraphicsLayout = extern struct {
     pub const _is_QGraphicsLayout = {};
     pub const _is_QGraphicsLayoutItem = {};
 
+    /// Pointer to the QGraphicsLayoutItem base of this object
+    pub fn _as_QGraphicsLayoutItem(self: QGraphicsLayout) QtC.QGraphicsLayoutItem {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -42,7 +47,7 @@ pub const QGraphicsLayout = extern struct {
     ///
     pub fn new2(parent: anytype) QGraphicsLayout {
         comptime _ = @TypeOf(parent)._is_QGraphicsLayoutItem;
-        return .{ .ptr = qtc.QGraphicsLayout_new2(@ptrCast(parent.ptr)) };
+        return .{ .ptr = qtc.QGraphicsLayout_new2(parent._as_QGraphicsLayoutItem()) };
     }
 
     /// ### DEPRECATED: Use `setContentsMargins` instead
@@ -499,7 +504,7 @@ pub const QGraphicsLayout = extern struct {
     ///
     pub fn addChildLayoutItem(self: QGraphicsLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLayout_AddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsLayout_AddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onAddChildLayoutItem` instead
@@ -536,7 +541,7 @@ pub const QGraphicsLayout = extern struct {
     ///
     pub fn superAddChildLayoutItem(self: QGraphicsLayout, layoutItem: anytype) void {
         comptime _ = @TypeOf(layoutItem)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), @ptrCast(layoutItem.ptr));
+        qtc.QGraphicsLayout_SuperAddChildLayoutItem(@ptrCast(self.ptr), layoutItem._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `setSizePolicy` instead
@@ -1045,7 +1050,7 @@ pub const QGraphicsLayout = extern struct {
     ///
     pub fn setParentLayoutItem(self: QGraphicsLayout, parent: anytype) void {
         comptime _ = @TypeOf(parent)._is_QGraphicsLayoutItem;
-        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), @ptrCast(parent.ptr));
+        qtc.QGraphicsLayoutItem_SetParentLayoutItem(@ptrCast(self.ptr), parent._as_QGraphicsLayoutItem());
     }
 
     /// ### DEPRECATED: Use `isLayout` instead
@@ -1343,7 +1348,7 @@ pub const QGraphicsLayout = extern struct {
     ///
     pub fn setGraphicsItem(self: QGraphicsLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsLayout_SetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsLayout_SetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `superSetGraphicsItem` instead
@@ -1364,7 +1369,7 @@ pub const QGraphicsLayout = extern struct {
     ///
     pub fn superSetGraphicsItem(self: QGraphicsLayout, item: anytype) void {
         comptime _ = @TypeOf(item)._is_QGraphicsItem;
-        qtc.QGraphicsLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        qtc.QGraphicsLayout_SuperSetGraphicsItem(@ptrCast(self.ptr), item._as_QGraphicsItem());
     }
 
     /// ### DEPRECATED: Use `onSetGraphicsItem` instead

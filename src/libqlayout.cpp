@@ -24,6 +24,10 @@ QLayout* QLayout_new2() {
     return new VirtualQLayout();
 }
 
+QLayoutItem* QLayout_AsQLayoutItem(QLayout* self) {
+    return static_cast<QLayoutItem*>(self);
+}
+
 QMetaObject* QLayout_MetaObject(const QLayout* self) {
     return (QMetaObject*)self->metaObject();
 }

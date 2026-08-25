@@ -11,6 +11,11 @@ pub const QIODeviceBase = extern struct {
 
     pub const _is_QIODeviceBase = {};
 
+    /// Pointer to the QIODeviceBase base of this object
+    pub fn _as_QIODeviceBase(self: QIODeviceBase) QtC.QIODeviceBase {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -23,7 +28,7 @@ pub const QIODeviceBase = extern struct {
     ///
     pub fn new(other: anytype) QIODeviceBase {
         comptime _ = @TypeOf(other)._is_QIODeviceBase;
-        return .{ .ptr = qtc.QIODeviceBase_new(@ptrCast(other.ptr)) };
+        return .{ .ptr = qtc.QIODeviceBase_new(other._as_QIODeviceBase()) };
     }
 
     /// ### DEPRECATED: Use `copyAssign` instead

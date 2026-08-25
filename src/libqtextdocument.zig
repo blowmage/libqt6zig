@@ -1196,7 +1196,7 @@ pub const QTextDocument = extern struct {
     ///
     pub fn print(self: QTextDocument, printer: anytype) void {
         comptime _ = @TypeOf(printer)._is_QPagedPaintDevice;
-        qtc.QTextDocument_Print(@ptrCast(self.ptr), @ptrCast(printer.ptr));
+        qtc.QTextDocument_Print(@ptrCast(self.ptr), printer._as_QPagedPaintDevice());
     }
 
     /// ### DEPRECATED: Use `resource` instead

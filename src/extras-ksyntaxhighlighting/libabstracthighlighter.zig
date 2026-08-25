@@ -13,6 +13,11 @@ pub const KSyntaxHighlighting__AbstractHighlighter = extern struct {
 
     pub const _is_KSyntaxHighlighting__AbstractHighlighter = {};
 
+    /// Pointer to the KSyntaxHighlighting__AbstractHighlighter base of this object
+    pub fn _as_KSyntaxHighlighting__AbstractHighlighter(self: KSyntaxHighlighting__AbstractHighlighter) QtC.KSyntaxHighlighting__AbstractHighlighter {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `definition` instead
     ///
     pub const Definition = definition;

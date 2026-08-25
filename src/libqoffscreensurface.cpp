@@ -26,6 +26,10 @@ QOffscreenSurface* QOffscreenSurface_new3(QScreen* screen, QObject* parent) {
     return new VirtualQOffscreenSurface(screen, parent);
 }
 
+QSurface* QOffscreenSurface_AsQSurface(QOffscreenSurface* self) {
+    return static_cast<QSurface*>(self);
+}
+
 QMetaObject* QOffscreenSurface_MetaObject(const QOffscreenSurface* self) {
     return (QMetaObject*)self->metaObject();
 }

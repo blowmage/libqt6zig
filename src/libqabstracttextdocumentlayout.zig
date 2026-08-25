@@ -646,7 +646,7 @@ pub const QAbstractTextDocumentLayout = extern struct {
     ///
     pub fn setPaintDevice(self: QAbstractTextDocumentLayout, device: anytype) void {
         comptime _ = @TypeOf(device)._is_QPaintDevice;
-        qtc.QAbstractTextDocumentLayout_SetPaintDevice(@ptrCast(self.ptr), @ptrCast(device.ptr));
+        qtc.QAbstractTextDocumentLayout_SetPaintDevice(@ptrCast(self.ptr), device._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `paintDevice` instead

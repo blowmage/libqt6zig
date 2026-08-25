@@ -28,6 +28,11 @@ pub const QExtensionManager = extern struct {
     pub const _is_QObject = {};
     pub const _is_QAbstractExtensionManager = {};
 
+    /// Pointer to the QAbstractExtensionManager base of this object
+    pub fn _as_QAbstractExtensionManager(self: QExtensionManager) QtC.QAbstractExtensionManager {
+        return qtc.QExtensionManager_AsQAbstractExtensionManager(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -244,7 +249,7 @@ pub const QExtensionManager = extern struct {
             .len = iid.len,
             .data = iid.ptr,
         };
-        qtc.QExtensionManager_RegisterExtensions(@ptrCast(self.ptr), @ptrCast(factory.ptr), iid_str);
+        qtc.QExtensionManager_RegisterExtensions(@ptrCast(self.ptr), factory._as_QAbstractExtensionFactory(), iid_str);
     }
 
     /// ### DEPRECATED: Use `onRegisterExtensions` instead
@@ -287,7 +292,7 @@ pub const QExtensionManager = extern struct {
             .len = iid.len,
             .data = iid.ptr,
         };
-        qtc.QExtensionManager_SuperRegisterExtensions(@ptrCast(self.ptr), @ptrCast(factory.ptr), iid_str);
+        qtc.QExtensionManager_SuperRegisterExtensions(@ptrCast(self.ptr), factory._as_QAbstractExtensionFactory(), iid_str);
     }
 
     /// ### DEPRECATED: Use `unregisterExtensions` instead
@@ -310,7 +315,7 @@ pub const QExtensionManager = extern struct {
             .len = iid.len,
             .data = iid.ptr,
         };
-        qtc.QExtensionManager_UnregisterExtensions(@ptrCast(self.ptr), @ptrCast(factory.ptr), iid_str);
+        qtc.QExtensionManager_UnregisterExtensions(@ptrCast(self.ptr), factory._as_QAbstractExtensionFactory(), iid_str);
     }
 
     /// ### DEPRECATED: Use `onUnregisterExtensions` instead
@@ -353,7 +358,7 @@ pub const QExtensionManager = extern struct {
             .len = iid.len,
             .data = iid.ptr,
         };
-        qtc.QExtensionManager_SuperUnregisterExtensions(@ptrCast(self.ptr), @ptrCast(factory.ptr), iid_str);
+        qtc.QExtensionManager_SuperUnregisterExtensions(@ptrCast(self.ptr), factory._as_QAbstractExtensionFactory(), iid_str);
     }
 
     /// ### DEPRECATED: Use `extension` instead
@@ -1453,7 +1458,7 @@ pub const QExtensionManager = extern struct {
     ///
     pub fn operatorAssign(self: QExtensionManager, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QAbstractExtensionManager;
-        qtc.QAbstractExtensionManager_OperatorAssign(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.QAbstractExtensionManager_OperatorAssign(qtc.QExtensionManager_AsQAbstractExtensionManager(self.ptr), param1._as_QAbstractExtensionManager());
     }
 
     /// ### DEPRECATED: Use `event` instead

@@ -86,6 +86,11 @@ pub const KAdjustingScrollArea = extern struct {
     pub const _is_QObject = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: KAdjustingScrollArea) QtC.QPaintDevice {
+        return qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -2884,7 +2889,7 @@ pub const KAdjustingScrollArea = extern struct {
     ///
     pub fn render(self: KAdjustingScrollArea, target: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
-        qtc.QWidget_Render(@ptrCast(self.ptr), @ptrCast(target.ptr));
+        qtc.QWidget_Render(@ptrCast(self.ptr), target._as_QPaintDevice());
     }
 
     /// ### DEPRECATED: Use `render2` instead
@@ -5998,7 +6003,7 @@ pub const KAdjustingScrollArea = extern struct {
     pub fn render22(self: KAdjustingScrollArea, target: anytype, targetOffset: anytype) void {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
-        qtc.QWidget_Render22(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr));
+        qtc.QWidget_Render22(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr));
     }
 
     /// ### DEPRECATED: Use `render3` instead
@@ -6023,7 +6028,7 @@ pub const KAdjustingScrollArea = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render3(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
+        qtc.QWidget_Render3(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr));
     }
 
     /// ### DEPRECATED: Use `render4` instead
@@ -6050,7 +6055,7 @@ pub const KAdjustingScrollArea = extern struct {
         comptime _ = @TypeOf(target)._is_QPaintDevice;
         comptime _ = @TypeOf(targetOffset)._is_QPoint;
         comptime _ = @TypeOf(sourceRegion)._is_QRegion;
-        qtc.QWidget_Render4(@ptrCast(self.ptr), @ptrCast(target.ptr), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
+        qtc.QWidget_Render4(@ptrCast(self.ptr), target._as_QPaintDevice(), @ptrCast(targetOffset.ptr), @ptrCast(sourceRegion.ptr), @bitCast(renderFlags));
     }
 
     /// ### DEPRECATED: Use `render23` instead
@@ -7268,7 +7273,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn paintingActive(self: KAdjustingScrollArea) bool {
-        return qtc.QPaintDevice_PaintingActive(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PaintingActive(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `widthMM` instead
@@ -7284,7 +7289,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn widthMM(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_WidthMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_WidthMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `heightMM` instead
@@ -7300,7 +7305,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn heightMM(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_HeightMM(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_HeightMM(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiX` instead
@@ -7316,7 +7321,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn logicalDpiX(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_LogicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `logicalDpiY` instead
@@ -7332,7 +7337,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn logicalDpiY(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_LogicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_LogicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiX` instead
@@ -7348,7 +7353,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn physicalDpiX(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_PhysicalDpiX(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiX(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `physicalDpiY` instead
@@ -7364,7 +7369,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn physicalDpiY(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_PhysicalDpiY(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_PhysicalDpiY(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatio` instead
@@ -7380,7 +7385,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn devicePixelRatio(self: KAdjustingScrollArea) f64 {
-        return qtc.QPaintDevice_DevicePixelRatio(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatio(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioF` instead
@@ -7396,7 +7401,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn devicePixelRatioF(self: KAdjustingScrollArea) f64 {
-        return qtc.QPaintDevice_DevicePixelRatioF(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_DevicePixelRatioF(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `colorCount` instead
@@ -7412,7 +7417,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn colorCount(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_ColorCount(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_ColorCount(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `depth` instead
@@ -7428,7 +7433,7 @@ pub const KAdjustingScrollArea = extern struct {
     /// ` self: KAdjustingScrollArea `
     ///
     pub fn depth(self: KAdjustingScrollArea) i32 {
-        return qtc.QPaintDevice_Depth(@ptrCast(self.ptr));
+        return qtc.QPaintDevice_Depth(qtc.QWidget_AsQPaintDevice(@ptrCast(self.ptr)));
     }
 
     /// ### DEPRECATED: Use `devicePixelRatioFScale` instead

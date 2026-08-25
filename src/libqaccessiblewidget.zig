@@ -34,6 +34,11 @@ pub const QAccessibleWidget = extern struct {
     pub const _is_QAccessibleInterface = {};
     pub const _is_QAccessibleActionInterface = {};
 
+    /// Pointer to the QAccessibleActionInterface base of this object
+    pub fn _as_QAccessibleActionInterface(self: QAccessibleWidget) QtC.QAccessibleActionInterface {
+        return qtc.QAccessibleWidget_AsQAccessibleActionInterface(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

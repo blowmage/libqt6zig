@@ -65,6 +65,10 @@ KParts__MainWindow* KParts__MainWindow_new3(QWidget* parent, int f) {
     return new VirtualKPartsMainWindow(parent, static_cast<Qt::WindowFlags>(f));
 }
 
+KParts__PartBase* KParts__MainWindow_AsKParts__PartBase(KParts__MainWindow* self) {
+    return static_cast<KParts::PartBase*>(self);
+}
+
 QMetaObject* KParts__MainWindow_MetaObject(const KParts__MainWindow* self) {
     return (QMetaObject*)self->metaObject();
 }

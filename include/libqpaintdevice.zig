@@ -13,6 +13,11 @@ pub const QPaintDevice = extern struct {
 
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QPaintDevice) QtC.QPaintDevice {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `devType` instead
     ///
     pub const DevType = devType;

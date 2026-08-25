@@ -14,6 +14,11 @@ pub const KMountPoint = extern struct {
     pub const _is_KMountPoint = {};
     pub const _is_QSharedData = {};
 
+    /// Pointer to the QSharedData base of this object
+    pub fn _as_QSharedData(self: KMountPoint) QtC.QSharedData {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `possibleMountPoints` instead
     ///
     pub const PossibleMountPoints = possibleMountPoints;

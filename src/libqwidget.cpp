@@ -72,6 +72,10 @@ QWidget* QWidget_new3(QWidget* parent, int f) {
     return new VirtualQWidget(parent, static_cast<Qt::WindowFlags>(f));
 }
 
+QPaintDevice* QWidget_AsQPaintDevice(QWidget* self) {
+    return static_cast<QPaintDevice*>(self);
+}
+
 QMetaObject* QWidget_MetaObject(const QWidget* self) {
     return (QMetaObject*)self->metaObject();
 }

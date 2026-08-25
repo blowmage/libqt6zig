@@ -30,6 +30,11 @@ pub const KIO__JobUiDelegate = extern struct {
     pub const _is_QObject = {};
     pub const _is_KIO__JobUiDelegateExtension = {};
 
+    /// Pointer to the KIO__JobUiDelegateExtension base of this object
+    pub fn _as_KIO__JobUiDelegateExtension(self: KIO__JobUiDelegate) QtC.KIO__JobUiDelegateExtension {
+        return qtc.KIO__JobUiDelegate_AsKIO__JobUiDelegateExtension(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `metaObject` instead
     ///
     pub const MetaObject = metaObject;

@@ -15,6 +15,11 @@ pub const QDebug = extern struct {
     pub const _is_QDebug = {};
     pub const _is_QIODeviceBase = {};
 
+    /// Pointer to the QIODeviceBase base of this object
+    pub fn _as_QIODeviceBase(self: QDebug) QtC.QIODeviceBase {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

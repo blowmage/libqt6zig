@@ -36,6 +36,11 @@ pub const KSyntaxHighlighting__SyntaxHighlighter = extern struct {
     pub const _is_QObject = {};
     pub const _is_KSyntaxHighlighting__AbstractHighlighter = {};
 
+    /// Pointer to the KSyntaxHighlighting__AbstractHighlighter base of this object
+    pub fn _as_KSyntaxHighlighting__AbstractHighlighter(self: KSyntaxHighlighting__SyntaxHighlighter) QtC.KSyntaxHighlighting__AbstractHighlighter {
+        return qtc.KSyntaxHighlighting__SyntaxHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -1671,7 +1676,7 @@ pub const KSyntaxHighlighting__SyntaxHighlighter = extern struct {
     /// ` self: KSyntaxHighlighting__SyntaxHighlighter `
     ///
     pub fn definition(self: KSyntaxHighlighting__SyntaxHighlighter) KSyntaxHighlighting__Definition {
-        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Definition(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Definition(qtc.KSyntaxHighlighting__SyntaxHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `theme` instead
@@ -1687,7 +1692,7 @@ pub const KSyntaxHighlighting__SyntaxHighlighter = extern struct {
     /// ` self: KSyntaxHighlighting__SyntaxHighlighter `
     ///
     pub fn theme(self: KSyntaxHighlighting__SyntaxHighlighter) KSyntaxHighlighting__Theme {
-        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Theme(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KSyntaxHighlighting__AbstractHighlighter_Theme(qtc.KSyntaxHighlighting__SyntaxHighlighter_AsKSyntaxHighlighting__AbstractHighlighter(self.ptr)) };
     }
 
     /// ### DEPRECATED: Use `event` instead

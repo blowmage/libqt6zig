@@ -19,6 +19,11 @@ pub const QOpenGLPaintDevice = extern struct {
     pub const _is_QOpenGLPaintDevice = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QOpenGLPaintDevice) QtC.QPaintDevice {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;

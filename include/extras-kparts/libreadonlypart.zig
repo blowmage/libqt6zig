@@ -48,6 +48,16 @@ pub const KParts__ReadOnlyPart = extern struct {
     pub const _is_KParts__PartBase = {};
     pub const _is_KXMLGUIClient = {};
 
+    /// Pointer to the KParts__PartBase base of this object
+    pub fn _as_KParts__PartBase(self: KParts__ReadOnlyPart) QtC.KParts__PartBase {
+        return qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr));
+    }
+
+    /// Pointer to the KXMLGUIClient base of this object
+    pub fn _as_KXMLGUIClient(self: KParts__ReadOnlyPart) QtC.KXMLGUIClient {
+        return qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr)));
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -2175,7 +2185,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn setPartObject(self: KParts__ReadOnlyPart, object: anytype) void {
         comptime _ = @TypeOf(object)._is_QObject;
-        qtc.KParts__PartBase_SetPartObject(@ptrCast(self.ptr), @ptrCast(object.ptr));
+        qtc.KParts__PartBase_SetPartObject(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr)), @ptrCast(object.ptr));
     }
 
     /// ### DEPRECATED: Use `partObject` instead
@@ -2191,7 +2201,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` self: KParts__ReadOnlyPart `
     ///
     pub fn partObject(self: KParts__ReadOnlyPart) QObject {
-        return .{ .ptr = qtc.KParts__PartBase_PartObject(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KParts__PartBase_PartObject(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))) };
     }
 
     /// ### DEPRECATED: Use `action` instead
@@ -2213,7 +2223,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = name.len,
             .data = name.ptr,
         };
-        return .{ .ptr = qtc.KXMLGUIClient_Action(@ptrCast(self.ptr), name_str) };
+        return .{ .ptr = qtc.KXMLGUIClient_Action(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), name_str) };
     }
 
     /// ### DEPRECATED: Use `setXMLGUIBuildDocument` instead
@@ -2232,7 +2242,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn setXMLGUIBuildDocument(self: KParts__ReadOnlyPart, doc: anytype) void {
         comptime _ = @TypeOf(doc)._is_QDomDocument;
-        qtc.KXMLGUIClient_SetXMLGUIBuildDocument(@ptrCast(self.ptr), @ptrCast(doc.ptr));
+        qtc.KXMLGUIClient_SetXMLGUIBuildDocument(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), @ptrCast(doc.ptr));
     }
 
     /// ### DEPRECATED: Use `xmlguiBuildDocument` instead
@@ -2248,7 +2258,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` self: KParts__ReadOnlyPart `
     ///
     pub fn xmlguiBuildDocument(self: KParts__ReadOnlyPart) QDomDocument {
-        return .{ .ptr = qtc.KXMLGUIClient_XmlguiBuildDocument(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_XmlguiBuildDocument(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr)))) };
     }
 
     /// ### DEPRECATED: Use `setFactory` instead
@@ -2267,7 +2277,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn setFactory(self: KParts__ReadOnlyPart, _factory: anytype) void {
         comptime _ = @TypeOf(_factory)._is_KXMLGUIFactory;
-        qtc.KXMLGUIClient_SetFactory(@ptrCast(self.ptr), @ptrCast(_factory.ptr));
+        qtc.KXMLGUIClient_SetFactory(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), @ptrCast(_factory.ptr));
     }
 
     /// ### DEPRECATED: Use `factory` instead
@@ -2283,7 +2293,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` self: KParts__ReadOnlyPart `
     ///
     pub fn factory(self: KParts__ReadOnlyPart) KXMLGUIFactory {
-        return .{ .ptr = qtc.KXMLGUIClient_Factory(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_Factory(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr)))) };
     }
 
     /// ### DEPRECATED: Use `parentClient` instead
@@ -2299,7 +2309,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` self: KParts__ReadOnlyPart `
     ///
     pub fn parentClient(self: KParts__ReadOnlyPart) KXMLGUIClient {
-        return .{ .ptr = qtc.KXMLGUIClient_ParentClient(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_ParentClient(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr)))) };
     }
 
     /// ### DEPRECATED: Use `insertChildClient` instead
@@ -2318,7 +2328,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn insertChildClient(self: KParts__ReadOnlyPart, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_InsertChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_InsertChildClient(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `removeChildClient` instead
@@ -2337,7 +2347,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn removeChildClient(self: KParts__ReadOnlyPart, child: anytype) void {
         comptime _ = @TypeOf(child)._is_KXMLGUIClient;
-        qtc.KXMLGUIClient_RemoveChildClient(@ptrCast(self.ptr), @ptrCast(child.ptr));
+        qtc.KXMLGUIClient_RemoveChildClient(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), child._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `childClients` instead
@@ -2355,7 +2365,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` allocator: std.mem.Allocator `
     ///
     pub fn childClients(self: KParts__ReadOnlyPart, allocator: std.mem.Allocator) []KXMLGUIClient {
-        const _arr: qtc.libqt_list = qtc.KXMLGUIClient_ChildClients(@ptrCast(self.ptr));
+        const _arr: qtc.libqt_list = qtc.KXMLGUIClient_ChildClients(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))));
         defer qtc.libqt_free(_arr.data);
         const _ret = allocator.alloc(KXMLGUIClient, _arr.len) catch @panic("KParts__ReadOnlyPart.childClients: Memory allocation failed");
         const _data_val: [*]QtC.KXMLGUIClient = @ptrCast(@alignCast(_arr.data));
@@ -2380,7 +2390,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn setClientBuilder(self: KParts__ReadOnlyPart, builder: anytype) void {
         comptime _ = @TypeOf(builder)._is_KXMLGUIBuilder;
-        qtc.KXMLGUIClient_SetClientBuilder(@ptrCast(self.ptr), @ptrCast(builder.ptr));
+        qtc.KXMLGUIClient_SetClientBuilder(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), builder._as_KXMLGUIBuilder());
     }
 
     /// ### DEPRECATED: Use `clientBuilder` instead
@@ -2396,7 +2406,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` self: KParts__ReadOnlyPart `
     ///
     pub fn clientBuilder(self: KParts__ReadOnlyPart) KXMLGUIBuilder {
-        return .{ .ptr = qtc.KXMLGUIClient_ClientBuilder(@ptrCast(self.ptr)) };
+        return .{ .ptr = qtc.KXMLGUIClient_ClientBuilder(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr)))) };
     }
 
     /// ### DEPRECATED: Use `reloadXML` instead
@@ -2412,7 +2422,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` self: KParts__ReadOnlyPart `
     ///
     pub fn reloadXML(self: KParts__ReadOnlyPart) void {
-        qtc.KXMLGUIClient_ReloadXML(@ptrCast(self.ptr));
+        qtc.KXMLGUIClient_ReloadXML(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))));
     }
 
     /// ### DEPRECATED: Use `plugActionList` instead
@@ -2440,7 +2450,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = actionList.len,
             .data = @ptrCast(actionList.ptr),
         };
-        qtc.KXMLGUIClient_PlugActionList(@ptrCast(self.ptr), name_str, actionList_list);
+        qtc.KXMLGUIClient_PlugActionList(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), name_str, actionList_list);
     }
 
     /// ### DEPRECATED: Use `unplugActionList` instead
@@ -2462,7 +2472,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = name.len,
             .data = name.ptr,
         };
-        qtc.KXMLGUIClient_UnplugActionList(@ptrCast(self.ptr), name_str);
+        qtc.KXMLGUIClient_UnplugActionList(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), name_str);
     }
 
     /// ### DEPRECATED: Use `findMostRecentXMLFile` instead
@@ -2529,7 +2539,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = _action.len,
             .data = _action.ptr,
         };
-        qtc.KXMLGUIClient_AddStateActionEnabled(@ptrCast(self.ptr), state_str, action_str);
+        qtc.KXMLGUIClient_AddStateActionEnabled(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), state_str, action_str);
     }
 
     /// ### DEPRECATED: Use `addStateActionDisabled` instead
@@ -2557,7 +2567,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = _action.len,
             .data = _action.ptr,
         };
-        qtc.KXMLGUIClient_AddStateActionDisabled(@ptrCast(self.ptr), state_str, action_str);
+        qtc.KXMLGUIClient_AddStateActionDisabled(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), state_str, action_str);
     }
 
     /// ### DEPRECATED: Use `getActionsToChangeForState` instead
@@ -2579,7 +2589,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = state.len,
             .data = state.ptr,
         };
-        return .{ .ptr = qtc.KXMLGUIClient_GetActionsToChangeForState(@ptrCast(self.ptr), state_str) };
+        return .{ .ptr = qtc.KXMLGUIClient_GetActionsToChangeForState(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), state_str) };
     }
 
     /// ### DEPRECATED: Use `beginXMLPlug` instead
@@ -2598,7 +2608,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn beginXMLPlug(self: KParts__ReadOnlyPart, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QWidget;
-        qtc.KXMLGUIClient_BeginXMLPlug(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.KXMLGUIClient_BeginXMLPlug(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), @ptrCast(param1.ptr));
     }
 
     /// ### DEPRECATED: Use `endXMLPlug` instead
@@ -2614,7 +2624,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     /// ` self: KParts__ReadOnlyPart `
     ///
     pub fn endXMLPlug(self: KParts__ReadOnlyPart) void {
-        qtc.KXMLGUIClient_EndXMLPlug(@ptrCast(self.ptr));
+        qtc.KXMLGUIClient_EndXMLPlug(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))));
     }
 
     /// ### DEPRECATED: Use `prepareXMLUnplug` instead
@@ -2633,7 +2643,7 @@ pub const KParts__ReadOnlyPart = extern struct {
     ///
     pub fn prepareXMLUnplug(self: KParts__ReadOnlyPart, param1: anytype) void {
         comptime _ = @TypeOf(param1)._is_QWidget;
-        qtc.KXMLGUIClient_PrepareXMLUnplug(@ptrCast(self.ptr), @ptrCast(param1.ptr));
+        qtc.KXMLGUIClient_PrepareXMLUnplug(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), @ptrCast(param1.ptr));
     }
 
     /// ### DEPRECATED: Use `replaceXMLFile` instead
@@ -2661,7 +2671,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = localxmlfile.len,
             .data = localxmlfile.ptr,
         };
-        qtc.KXMLGUIClient_ReplaceXMLFile(@ptrCast(self.ptr), xmlfile_str, localxmlfile_str);
+        qtc.KXMLGUIClient_ReplaceXMLFile(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), xmlfile_str, localxmlfile_str);
     }
 
     /// ### DEPRECATED: Use `findVersionNumber` instead
@@ -2717,7 +2727,7 @@ pub const KParts__ReadOnlyPart = extern struct {
             .len = localxmlfile.len,
             .data = localxmlfile.ptr,
         };
-        qtc.KXMLGUIClient_ReplaceXMLFile3(@ptrCast(self.ptr), xmlfile_str, localxmlfile_str, merge);
+        qtc.KXMLGUIClient_ReplaceXMLFile3(qtc.KParts__PartBase_AsKXMLGUIClient(qtc.KParts__Part_AsKParts__PartBase(@ptrCast(self.ptr))), xmlfile_str, localxmlfile_str, merge);
     }
 
     /// ### DEPRECATED: Use `widget` instead

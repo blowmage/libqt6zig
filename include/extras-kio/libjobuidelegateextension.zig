@@ -14,6 +14,11 @@ pub const KIO__JobUiDelegateExtension = extern struct {
 
     pub const _is_KIO__JobUiDelegateExtension = {};
 
+    /// Pointer to the KIO__JobUiDelegateExtension base of this object
+    pub fn _as_KIO__JobUiDelegateExtension(self: KIO__JobUiDelegateExtension) QtC.KIO__JobUiDelegateExtension {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `askDeleteConfirmation` instead
     ///
     pub const AskDeleteConfirmation = askDeleteConfirmation;
@@ -91,7 +96,7 @@ pub const KIO = extern struct {
     ///
     pub fn setDefaultJobUiDelegateExtension(extension: anytype) void {
         comptime _ = @TypeOf(extension)._is_KIO__JobUiDelegateExtension;
-        qtc.KIO_SetDefaultJobUiDelegateExtension(@ptrCast(extension.ptr));
+        qtc.KIO_SetDefaultJobUiDelegateExtension(extension._as_KIO__JobUiDelegateExtension());
     }
 };
 

@@ -19,6 +19,16 @@ pub const QPagedPaintDevice = extern struct {
     pub const _is_QPagedPaintDevice = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPagedPaintDevice base of this object
+    pub fn _as_QPagedPaintDevice(self: QPagedPaintDevice) QtC.QPagedPaintDevice {
+        return self.ptr;
+    }
+
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QPagedPaintDevice) QtC.QPaintDevice {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `newPage` instead
     ///
     pub const NewPage = newPage;

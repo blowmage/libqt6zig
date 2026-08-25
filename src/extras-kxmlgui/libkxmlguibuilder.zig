@@ -16,6 +16,11 @@ pub const KXMLGUIBuilder = extern struct {
 
     pub const _is_KXMLGUIBuilder = {};
 
+    /// Pointer to the KXMLGUIBuilder base of this object
+    pub fn _as_KXMLGUIBuilder(self: KXMLGUIBuilder) QtC.KXMLGUIBuilder {
+        return self.ptr;
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
@@ -59,7 +64,7 @@ pub const KXMLGUIBuilder = extern struct {
     ///
     pub fn setBuilderClient(self: KXMLGUIBuilder, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIBuilder_SetBuilderClient(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIBuilder_SetBuilderClient(@ptrCast(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `widget` instead
@@ -460,7 +465,7 @@ pub const KXMLGUIBuilder = extern struct {
     ///
     pub fn finalizeGUI(self: KXMLGUIBuilder, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIBuilder_FinalizeGUI(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIBuilder_FinalizeGUI(@ptrCast(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `onFinalizeGUI` instead
@@ -497,7 +502,7 @@ pub const KXMLGUIBuilder = extern struct {
     ///
     pub fn superFinalizeGUI(self: KXMLGUIBuilder, client: anytype) void {
         comptime _ = @TypeOf(client)._is_KXMLGUIClient;
-        qtc.KXMLGUIBuilder_SuperFinalizeGUI(@ptrCast(self.ptr), @ptrCast(client.ptr));
+        qtc.KXMLGUIBuilder_SuperFinalizeGUI(@ptrCast(self.ptr), client._as_KXMLGUIClient());
     }
 
     /// ### DEPRECATED: Use `delete` instead

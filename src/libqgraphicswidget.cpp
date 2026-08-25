@@ -55,6 +55,10 @@ QGraphicsWidget* QGraphicsWidget_new3(QGraphicsItem* parent, int wFlags) {
     return new VirtualQGraphicsWidget(parent, static_cast<Qt::WindowFlags>(wFlags));
 }
 
+QGraphicsLayoutItem* QGraphicsWidget_AsQGraphicsLayoutItem(QGraphicsWidget* self) {
+    return static_cast<QGraphicsLayoutItem*>(self);
+}
+
 QMetaObject* QGraphicsWidget_MetaObject(const QGraphicsWidget* self) {
     return (QMetaObject*)self->metaObject();
 }

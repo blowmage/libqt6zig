@@ -227,7 +227,7 @@ pub const QDesignerLayoutDecorationExtension = extern struct {
     ///
     pub fn indexOf2(self: QDesignerLayoutDecorationExtension, item: anytype) i32 {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        return qtc.QDesignerLayoutDecorationExtension_IndexOf2(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QDesignerLayoutDecorationExtension_IndexOf2(@ptrCast(self.ptr), item._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `onIndexOf2` instead
@@ -264,7 +264,7 @@ pub const QDesignerLayoutDecorationExtension = extern struct {
     ///
     pub fn superIndexOf2(self: QDesignerLayoutDecorationExtension, item: anytype) i32 {
         comptime _ = @TypeOf(item)._is_QLayoutItem;
-        return qtc.QDesignerLayoutDecorationExtension_SuperIndexOf2(@ptrCast(self.ptr), @ptrCast(item.ptr));
+        return qtc.QDesignerLayoutDecorationExtension_SuperIndexOf2(@ptrCast(self.ptr), item._as_QLayoutItem());
     }
 
     /// ### DEPRECATED: Use `currentInsertMode` instead

@@ -31,6 +31,11 @@ pub const QBitmap = extern struct {
     pub const _is_QPixmap = {};
     pub const _is_QPaintDevice = {};
 
+    /// Pointer to the QPaintDevice base of this object
+    pub fn _as_QPaintDevice(self: QBitmap) QtC.QPaintDevice {
+        return @ptrCast(self.ptr);
+    }
+
     /// ### DEPRECATED: Use `new` instead
     ///
     pub const New = new;
